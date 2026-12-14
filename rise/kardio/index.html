@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kardio smadzenēm 50+ | Vecums nenāk viens</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1b2e;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.13);
+      --text: #f7f3e8;
+      --muted: #c7d1dc;
+      --yellow: #ffc72c;
+      --red: #f04e45;
+      --blue: #23c5d9;
+      --green: #2ed47a;
+      --line: rgba(255,255,255,.16);
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 28px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 85% 5%, rgba(240,78,69,.30), transparent 60%),
+        radial-gradient(900px 500px at 10% 0%, rgba(35,197,217,.25), transparent 55%),
+        linear-gradient(145deg, #06101c 0%, #0b1628 50%, #07111f 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .11;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000, transparent 75%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(var(--max), calc(100% - 34px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7,17,31,.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: #08111f;
+      box-shadow: 0 12px 25px rgba(255,199,44,.22);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .navlinks a, .btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: .22s ease;
+      cursor: pointer;
+    }
+
+    .navlinks a:hover, .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,199,44,.55);
+      background: rgba(255,199,44,.13);
+    }
+
+    .btn.yellow {
+      background: var(--yellow);
+      color: #08111f;
+      border-color: transparent;
+      box-shadow: 0 14px 35px rgba(255,199,44,.25);
+    }
+
+    .hero {
+      padding: clamp(42px, 7vw, 92px) 0 36px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: clamp(22px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,199,44,.42);
+      color: var(--yellow);
+      background: rgba(255,199,44,.09);
+      border-radius: 999px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      line-height: .93;
+      font-size: clamp(46px, 8vw, 102px);
+      text-transform: uppercase;
+      letter-spacing: -.055em;
+      font-weight: 1000;
+    }
+
+    .yellow-text { color: var(--yellow); }
+    .red-text { color: var(--red); }
+
+    .lead {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #eef4f8;
+      font-size: clamp(18px, 2.1vw, 26px);
+      line-height: 1.36;
+      font-weight: 750;
+    }
+
+    .stamp {
+      display: inline-block;
+      margin-top: 24px;
+      transform: rotate(-3deg);
+      border: 4px solid var(--yellow);
+      color: var(--yellow);
+      padding: 12px 18px;
+      font-size: clamp(22px, 3.6vw, 44px);
+      line-height: .95;
+      font-weight: 1000;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 2px rgba(255,199,44,.22);
+      background: rgba(0,0,0,.16);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 480px;
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255,199,44,.22), transparent 32%),
+        conic-gradient(from 230deg at 50% 50%, rgba(240,78,69,.75), rgba(255,199,44,.35), rgba(35,197,217,.18), rgba(240,78,69,.75));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from -20deg, rgba(255,255,255,.18) 0 10deg, transparent 10deg 20deg);
+      opacity: .55;
+    }
+
+    .runner {
+      position: absolute;
+      inset: 30px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .runner .head {
+      font-size: clamp(112px, 20vw, 220px);
+      filter: drop-shadow(0 28px 18px rgba(0,0,0,.35));
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .bubble {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      z-index: 3;
+      background: #f7f3e8;
+      color: #07111f;
+      width: 165px;
+      min-height: 165px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      box-shadow: 0 16px 35px rgba(0,0,0,.25);
+      transform: rotate(-8deg);
+    }
+
+    .section { padding: 42px 0; }
+
+    .panel {
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.075);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-title {
+      margin: 0 0 20px;
+      font-size: clamp(28px, 4vw, 48px);
+      text-transform: uppercase;
+      letter-spacing: -.035em;
+      line-height: .96;
+    }
+
+    .sub {
+      margin: -8px 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 17px;
+      max-width: 860px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .stat {
+      background: rgba(255,255,255,.92);
+      color: #07111f;
+      padding: 28px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat .icon { font-size: 34px; }
+    .stat strong {
+      display: block;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: -.05em;
+      margin: 12px 0 8px;
+    }
+
+    .stat p { margin: 0; line-height: 1.35; font-weight: 700; }
+    .stat small { color: #506173; margin-top: 14px; display: block; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card {
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.075);
+      box-shadow: var(--shadow);
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: #eef4f8;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .check, .nope {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      color: #07111f;
+    }
+
+    .check { background: var(--green); }
+    .nope { background: var(--red); color: #fff; }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 18px;
+      background: #07111f;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .cta {
+      border-radius: 22px;
+      padding: 24px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16);
+      transition: .22s ease;
+    }
+
+    .cta:hover { transform: translateY(-4px) scale(1.01); }
+    .cta h3 { margin: 0; font-size: 26px; line-height: .98; text-transform: uppercase; }
+    .cta p { margin: 0; color: rgba(255,255,255,.88); font-weight: 700; }
+    .cta.teal { background: linear-gradient(135deg, #18b5c8, #145a75); }
+    .cta.red { background: linear-gradient(135deg, #f04e45, #b21f3a); }
+    .cta.yellow { background: linear-gradient(135deg, #ffc72c, #f08a1a); color: #08111f; }
+    .cta.yellow p { color: rgba(8,17,31,.78); }
+    .cta .arrow { font-size: 34px; align-self: flex-end; }
+
+    .guide {
+      display: grid;
+      grid-template-columns: .85fr 1.1fr .85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .mini-facts {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-fact {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      color: #07111f;
+      box-shadow: 0 18px 40px rgba(0,0,0,.16);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(7,17,31,.12);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    th { font-size: 12px; text-transform: uppercase; color: #44566a; }
+    td:last-child { color: #0b5c73; }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .study {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+    }
+
+    .study b {
+      color: var(--yellow);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .study p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .hidden { display: none; }
+
+    .disclaimer {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: center;
+      padding: 28px 0 42px;
+    }
+
+    .quote {
+      margin-top: 24px;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,199,44,.16), rgba(35,197,217,.10));
+      border: 1px solid rgba(255,199,44,.25);
+      font-size: clamp(21px, 2.6vw, 34px);
+      font-weight: 950;
+      line-height: 1.16;
+    }
+
+    @media (max-width: 950px) {
+      .hero, .split, .guide { grid-template-columns: 1fr; }
+      .hero-card { min-height: 360px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .cta-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
+      .navlinks { justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 22px, var(--max)); }
+      .stats { grid-template-columns: 1fr; }
+      .stat { min-height: auto; gap: 18px; }
+      .navlinks a { font-size: 12px; padding: 9px 10px; }
+      .bubble { width: 125px; min-height: 125px; font-size: 13px; }
+      .hero-card { min-height: 300px; border-radius: 28px; }
+      th, td { padding: 11px 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav">
+      <a class="brand" href="#top" aria-label="Uz sākumu">
+        <span class="brand-badge">🧠</span>
+        <span>Kardio Republika 50+</span>
+      </a>
+      <div class="navlinks">
+        <a href="#tezis">Tēzes</a>
+        <a href="#petijumi">Pētījumi</a>
+        <a href="#celvedis">Kardio ceļvedis</a>
+        <a href="#plani">Sākt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Balstīts uz jaunākajiem pētījumiem, nevis dīvāna interpretācijām.</div>
+        <h1>Vecums nenāk viens, <span class="yellow-text">stulbums nāk līdzi,</span> ja neko nedara.</h1>
+        <p class="lead">Pusmūžā smadzenēm vajag ne tikai krustvārdu mīklas un labas domas. Tām vajag asinis, skābekli, elastīgus asinsvadus un sirdi, kas nav aizmirsusi savu darbu.</p>
+        <div class="stamp">Bez kardio pārējam nav nozīmes.</div>
+      </div>
+
+      <div class="hero-card" aria-label="Kardio un smadzeņu ilustrācija">
+        <div class="bubble">Tava nākotnes galva tev pateiks paldies.</div>
+        <div class="runner">
+          <div class="head">🏃‍♂️🧠</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tezis" class="wrap section">
+      <h2 class="section-title">Ko saka pētījumi?</h2>
+      <p class="sub">Daudzi lielie kohortu pētījumi, metaanalīzes un veselības rekomendācijas rāda vienu virzienu: fiziskā aktivitāte, īpaši aerobā/kardio slodze, ir viens no spēcīgākajiem maināmajiem faktoriem smadzeņu veselībai.</p>
+      <div class="stats">
+        <div class="stat">
+          <div><div class="icon">🧠</div><strong>45%</strong><p>daļu demences gadījumu teorētiski varētu novērst vai atlikt, ietekmējot dzīvesveida faktorus.</p></div>
+          <small>Lancet Commission 2024</small>
+        </div>
+        <div class="stat">
+          <div><div class="icon">❤️</div><strong>41–45%</strong><p>zemāks demences risks novērots cilvēkiem ar augstāku fizisko aktivitāti vairākos ilgtermiņa pētījumos.</p></div>
+          <small>Framingham / JAMA Network Open 2025</small>
+        </div>
+        <div class="stat">
+          <div><div class="icon">👟</div><strong>5 000–7 500</strong><p>soļu dienā pētījumos saistīti ar lēnāku kognitīvu kritumu riska grupās.</p></div>
+          <small>Nature Medicine 2025</small>
+        </div>
+        <div class="stat">
+          <div><div class="icon">📈</div><strong>VO₂</strong><p>labāka kardiorespiratorā sagatavotība saistās ar labāku atmiņu, uzmanību un izpildfunkcijām.</p></div>
+          <small>UK Biobank / BJSM 2025</small>
+        </div>
+        <div class="stat">
+          <div><div class="icon">🔁</div><strong>Regulāri</strong><p>nevis varonīgi. Smadzenēm labāk patīk 5 mierīgas pastaigas nekā viens ego treniņš mēnesī.</p></div>
+          <small>Praktiskā secinājuma nodaļa</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="split">
+        <div class="card">
+          <h2 class="section-title">Kāpēc tieši kardio?</h2>
+          <ul class="list">
+            <li><span class="check">✓</span><span>Uzlabo smadzeņu asinsriti un skābekļa piegādi.</span></li>
+            <li><span class="check">✓</span><span>Trenē sirdi un asinsvadu elastību — smadzeņu piegādes sistēmu.</span></li>
+            <li><span class="check">✓</span><span>Samazina asinsspiediena, diabēta, depresijas un miega problēmu risku.</span></li>
+            <li><span class="check">✓</span><span>Veicina BDNF un citus mehānismus, kas saistīti ar smadzeņu plastiskumu.</span></li>
+            <li><span class="check">✓</span><span>Dod efektu arī tad, ja sāk pusmūžā. Vēlu nav. Dīvāns gan cer, ka tu tā domāsi.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Pārējais? Jā, bet…</h2>
+          <ul class="list">
+            <li><span class="nope">!</span><span>Miegs ir ļoti svarīgs, bet bez kustības tas nav pilna stratēģija.</span></li>
+            <li><span class="nope">!</span><span>Uzturs ir pamats, nevis aizvietotājs. Brokolis nevar noskriet tavā vietā.</span></li>
+            <li><span class="nope">!</span><span>Vitamīni un uztura bagātinātāji var palīdzēt tikai tad, ja ir trūkums.</span></li>
+            <li><span class="nope">!</span><span>Krūzīte kafijas nav kardio. Pat ja sirds uz brīdi domā citādi.</span></li>
+            <li><span class="nope">!</span><span>Intelektuāla aktivitāte trenē prātu, bet kardio uztur piegādes ceļus.</span></li>
+          </ul>
+          <div class="quote">Kustība = asinis = skābeklis = smadzenes, kas vēl nav padevušās birokrātijai.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plani" class="wrap section">
+      <h2 class="section-title">Izvēlies savu nākamo soli</h2>
+      <div class="cta-grid">
+        <a class="cta teal" href="#petijumi">
+          <div>
+            <h3>Pētījumu saraksts</h3>
+            <p>20 nozīmīgi pētījumi ar īsu skaidrojumu.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="cta red" href="#celvedis">
+          <div>
+            <h3>Kardio nodarbību ceļvedis</h3>
+            <p>Cik bieži, cik ilgi, kāds pulss.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <button class="cta yellow" id="todayBtn" type="button">
+          <div>
+            <h3>Sākt šodien</h3>
+            <p id="todayTask">Nospied un saņem vienkāršu uzdevumu.</p>
+          </div>
+          <span class="arrow">⚡</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="celvedis" class="wrap section">
+      <div class="card">
+        <h2 class="section-title">Kāds kardio 50+ vecumā ir optimāls?</h2>
+        <p class="sub">Sāc mierīgi. Ja ir sirds slimības, sāpes krūtīs, izteikts elpas trūkums, reiboņi vai ļoti augsts asinsspiediens — vispirms ārsta konsultācija.</p>
+        <div class="guide">
+          <div class="mini-facts">
+            <div class="mini-fact"><span>📅</span><span>4–6 nodarbības nedēļā. Ideāli: 5 reizes.</span></div>
+            <div class="mini-fact"><span>⏱️</span><span>35–50 min vienā reizē. Kopā 150–300 min nedēļā.</span></div>
+            <div class="mini-fact"><span>❤️</span><span>Mērens pulss: ap 60–75% no maksimālā pulsa.</span></div>
+            <div class="mini-fact"><span>🗣️</span><span>Tests: vari runāt īsos teikumos, bet dziedāt vairs negribas.</span></div>
+          </div>
+
+          <table aria-label="Pulsa tabula">
+            <thead>
+              <tr><th>Vecums</th><th>Maks. pulss</th><th>Mērens kardio 60–75%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>50</td><td>~170</td><td>102–128</td></tr>
+              <tr><td>55</td><td>~165</td><td>99–124</td></tr>
+              <tr><td>60</td><td>~160</td><td>96–120</td></tr>
+              <tr><td>65</td><td>~155</td><td>93–116</td></tr>
+            </tbody>
+          </table>
+
+          <div class="mini-facts">
+            <div class="mini-fact"><span>🚶</span><span>Ātra iešana vai nūjošana.</span></div>
+            <div class="mini-fact"><span>🚲</span><span>Ritenis vai velotrenažieris.</span></div>
+            <div class="mini-fact"><span>🏊</span><span>Peldēšana, eliptiskais, dejas.</span></div>
+            <div class="mini-fact"><span>🏋️</span><span>Pievieno 2 spēka treniņus nedēļā.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="petijumi" class="wrap section">
+      <h2 class="section-title">20 pētījumi un lielās atziņas</h2>
+      <p class="sub">Īsā versija: pētījumi nav visi vienādi un ne visi pierāda cēloņsakarību, bet kopējā bilde ir stabila — aktīvi cilvēki vidēji saglabā labāku sirds, asinsvadu un smadzeņu veselību.</p>
+      <div class="research-grid" id="studyList"></div>
+      <button class="btn yellow" id="showMore" type="button" style="margin-top:18px;">Parādīt visus / paslēpt</button>
+    </section>
+
+    <footer class="wrap disclaimer">
+      Šī lapa ir izglītojoša un iedvesmojoša, nevis individuāla medicīniska rekomendācija. Ja ir hroniskas slimības, sirds problēmas vai neparasti simptomi slodzes laikā, drošākais pirmais solis ir ārsta konsultācija. Propaganda — jā. Pašnāvnieciska pārslodze — nē.
+    </footer>
+  </main>
+
+  <script>
+    const tasks = [
+      "Šodien: 25 min ātra pastaiga. Bez varoņdarbiem. Bez sarunām ar dīvānu.",
+      "Šodien: 10 min iesildīšanās + 20 min mierīgs kardio + 5 min atsildīšanās.",
+      "Šodien: 6000 soļi. Ja jau ir 6000 — pieliec vēl 1000 un izliecies, ka tā bija ideja.",
+      "Šodien: kāpnes lifta vietā un 30 min pastaiga. Smadzenes pamanīs. Ego arī.",
+      "Šodien: pulss ap 105–120 vismaz 30 min. Runāt vari, dziedāt nevajag.",
+      "Šodien: nūjošana, velo vai ātra iešana. Galvenais — organisms nedrīkst noticēt, ka esi mēbele."
+    ];
+
+    const studies = [
+      ["Lancet Commission 2024", "Demences profilakses pārskats: fiziskā neaktivitāte ir viens no nozīmīgiem maināmiem riska faktoriem."],
+      ["JAMA Network Open 2025 / Framingham", "Augstāka fiziskā aktivitāte pusmūžā un vēlākā dzīvē saistīta ar zemāku demences risku."],
+      ["British Journal of Sports Medicine 2025 / UK Biobank", "Labāka kardiorespiratorā sagatavotība saistīta ar labāku kognitīvo funkciju un zemāku demences risku."],
+      ["Nature Medicine 2025", "Vairāk ikdienas soļu saistīti ar lēnāku kognitīvo kritumu cilvēkiem ar paaugstinātu Alcheimera risku."],
+      ["Nature Mental Health 2026 metaanalīze", "Miljoniem dalībnieku datos augstāka fiziskā sagatavotība saistīta ar zemāku demences un depresijas risku."],
+      ["Journal of Cerebral Blood Flow & Metabolism", "Aerobā slodze vecākiem cilvēkiem var uzlabot smadzeņu asinsplūsmu un samazināt artēriju stīvumu."],
+      ["Sports Medicine Open 2025", "Pārskats parāda aerobās slodzes pozitīvu ietekmi uz atmiņu, izpildfunkcijām un garastāvokli."],
+      ["Nature Medicine — soļu deva", "Praktiskais diapazons 5000–7500 soļi dienā daudzos datos izskatās kā saprātīgs mērķis."],
+      ["Excersion-VCI RCT 2025", "Ne visi īsie pētījumi rāda skaidru efektu; 14 nedēļas var būt par maz, lai mainītu smadzeņu perfūziju."],
+      ["JAMA Network Open 2024 metaanalīze", "Efekts nav maģija, bet populācijas līmenī fiziskā aktivitāte konsekventi saistās ar labāku kognitīvo veselību."],
+      ["Frontiers 2025 / MCI", "Aerobā slodze var uzlabot kognitīvos rādītājus cilvēkiem ar viegliem kognitīviem traucējumiem."],
+      ["2025 pārskati par kombinētu treniņu", "Labākais profils: kardio + spēks + kognitīvi izaicinājumi, nevis tikai viens instruments."],
+      ["Exercise type network meta-analysis 2025", "Dažādi vingrojumu veidi dod dažādus ieguvumus: aerobais — atmiņai, spēka treniņi — kopējai funkcijai."],
+      ["Resistance training meta-analysis 2025", "Spēka treniņš arī uzlabo kognitīvos rādītājus, bet tas neaizvieto kardio asinsrites efektu."],
+      ["Scientific Reports 2023", "Fiziska slodze var mainīt smadzeņu asinsplūsmu un izpildfunkciju rādītājus."],
+      ["UK Biobank 2025 / aktivitātes laiks", "Tiek pētīts ne tikai daudzums, bet arī tas, kā dienā izvietota mērena un intensīva aktivitāte."],
+      ["24 stundu kustību pētījumi 2025", "Laika pārdale no sēdēšanas uz miegu vai fizisku aktivitāti saistīta ar zemāku demences risku."],
+      ["Alcheimera riska metaanalīzes", "Augstāka fiziskā aktivitāte daudzos prospektīvos pētījumos saistīta ar zemāku Alcheimera slimības risku."],
+      ["MCI vingrojumu pārskati 2025", "Vingrojumi kopumā uzlabo MMSE, MoCA un citus kognitīvus rādītājus vieglu traucējumu grupās."],
+      ["Praktiskais konsenss", "Kustība nav vienīgais balsts, bet tā pozitīvi ietekmē gandrīz visus pārējos: miegu, spiedienu, cukuru, garastāvokli."
+      ]
+    ];
+
+    const list = document.getElementById('studyList');
+    const showMore = document.getElementById('showMore');
+    let expanded = false;
+
+    function renderStudies() {
+      const visible = expanded ? studies : studies.slice(0, 8);
+      list.innerHTML = visible.map((item, i) => `
+        <article class="study">
+          <b>${String(i + 1).padStart(2, '0')}. ${item[0]}</b>
+          <p>${item[1]}</p>
+        </article>
+      `).join('');
+      showMore.textContent = expanded ? 'Parādīt mazāk' : 'Parādīt visus 20 pētījumus';
+    }
+
+    renderStudies();
+    showMore.addEventListener('click', () => {
+      expanded = !expanded;
+      renderStudies();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const task = tasks[Math.floor(Math.random() * tasks.length)];
+      document.getElementById('todayTask').textContent = task;
+    });
+  </script>
+</body>
+</html>

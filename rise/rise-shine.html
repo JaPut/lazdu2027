@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>RISE&SHINE</title>
+<style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    animation: blinkBackground 1s infinite;
+  }
+  @keyframes blinkBackground {
+    50% {
+      background-color: red;
+    }
+  }
+  .colorful-text {
+    text-align: center;
+  }
+
+@media (max-width: 700px){
+  .rise-title{
+    position: fixed;
+    inset: 0;                 /* aizņem visu ekrānu */
+    display: grid;
+    place-items: center;      /* 100% centrā */
+    text-align: center;
+    margin: 0;
+    z-index: 50;
+    pointer-events: none;     /* lai netraucē klikšķiem (ja vajag) */
+  }
+
+  .rise-title span{
+    display: block;           /* katrs vārds savā rindā */
+    line-height: 1.05;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<!-- <div class="colorful-text" id="colorful-text">RISE AND SHINE!</div> -->
+ <h3 class="rise-title">
+  <span>RISE</span>
+  <span>AND</span>
+  <span>SHINE</span>
+</h3>
+
+<script>
+  function changeTextColor() {
+    const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+    const colorIndex = Math.floor(Math.random() * colors.length);
+    document.getElementById('colorful-text').style.color = colors[colorIndex];
+  }
+  setInterval(changeTextColor, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spēka programma mājās</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #a7f3d0;
+      --warning: #fde68a;
+      --border: rgba(255, 255, 255, 0.15);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(167, 243, 208, 0.16), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    header {
+      padding: clamp(28px, 6vw, 72px) 0 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent-2);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      margin: 0;
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0 10px;
+    }
+
+    .info-card,
+    .section,
+    .exercise,
+    .rule-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .info-card {
+      padding: 18px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .info-card span {
+      color: var(--muted);
+    }
+
+    .section {
+      padding: clamp(18px, 4vw, 30px);
+      margin-top: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .time {
+      white-space: nowrap;
+      color: var(--accent-2);
+      font-weight: 700;
+      background: rgba(167, 243, 208, 0.1);
+      border: 1px solid rgba(167, 243, 208, 0.24);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .warmup-list,
+    .stretch-list,
+    .combo-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 13px 14px;
+      color: var(--muted);
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .exercise {
+      padding: 18px;
+      box-shadow: none;
+      background: var(--panel-strong);
+    }
+
+    .exercise h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+    }
+
+    .sets {
+      display: inline-block;
+      color: #0f172a;
+      background: var(--accent-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 0.93rem;
+    }
+
+    .exercise p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(253, 230, 138, 0.11);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      color: var(--warning);
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .rule-card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    .rule-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer-box {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 243, 208, 0.12));
+      border: 1px solid var(--border);
+    }
+
+    .footer-box h2 {
+      margin-bottom: 8px;
+    }
+
+    .footer-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+        padding-bottom: 36px;
+      }
+
+      .quick-info,
+      .rules,
+      .exercise-grid,
+      .warmup-list,
+      .stretch-list,
+      .combo-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .time {
+        white-space: normal;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+
+      .info-card,
+      .section,
+      .exercise,
+      .rule-card,
+      .footer-box,
+      li {
+        background: #fff;
+        color: #111;
+        border-color: #ddd;
+        box-shadow: none;
+      }
+
+      .intro,
+      .exercise p,
+      li,
+      .rule-card p,
+      .footer-box p {
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="badge">Mājas spēka programma</div>
+      <h1>30 minūšu vingrojumu instrukcija mājās</h1>
+      <p class="intro">
+        Vienkārša, droša un efektīva programma ar hantelēm, stieni, solu vai krēslu.
+        Paredzēta spēka, stabilitātes, muguras un korsetes nostiprināšanai, īpaši kā labs papildinājums velo treniņiem.
+      </p>
+
+      <section class="quick-info" aria-label="Programmas kopsavilkums">
+        <div class="info-card">
+          <strong>Ilgums</strong>
+          <span>25–35 minūtes</span>
+        </div>
+        <div class="info-card">
+          <strong>Biežums</strong>
+          <span>2–3 reizes nedēļā</span>
+        </div>
+        <div class="info-card">
+          <strong>Temps</strong>
+          <span>Lēni, kontrolēti, bez raušanas</span>
+        </div>
+      </section>
+    </header>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>1. Iesildīšanās</h2>
+        <span class="time">5 min</span>
+      </div>
+      <ul class="warmup-list">
+        <li><strong>Roku apļi</strong><br />1 minūti mierīgā tempā.</li>
+        <li><strong>Lēni pietupieni</strong><br />15 reizes bez steigas.</li>
+        <li><strong>Korpusa pagriezieni</strong><br />1 minūti, kustību veicot saudzīgi.</li>
+        <li><strong>Viegla stiepšanās</strong><br />Pleci, mugura un kājas bez sāpēm.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>2. Kājas un korsete</h2>
+        <span class="time">Spēks + stabilitāte</span>
+      </div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <h3>Pietupieni ar hantelēm vai stieni</h3>
+          <span class="sets">10–12 reizes × 2–3 piegājieni</span>
+          <p>Stāvi stabili, muguru turi taisnu, kustību veic lēni. Celies augšā ar izelpu.</p>
+        </article>
+        <article class="exercise">
+          <h3>Uzkāpieni uz sola vai krēsla</h3>
+          <span class="sets">8–10 reizes katrai kājai × 2 piegājieni</span>
+          <p>Uzkāp kontrolēti, nelec. Ceļam jāvirzās stabili, bez krišanas uz iekšu.</p>
+        </article>
+      </div>
+      <div class="note">Svarīgi: labāk mazāks svars un laba tehnika nekā lielāks svars ar nestabilām kustībām.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>3. Krūtis un rokas</h2>
+        <span class="time">Spiešanas kustības</span>
+      </div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <h3>Spiešana guļus ar hantelēm vai stieni</h3>
+          <span class="sets">8–12 reizes × 2–3 piegājieni</span>
+          <p>Nolaid svaru kontrolēti, spied augšā ar izelpu. Neaizturi elpu.</p>
+        </article>
+        <article class="exercise">
+          <h3>Atspiešanās vai atspiešanās pret soli</h3>
+          <span class="sets">8–15 reizes × 2 piegājieni</span>
+          <p>Izvēlies vieglāku variantu, ja vajag. Galvenais — taisns ķermenis un mierīgs temps.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>4. Mugura</h2>
+        <span class="time">Ļoti svarīgi</span>
+      </div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <h3>Vilkšana pie sevis ar hanteli uz sola</h3>
+          <span class="sets">8–12 reizes katrai rokai × 2–3 piegājieni</span>
+          <p>Balsties uz sola, muguru turi stabilu. Velc elkoni atpakaļ, nevis tikai roku augšā.</p>
+        </article>
+        <article class="exercise">
+          <h3>Muguras iztaisnošana uz krēsla</h3>
+          <span class="sets">10–15 reizes × 2 piegājieni</span>
+          <p>Kustība ir maza un kontrolēta. Mērķis ir aktivizēt muguru, nevis pārliekties.</p>
+        </article>
+      </div>
+      <div class="note">Šī daļa palīdz mugurai, īpaši tad, ja ikdienā vai velo laikā mugura mēdz nogurt.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>5. Korsete un vēders</h2>
+        <span class="time">Stabilitāte</span>
+      </div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <h3>Presīte uz sola</h3>
+          <span class="sets">10–15 reizes × 2 piegājieni</span>
+          <p>Celies tikai tik augstu, cik vari izdarīt bez raušanas. Kaklu neturi saspringtu.</p>
+        </article>
+        <article class="exercise">
+          <h3>Planks jeb balsts</h3>
+          <span class="sets">20–40 sekundes × 2 piegājieni</span>
+          <p>Turiet ķermeni taisnu. Ja jostasvieta krīt uz leju, samazini laiku.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>6. Noslēgums</h2>
+        <span class="time">3–5 min</span>
+      </div>
+      <ul class="stretch-list">
+        <li><strong>Kāju stiepšana</strong><br />Priekšējā un aizmugurējā augšstilba daļa.</li>
+        <li><strong>Mugura</strong><br />Maigas kustības bez sāpju provocēšanas.</li>
+        <li><strong>Pleci</strong><br />Atbrīvo plecus un rokas pēc spiešanas vingrojumiem.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Svarīgākie drošības noteikumi</h2>
+      </div>
+      <div class="rules">
+        <div class="rule-card">
+          <h3>Svara izvēle</h3>
+          <p>Izvēlies tādu svaru, lai pēdējās 2 reizes būtu grūtas, bet tehnika joprojām laba.</p>
+        </div>
+        <div class="rule-card">
+          <h3>Elpošana</h3>
+          <p>Spiežot vai ceļot — izelpa. Nolaižot vai atgriežoties sākuma pozīcijā — ieelpa.</p>
+        </div>
+        <div class="rule-card">
+          <h3>Kustību kontrole</h3>
+          <p>Nekādas raušanas. Kustība ir lēna, stabila un apzināta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Kā kombinēt ar velo</h2>
+      </div>
+      <ul class="combo-list">
+        <li><strong>1. diena</strong><br />Velo</li>
+        <li><strong>2. diena</strong><br />Velo vai atpūta</li>
+        <li><strong>3. diena</strong><br />Šī spēka programma</li>
+        <li><strong>Tālāk</strong><br />Atkārto ciklu pēc pašsajūtas.</li>
+      </ul>
+    </section>
+
+    <section class="footer-box">
+      <h2>Galvenais fokuss</h2>
+      <p>
+        Mugura un korsete dod stabilitāti, kājas palīdz velo, bet kustību kvalitāte vienmēr ir svarīgāka par svaru.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

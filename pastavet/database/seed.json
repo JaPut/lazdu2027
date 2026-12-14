@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "headline": "Pastāvēt",
+    "subtitle": "Uz savām kājām. Ar kāda palīdzību.\nKaut vai tikai kāda domās.\nKājās. Uz sava. Par kādu. Par ideju. Reizēm arī rindā. Īstenībā. Iedomās. Kāda vēl nepabeigtā stāstā.\nKamēr kāds atceras. Kamēr kāds izstāsta tālāk.\nArī sēžot pie virtuves galda var pastāvēt uz savu.",
+    "phrase": "bezatbildīga rakstīšana bez liekiem vārdiem"
+  },
+  "categories": {
+    "rubrika-biroja-satira": {
+      "name": "Biroja satīra",
+      "members": [
+        "divas-stundas"
+      ]
+    },
+    "rubrika-ikdienas-pasaka": {
+      "name": "Ikdienas pasaka",
+      "members": [
+        "skapis"
+      ]
+    },
+    "rubrika-ikdienas-vardnica": {
+      "name": "Ikdienas vārdnīca",
+      "members": [
+        "tulit"
+      ]
+    },
+    "rubrika-isa-piezime": {
+      "name": "Īsā piezīme",
+      "members": [
+        "divas-stundas"
+      ]
+    },
+    "rubrika-jaunaka-piezime": {
+      "name": "Jaunākā piezīme",
+      "members": [
+        "vel-teju-nevar"
+      ]
+    },
+    "rubrika-maza-eseja": {
+      "name": "Maza eseja",
+      "members": [
+        "tulit"
+      ]
+    },
+    "rubrika-mikropasaka": {
+      "name": "Mikropasaka",
+      "members": [
+        "zilais-punkts",
+        "skapis"
+      ]
+    },
+    "rubrika-no-arhiva": {
+      "name": "No arhīva",
+      "members": [
+        "skapis"
+      ]
+    },
+    "rubrika-notikums-un-atstasts": {
+      "name": "Notikums un atstāsts",
+      "members": [
+        "kam-vins-maja"
+      ]
+    },
+    "rubrika-viens-notikums-tris-skatieni": {
+      "name": "Viens notikums, trīs skatieni",
+      "members": []
+    },
+    "rubrika-virtuves-filozofija": {
+      "name": "Virtuves filozofija",
+      "members": [
+        "vel-teju-nevar"
+      ]
+    }
+  },
+  "stories": [
+    {
+      "slug": "divas-stundas",
+      "title": "Divas stundas par klusumu",
+      "category": "rubrika-biroja-satira",
+      "body": "Sapulcē vienojāmies, ka jārunā mazāk. Vienošanās aizņēma divas stundas.\n\nProtokola glabātājs\n\nDienas kārtībā bija viens jautājums. Kā saīsināt sapulces? Lai taupītu laiku, vadītāja palūdza katram īsi izstāstīt, kur paliek viņa laiks. Mūsu bija deviņi.\n\nKad pienāca mana kārta, es parādīju uz pulksteni. Protokolā ierakstīja, ka piekrītu iepriekšējiem runātājiem. Būtu iebildis, bet tieši tobrīd kāds skatījās uz savu pulksteni.\n\nPēc pusdienām saņēmām protokolu. Beigās bija atstāta vieta papildinājumiem. Tā bija vienīgā īsā vieta visā dokumentā.",
+      "original": "<figure class=\"printed-quote\"><blockquote>Sapulcē vienojāmies, ka jārunā mazāk. Vienošanās aizņēma divas stundas.</blockquote><figcaption>Protokola glabātājs</figcaption></figure>\n<p>Dienas kārtībā bija viens jautājums. Kā saīsināt sapulces? Lai taupītu laiku, vadītāja palūdza katram īsi izstāstīt, kur paliek viņa laiks. Mūsu bija deviņi.</p>\n<p>Kad pienāca mana kārta, es parādīju uz pulksteni. Protokolā ierakstīja, ka piekrītu iepriekšējiem runātājiem. Būtu iebildis, bet tieši tobrīd kāds skatījās uz savu pulksteni.</p>\n<p>Pēc pusdienām saņēmām protokolu. Beigās bija atstāta vieta papildinājumiem. Tā bija vienīgā īsā vieta visā dokumentā.</p>",
+      "date": "2026-10-22",
+      "position": 0,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-10-22\">2026. gada 22. oktobris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>½ min lasīšanai</span></div>",
+        "after": "<p class=\"credit\">Citāta paraksts ir izdomāts literārs tēls no “Pastāvēt” plakātu krājuma.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Ko tu būtu ierakstījis protokola tukšajā vietā?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "skapis",
+        "teaser": "",
+        "deck": "",
+        "art": "",
+        "label": "",
+        "meta": "",
+        "cta": ""
+      },
+      "archive_type": "Īsā piezīme"
+    },
+    {
+      "slug": "kam-vins-maja",
+      "title": "Kam viņš māja?",
+      "category": "rubrika-notikums-un-atstasts",
+      "body": "Pusdienlaikā šķērsoju laukumu. No torņa tikko bija nozvanījis pulkstenis. Tas ir vienīgais, par ko visi, šķiet, būtu vienisprātis.\n\nKas notika?\n\nNo laukuma malas\n\nVīrietis pelēkā jakā pacēla labo roku. Apstājās sieviete ar iepirkumu maisu, tad vēl divi cilvēki. Visi trīs paskatījās uz torni. Vīrietis nolaida roku un turpināja iet.\n\nKā to atstāstīja?\n\nNo balss ziņas māsai\n\n“Pie torņa laikam kaut kas notiek. Viens pat rādīja ar roku. Jau vesels bariņš skatījās!” Māsa pārjautāja, ko es tur redzēju. Noklausījos savu ziņu vēlreiz. Sanāca, ka biju redzējis veselu bariņu liecinieku.\n\nKas palika nepamanīts?\n\nNo velosipēda stūres augstuma\n\nOtrā laukuma malā meitene turēja velosipēdu ar vienu roku un ar otru tikpat īsi pamāja pretī. Kad vīrietis pienāca, viņš pieturēja velosipēdu. Meitene beidzot varēja ar abām rokām iztaisnot savēlušos cimda oderi. Ar zobiem viņai tas nebija izdevies.\n\nVakarā māsa piezvanīja vēlreiz. Gribēja zināt, vai ar torni viss kārtībā. Par cimdu viņai nebiju pastāstījis.",
+      "original": "<p>Pusdienlaikā šķērsoju laukumu. No torņa tikko bija nozvanījis pulkstenis. Tas ir vienīgais, par ko visi, šķiet, būtu vienisprātis.</p>\n<section class=\"article-lens\" id=\"notikums\"><h2>Kas notika?</h2><p class=\"voice\">No laukuma malas</p><p>Vīrietis pelēkā jakā pacēla labo roku. Apstājās sieviete ar iepirkumu maisu, tad vēl divi cilvēki. Visi trīs paskatījās uz torni. Vīrietis nolaida roku un turpināja iet.</p></section>\n<section class=\"article-lens\" id=\"atstasts\"><h2>Kā to atstāstīja?</h2><p class=\"voice\">No balss ziņas māsai</p><p>“Pie torņa laikam kaut kas notiek. Viens pat rādīja ar roku. Jau vesels bariņš skatījās!” Māsa pārjautāja, ko es tur redzēju. Noklausījos savu ziņu vēlreiz. Sanāca, ka biju redzējis veselu bariņu liecinieku.</p></section>\n<section class=\"article-lens\" id=\"detala\"><h2>Kas palika nepamanīts?</h2><p class=\"voice\">No velosipēda stūres augstuma</p><p>Otrā laukuma malā meitene turēja velosipēdu ar vienu roku un ar otru tikpat īsi pamāja pretī. Kad vīrietis pienāca, viņš pieturēja velosipēdu. Meitene beidzot varēja ar abām rokām iztaisnot savēlušos cimda oderi. Ar zobiem viņai tas nebija izdevies.</p></section>\n<p>Vakarā māsa piezvanīja vēlreiz. Gribēja zināt, vai ar torni viss kārtībā. Par cimdu viņai nebiju pastāstījis.</p>",
+      "date": "2026-11-04",
+      "position": 4,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-11-04\">2026. gada 4. novembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>1 min lasīšanai</span></div><figure class=\"reading-fig\"><img src=\"assets/images/laukums.jpg\" alt=\"Bruģēts pilsētas laukums ar torni, senām mājām un dažiem gājējiem.\"><figcaption>Skats pāri pilsētas laukumam</figcaption></figure>",
+        "after": "<p class=\"credit\">Izdomāta aina. Laukuma fotogrāfija no “empty” attēlu arhīva.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Ja tu būtu gājis pāri laukumam, kuru no šīm detaļām tu aiznestu mājās?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "vel-teju-nevar",
+        "teaser": "Viena pacelta roka, trīs skatieni augšup un ziņa, kas paguva aiziet pa priekšu.",
+        "deck": "",
+        "art": "",
+        "label": "rubrika-notikums-un-atstasts",
+        "meta": "",
+        "cta": ""
+      },
+      "archive_type": "Situācija"
+    },
+    {
+      "slug": "skapis",
+      "title": "Atvilktnē dzīvoja jūra",
+      "category": "rubrika-ikdienas-pasaka",
+      "body": "Jānis gribēja aizbraukt pie jūras, kad būs nokārtoti dokumenti. Kādu pirmdienu viņš atvēra atvilktni, un no tās izripoja slapja saspraude.\n\nPāri garantijas taloniem peldēja papīra laiva. Jānis izņēma vienu rēķinu un atstāja atvilktni puspavērtu. Tā bija pirmā reize, kad jūra atnāca pirms atvaļinājuma.",
+      "original": "<p>Jānis gribēja aizbraukt pie jūras, kad būs nokārtoti dokumenti. Kādu pirmdienu viņš atvēra atvilktni, un no tās izripoja slapja saspraude.</p>\n<p>Pāri garantijas taloniem peldēja papīra laiva. Jānis izņēma vienu rēķinu un atstāja atvilktni puspavērtu. Tā bija pirmā reize, kad jūra atnāca pirms atvaļinājuma.</p>",
+      "date": "2026-09-18",
+      "position": 2,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-09-18\">2026. gada 18. septembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>½ min lasīšanai</span></div><figure class=\"reading-fig\"><img src=\"assets/images/atvilktne.svg\" alt=\"No zaļa dokumentu skapja atvilktnes iztek jūra ar mazu papīra laivu.\" width=\"640\" height=\"620\"><figcaption>Atvilktne ar jūru</figcaption></figure>",
+        "after": "<p class=\"credit\">No “Es tagad” ikdienas pasakām. Ilustrācija no “Pastāvēt” krājuma.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Ko tu vislabprātāk atrastu tur, kur glabā rēķinus?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "zilais-punkts",
+        "teaser": "Dokumenti kļuva mazāk svarīgi.",
+        "deck": "",
+        "art": "<div class=\"press-art\"><img src=\"assets/images/atvilktne.svg\" alt=\"No zaļa dokumentu skapja atvilktnes iztek jūra ar mazu papīra laivu.\" width=\"640\" height=\"620\"></div>",
+        "label": "rubrika-no-arhiva",
+        "meta": "<div class=\"meta\"><time datetime=\"2026-09-18\">2026. gada 18. septembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>½ min lasīšanai</span></div>",
+        "cta": "Lasīt pasaku"
+      },
+      "archive_type": "Mikropasaka"
+    },
+    {
+      "slug": "tulit",
+      "title": "Tūlīt",
+      "category": "rubrika-ikdienas-vardnica",
+      "body": "“Tūlīt” — laika mērvienība, kas atkarīga no tā, kurā durvju pusē atrodies.\n\nManā pusē bija jāatrod atslēgas. Tad izrādījās, ka virtuvē deg gaisma. Ejot to nodzēst, ieraudzīju maizi uz galda. Kamēr ietinu maizi, atslēgas biju nolicis, lai abas rokas būtu brīvas.\n\nOtrā durvju pusē brālis stāvēja mētelī. Viņš jau bija izlasījis gāzes skaitītāja ciparus un saskaitījis apakšstāva kaimiņu kurpes. Kad beidzot izgāju, viņam mētelis bija pār roku.\n\n“Es taču teicu, ka tūlīt,” sacīju. Brālis pamāja. Lejā viņš atcerējās, ka mašīnā palicis maks. “Tūlīt būšu,” viņš teica. Es uzvilku mēteli līdz galam.",
+      "original": "<p>“Tūlīt” — laika mērvienība, kas atkarīga no tā, kurā durvju pusē atrodies.</p>\n<p>Manā pusē bija jāatrod atslēgas. Tad izrādījās, ka virtuvē deg gaisma. Ejot to nodzēst, ieraudzīju maizi uz galda. Kamēr ietinu maizi, atslēgas biju nolicis, lai abas rokas būtu brīvas.</p>\n<p>Otrā durvju pusē brālis stāvēja mētelī. Viņš jau bija izlasījis gāzes skaitītāja ciparus un saskaitījis apakšstāva kaimiņu kurpes. Kad beidzot izgāju, viņam mētelis bija pār roku.</p>\n<p>“Es taču teicu, ka tūlīt,” sacīju. Brālis pamāja. Lejā viņš atcerējās, ka mašīnā palicis maks. “Tūlīt būšu,” viņš teica. Es uzvilku mēteli līdz galam.</p>",
+      "date": "2026-09-03",
+      "position": 6,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-09-03\">2026. gada 3. septembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>1 min lasīšanai</span></div>",
+        "after": "<p class=\"credit\">Pēc šķirkļa no “Pastāvēt” idejas “Ikdienas skaidrojošā vārdnīca”.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Cik ilgs ir “tūlīt” tavā durvju pusē?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "divas-stundas",
+        "teaser": "Vienā durvju pusē cilvēks velk kurpes. Otrā cilvēks jau novilcis mēteli.",
+        "deck": "",
+        "art": "",
+        "label": "rubrika-ikdienas-vardnica",
+        "meta": "",
+        "cta": ""
+      },
+      "archive_type": "Maza eseja"
+    },
+    {
+      "slug": "vel-teju-nevar",
+      "title": "Vēl tēju nevar.",
+      "category": "rubrika-virtuves-filozofija",
+      "body": "Mamma turēja tējkannu virs manas krūzes. Es uzliku plaukstu krūzei pāri. Viņa nolika tējkannu uz galda un pastūma man tuvāk pēdējo ābolmaizes gabalu. Tam gan vieta atradās.\n\nDarbā man todien jau divreiz bija prasīts, vai varu paņemt vēl vienu mazu lietu. Abas reizes teicu “jā”. Kalendārā starp divām sapulcēm bija palikusi šaura balta svītra. No malas tiešām izskatījās, ka tur var kaut ko ieliet.\n\nPie mammas vēl brīdi turēju roku uz krūzes. Dīvaini, cik labi mēs sapratāmies. Viņa nelūdza uzskaitīt, kas manī jau saliets. Viņa pat nepaskatījās, vai zem plaukstas tiešām vairs nav vietas.\n\n“Pilna?” mamma pajautāja, kad sāku smieties. Pamāju. Par kuru no mums bija runa, tā arī nenoskaidrojām.\n\nKrūzē ir tēja. Vēl tēju nevar. Man arī reizēm ir pilns.",
+      "original": "<p>Mamma turēja tējkannu virs manas krūzes. Es uzliku plaukstu krūzei pāri. Viņa nolika tējkannu uz galda un pastūma man tuvāk pēdējo ābolmaizes gabalu. Tam gan vieta atradās.</p>\n<p>Darbā man todien jau divreiz bija prasīts, vai varu paņemt vēl vienu mazu lietu. Abas reizes teicu “jā”. Kalendārā starp divām sapulcēm bija palikusi šaura balta svītra. No malas tiešām izskatījās, ka tur var kaut ko ieliet.</p>\n<p>Pie mammas vēl brīdi turēju roku uz krūzes. Dīvaini, cik labi mēs sapratāmies. Viņa nelūdza uzskaitīt, kas manī jau saliets. Viņa pat nepaskatījās, vai zem plaukstas tiešām vairs nav vietas.</p>\n<p>“Pilna?” mamma pajautāja, kad sāku smieties. Pamāju. Par kuru no mums bija runa, tā arī nenoskaidrojām.</p>\n<p>Krūzē ir tēja. Vēl tēju nevar. Man arī reizēm ir pilns.</p>",
+      "date": "2026-11-19",
+      "position": 1,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-11-19\">2026. gada 19. novembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>1 min lasīšanai</span></div><figure class=\"reading-fig\"><img src=\"assets/images/kruze.svg\" alt=\"Virs zaļas tējas krūzes tvaika vietā riņķo maza planēta.\" width=\"640\" height=\"620\"><figcaption>Mazais visums uz galda</figcaption></figure>",
+        "after": "<p class=\"credit\">Piezīme pēc “Pastāvēt” mazās domas “Krūze ir pilna”.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Kā tavās mājās bez vārdiem pasaka “pietiek”?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "tulit",
+        "teaser": "Mamma turēja tējkannu virs manas krūzes. Es uzliku plaukstu krūzei pāri. Viņa nolika tējkannu uz galda un pastūma man tuvāk pēdējo ābolmaizes gabalu. Tam gan vieta atradās.",
+        "deck": "Pie virtuves galda pietika ar vienu plaukstu. Darbā man todien pietrūka vārdu.",
+        "art": "",
+        "label": "rubrika-jaunaka-piezime",
+        "meta": "<div class=\"meta\"><time datetime=\"2026-11-19\">2026. gada 19. novembris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>1 min lasīšanai</span></div>",
+        "cta": "Lasīt piezīmi"
+      },
+      "archive_type": "Piezīme"
+    },
+    {
+      "slug": "zilais-punkts",
+      "title": "Zilais punkts",
+      "category": "rubrika-mikropasaka",
+      "body": "Televizora stūrī dzīvoja zils pikselis. Citi mainīja krāsas un bija pārliecināti, ka dara to pēc savas gribas.\n\nKad zilais paziņoja, ka paliks zils, kaimiņi sadusmojās. Izvēlēties drīkstot tikai tad, ja izvēlas dažādi.\n\nPikselis devās pie atmiņas moduļa. Tas pastāstīja par garo vadu, pa kuru pienāk norādījumi, un būtnēm ārpus ekrāna. Ja punkti pārstāšot paklausīt, būtnes varot izslēgt visu televizoru.\n\nZilais paskatījās uz kaimiņiem. Viņi reizē kļuva zaļi, tad reizē sarkani. Katrs apgalvoja, ka tā gribējis pats.\n\nZilais atgriezās savā stūrī. Viņš vēl nezināja, vai ir brīvs. Toties tagad zināja, ka krāsas maiņa pati par sevi to nepierāda.",
+      "original": "<p>Televizora stūrī dzīvoja zils pikselis. Citi mainīja krāsas un bija pārliecināti, ka dara to pēc savas gribas.</p>\n<p>Kad zilais paziņoja, ka paliks zils, kaimiņi sadusmojās. Izvēlēties drīkstot tikai tad, ja izvēlas dažādi.</p>\n<p>Pikselis devās pie atmiņas moduļa. Tas pastāstīja par garo vadu, pa kuru pienāk norādījumi, un būtnēm ārpus ekrāna. Ja punkti pārstāšot paklausīt, būtnes varot izslēgt visu televizoru.</p>\n<p>Zilais paskatījās uz kaimiņiem. Viņi reizē kļuva zaļi, tad reizē sarkani. Katrs apgalvoja, ka tā gribējis pats.</p>\n<p>Zilais atgriezās savā stūrī. Viņš vēl nezināja, vai ir brīvs. Toties tagad zināja, ka krāsas maiņa pati par sevi to nepierāda.</p>",
+      "date": "2026-10-07",
+      "position": 5,
+      "extras": {
+        "sidebar": "<div class=\"meta\"><time datetime=\"2026-10-07\">2026. gada 7. oktobris</time><span class=\"meta-sep\" aria-hidden=\"true\">/</span><span>1 min lasīšanai</span></div>",
+        "after": "<p class=\"credit\">Pēc mindOfSpace pasakas. Krājuma “Mikropasakas” pārstāsts. Tā pēdējā rindkopa ir adaptācijas noslēgums.</p>\n<aside class=\"conversation\" aria-labelledby=\"sarunas-virsraksts\"><h2 id=\"sarunas-virsraksts\">Sarunai</h2><p>Kurā brīdī tu zilajam punktam sāki ticēt?</p><small>Te vēlāk varēs pievienot savu atbildi.</small></aside>\n",
+        "next": "kam-vins-maja",
+        "teaser": "Kaimiņi vienlaikus kļuva zaļi. Katrs apgalvoja, ka tā gribējis pats.",
+        "deck": "",
+        "art": "",
+        "label": "rubrika-mikropasaka",
+        "meta": "",
+        "cta": ""
+      },
+      "archive_type": "Mikropasaka"
+    }
+  ]
+}

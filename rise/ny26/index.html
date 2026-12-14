@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nākamā gada prognoze — 19 scenāriji</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --txt: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.84);
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+
+      /* topbar augstums lai neuzkāptu uz satura */
+      --tb: 10vh;
+
+      /* VH/VW tipogrāfija (desktop): vienota mēra vienība */
+      --u: min(1.35vh, 1.05vw);
+      --fs-base: calc(var(--u) * 1.55);
+      --fs-small: calc(var(--u) * 1.15);
+      --fs-h1: calc(var(--u) * 1.75);
+      --fs-hero: calc(var(--u) * 3.4);
+      --fs-cardtitle: calc(var(--u) * 2.35);
+      --fs-choice: calc(var(--u) * 1.65);
+      --fs-reveal: calc(var(--u) * 2.45);
+
+      --radius: calc(var(--u) * 2.2);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--txt);
+      font-size: var(--fs-base);
+      background: radial-gradient(1200px 800px at 20% 10%, #2a2eff33, transparent 55%),
+                  radial-gradient(900px 700px at 85% 25%, #00ffd533, transparent 55%),
+                  radial-gradient(1000px 900px at 55% 90%, #ff3df033, transparent 60%),
+                  linear-gradient(120deg, #070a12, #0b1020 60%, #070a12);
+      overflow:hidden;
+    }
+
+    /* Animated gradient veil */
+    .veil{
+      position: fixed;
+      inset: -40%;
+      background: conic-gradient(from 90deg, #ff3df0, #00ffd5, #2a2eff, #ffb703, #ff3df0);
+      opacity: .18;
+      filter: blur(60px);
+      animation: spin 18s linear infinite;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Floating blobs */
+    .blob{
+      position: fixed;
+      width: 60vh; height: 60vh;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%),
+                  radial-gradient(circle at 70% 70%, rgba(255,255,255,.10), rgba(255,255,255,0) 55%);
+      filter: blur(2px);
+      opacity: .35;
+      pointer-events:none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .blob.b1{ left:-18vh; top:-12vh; transform: rotate(20deg); animation-duration: 16s; }
+    .blob.b2{ right:-22vh; top:14vh; transform: rotate(-10deg); animation-duration: 19s; }
+    .blob.b3{ left:20%; bottom:-28vh; transform: rotate(8deg); animation-duration: 17s; opacity:.28; }
+    @keyframes drift{
+      from{ transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+      to{ transform: translate3d(60px, 30px, 0) scale(1.05) rotate(12deg); }
+    }
+
+    /* Desktop only guard */
+    .desktop-guard{
+      position: fixed;
+      inset: 0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 3vh 3vw;
+      background: #0a0f1e;
+      z-index: 9999;
+      text-align:center;
+    }
+    .desktop-guard .card{
+      width:min(900px, 92vw);
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: calc(var(--u) * 2.2);
+    }
+    .desktop-guard h2{ margin:0 0 calc(var(--u) * 1); font-size: calc(var(--u) * 2.2); }
+    .desktop-guard p{ margin:0; color: var(--muted); line-height:1.5; font-size: calc(var(--u) * 1.4); }
+
+    @media (max-width: 900px), (pointer: coarse){
+      .desktop-guard{ display:flex; }
+    }
+
+    /* App layout */
+    .app{
+      position: relative;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 2vh 2vw;
+    }
+
+    /* Full desktop fill */
+    .shell{
+      width: 96vw;
+      height: 92vh;
+      border-radius: calc(var(--u) * 3.2);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.07));
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar{
+      height: var(--tb);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 0 calc(var(--u) * 2.2);
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 5;
+    }
+    .brand{
+      display:flex;
+      gap: calc(var(--u) * 1.2);
+      align-items:center;
+      user-select:none;
+      min-width: 0;
+    }
+    .logo{
+      width: calc(var(--u) * 4.2);
+      height: calc(var(--u) * 4.2);
+      border-radius: calc(var(--u) * 1.2);
+      background: radial-gradient(circle at 30% 30%, #ffffffaa, #ffffff00 55%),
+                  conic-gradient(from 180deg, #ff3df0, #00ffd5, #2a2eff, #ffb703, #ff3df0);
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.22);
+      flex: 0 0 auto;
+    }
+    .brand h1{
+      font-size: var(--fs-h1);
+      margin:0;
+      letter-spacing: .2px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .brand .sub{
+      font-size: var(--fs-small);
+      color: var(--muted);
+      margin-top: calc(var(--u) * .2);
+      line-height: 1.15;
+    }
+
+    .pill{
+      font-size: var(--fs-small);
+      padding: calc(var(--u) * .7) calc(var(--u) * 1.2);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Screens */
+    .screen{
+      position:absolute;
+      inset: var(--tb) 0 0 0;
+      padding: calc(var(--u) * 2.2);
+      display:grid;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .28s ease, transform .28s ease;
+      z-index: 1;
+    }
+    .screen.is-active{
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* INTRO: vertikāli centrēts */
+    .intro{
+      grid-template-columns: 1.15fr .85fr;
+      gap: calc(var(--u) * 1.6);
+      align-content: center;            /* <-- fix: vertikālais centrs */
+      height: calc(92vh - var(--tb));
+    }
+
+    .hero{
+      padding: calc(var(--u) * 2.4);
+      border-radius: calc(var(--u) * 2.6);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .hero h2{
+      margin:0 0 calc(var(--u) * 1);
+      font-size: var(--fs-hero);
+      letter-spacing: -0.8px;
+      line-height: 1.05;
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: calc(var(--u) * 1.55);
+    }
+
+    .cta{
+      padding: calc(var(--u) * 2.4);
+      border-radius: calc(var(--u) * 2.6);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.16);
+      display:flex;
+      flex-direction: column;
+      justify-content: center;          /* <-- fix: iekšā centrēts */
+      gap: calc(var(--u) * 1.2);
+      min-height: 0;
+    }
+    .cta .hint{
+      font-size: calc(var(--u) * 1.4);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .btn{
+      appearance:none;
+      border: 0;
+      cursor:pointer;
+      border-radius: calc(var(--u) * 1.8);
+      padding: calc(var(--u) * 1.35) calc(var(--u) * 1.8);
+      font-weight: 900;
+      letter-spacing:.2px;
+      color: #0a0f1e;
+      background: linear-gradient(135deg, #ffffff, #dffcff);
+      box-shadow: 0 14px 30px rgba(0,0,0,.26);
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      font-size: calc(var(--u) * 1.55);
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .btn.secondary{
+      background: rgba(255,255,255,.10);
+      color: var(--txt);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: none;
+      font-weight: 800;
+    }
+
+    .tasks{
+      height: calc(92vh - var(--tb));
+      grid-template-rows: auto 1fr auto;
+      gap: calc(var(--u) * 1.2);
+      align-content: stretch;
+    }
+
+    .progress{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: calc(var(--u) * 1.2);
+      padding: calc(var(--u) * 1.2) calc(var(--u) * 1.4);
+      border-radius: calc(var(--u) * 2);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .progress .left{
+      display:flex;
+      align-items:baseline;
+      gap: calc(var(--u) * 1.0);
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .progress .step{
+      font-weight: 900;
+      font-size: calc(var(--u) * 1.65);
+    }
+    .progress .desc{
+      color: var(--muted);
+      font-size: calc(var(--u) * 1.35);
+    }
+
+    .bar{
+      flex:1;
+      height: calc(var(--u) * 0.9);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      min-width: 0;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ffd5, #ff3df0, #ffb703);
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    .task-card{
+      padding: calc(var(--u) * 2.4);
+      border-radius: calc(var(--u) * 2.6);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 50px rgba(0,0,0,.20);
+      height: 100%;
+      min-height: 0;
+      display:flex;
+      flex-direction: column;
+      overflow: hidden;
+      justify-content: center;          /* mazliet centrēt saturu */
+    }
+    .task-card h3{
+      margin: 0 0 calc(var(--u) * 0.9);
+      font-size: var(--fs-cardtitle);
+      letter-spacing:-.3px;
+      color: rgba(255,255,255,.98);
+      line-height: 1.05;
+    }
+    .task-card p{
+      margin: 0 0 calc(var(--u) * 1.4);
+      color: rgba(255,255,255,.86);
+      line-height: 1.5;
+      font-size: calc(var(--u) * 1.55);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: calc(var(--u) * 1.0);
+    }
+    .chip{
+      padding: calc(var(--u) * 1.15) calc(var(--u) * 1.35);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      font-weight: 900;
+      font-size: calc(var(--u) * 1.55);
+      color: var(--txt);
+    }
+    .chip:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .chip.good{
+      border-color: rgba(0,255,213,.55);
+      background: rgba(0,255,213,.14);
+      color: #eaffff;
+    }
+
+    .choices{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: calc(var(--u) * 1.2);
+      margin-top: calc(var(--u) * 0.5);
+      width: 100%;
+    }
+    .choice{
+      border-radius: calc(var(--u) * 2.0);
+      padding: calc(var(--u) * 1.4) calc(var(--u) * 1.4);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      min-height: calc(var(--u) * 6.6);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: calc(var(--u) * 1.0);
+    }
+    .choice:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .choice:active{ transform: translateY(1px); }
+    .choice strong{ font-size: var(--fs-choice); font-weight: 900; }
+
+    .badge{
+      font-size: calc(var(--u) * 1.2);
+      padding: calc(var(--u) * .55) calc(var(--u) * .9);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--muted);
+      white-space:nowrap;
+      font-weight: 800;
+    }
+
+    .footer-actions{
+      display:flex;
+      justify-content:space-between;
+      gap: calc(var(--u) * 1.2);
+      align-items:center;
+      color: var(--muted);
+      font-size: calc(var(--u) * 1.15);
+      padding-top: calc(var(--u) * 0.2);
+    }
+
+    /* Reveal (full screen, light background, black text) */
+    .reveal{
+      position: fixed;
+      inset: 0;
+      background: #f7f6f2;
+      color: #111;
+      display:none;
+      z-index: 1000;
+    }
+    .reveal.is-open{ display:block; }
+
+    .reveal .inner{
+      height: 100vh;
+      width: 100vw;
+      overflow:auto;
+      padding: 2.8vh 3vw;
+    }
+
+    .reveal .paper{
+      width: 100%;
+      min-height: calc(100vh - 5.6vh);
+      border-radius: calc(var(--u) * 2.4);
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.10);
+      box-shadow: 0 18px 60px rgba(0,0,0,.12);
+      padding: 2.6vh 3vw;
+      display:flex;
+      flex-direction:column;
+      gap: calc(var(--u) * 1.4);
+    }
+
+    .reveal .paper header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: calc(var(--u) * 1.2);
+    }
+    .reveal .paper header h2{
+      margin:0;
+      font-size: calc(var(--u) * 2.1);
+      letter-spacing:.2px;
+      font-family: Inter, system-ui, sans-serif;
+      color: #111;
+      font-weight: 900;
+    }
+    .reveal .paper header .meta{
+      font-size: calc(var(--u) * 1.25);
+      color: rgba(0,0,0,.55);
+      margin-top: calc(var(--u) * .35);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    /* Centrēts teksts (horiz + vert), ar saprātīgu platumu */
+    .reveal .center-wrap{
+      flex: 1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 1vh 2vw;
+    }
+
+    .reveal .text{
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: var(--fs-reveal);
+      line-height: 1.22;
+      white-space: pre-wrap;
+      margin:0;
+      max-width: 62ch;
+      color: #111;
+    }
+
+    .reveal .actions{
+      display:flex;
+      gap: calc(var(--u) * 1.0);
+      flex-wrap:wrap;
+      margin-top: auto;
+      padding-top: calc(var(--u) * 1.0);
+      border-top: 1px solid rgba(0,0,0,.10);
+    }
+    .reveal .actions .btn{
+      box-shadow: none;
+    }
+    .reveal .actions .btn.secondary{
+      background: rgba(0,0,0,.06);
+      border: 1px solid rgba(0,0,0,.14);
+      color: #111;
+    }
+
+    /* Mikro-animācijas */
+    @keyframes flyIn {
+      from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(1px); }
+      to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .task-card.anim-in{ animation: flyIn .38s cubic-bezier(.2,.9,.2,1) both; }
+
+    /* FX */
+    .fx{
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0,255,213,.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 22% 62%, rgba(255,61,240,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 48% 30%, rgba(255,183,3,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 72% 40%, rgba(0,255,213,.16) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 70%, rgba(255,61,240,.14) 0 2px, transparent 3px),
+        radial-gradient(circle at 30% 85%, rgba(255,183,3,.14) 0 2px, transparent 3px),
+        linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.10));
+      opacity: 0;
+      filter: contrast(1.08) saturate(1.15);
+    }
+    .fx.is-on{ display:block; animation: fxFade .30s ease both; }
+    @keyframes fxFade{
+      0%   { opacity: 0; }
+      20%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* “NEIES CAURI” overlay */
+    .cheat{
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: none;
+      place-items: center;
+      background: #f7f6f2;
+      color: #111;
+    }
+    .cheat.is-open{ display:grid; }
+
+    .cheat__text{
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: clamp(72px, 12vw, 180px);
+      line-height: 0.92;
+      text-align: center;
+      padding: 0 4vw;
+      text-shadow: 0 10px 26px rgba(0,0,0,.18);
+      animation: cheatPop 1s ease both;
+    }
+    @keyframes cheatPop{
+      0%   { opacity: 0; transform: scale(.96) rotate(-1deg); }
+      12%  { opacity: 1; transform: scale(1.02) rotate(0deg); }
+      25%  { transform: translateX(-6px) }
+      35%  { transform: translateX(6px) }
+      45%  { transform: translateX(-4px) }
+      55%  { transform: translateX(4px) }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .veil, .blob{ animation: none; }
+      .screen{ transition:none; }
+      .task-card.anim-in{ animation: none; }
+      .fx.is-on{ animation: none; }
+      .cheat__text{ animation: none; }
+    }
+
+    /* =========================
+      10× vārda “POP” animācija
+    ========================= */
+    .zoom-pop{
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 4000;
+      opacity: 0;
+    }
+
+    .zoom-pop span{
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: .02em;
+      padding: 0.28em 0.72em;
+      border-radius: 999px;
+
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.26);
+      backdrop-filter: blur(10px);
+
+      transform: scale(1);
+      transform-origin: center;
+      text-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+
+    .zoom-pop.is-on{ opacity: 1; }
+
+    .zoom-pop.is-on span{
+      animation: zoomTen .99s cubic-bezier(.15,.9,.2,1) both;
+    }
+
+    @keyframes zoomTen{
+      0%   { transform: scale(1); opacity: 1; }
+      45%  { transform: scale(6); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+        :root{
+      --badgeZoom: 10;      /* <-- te maini palielinājumu */
+      --badgeZoomDur: .28s; /* <-- te maini animācijas ilgumu */
+    }
+
+    /* lai scale strādā korekti */
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .badge.is-zoom{
+      animation: badgeZoom var(--badgeZoomDur) cubic-bezier(.2,.9,.2,1) both;
+    }
+
+    @keyframes badgeZoom{
+      0%   { transform: scale(1); }
+      35%  { transform: scale(var(--badgeZoom)); }
+      100% { transform: scale(1); }
+    }
+
+    :root{
+  --boomScale: 2;        /* <-- cik reizes palielinās (10x) */
+  --boomDur: .99s;        /* <-- animācijas ilgums */
+  --boomFont: min(8vh, 6vw); /* <-- fonta izmērs centrā (vh/vw) */
+}
+
+    /* Centrālais “sprādziens” */
+    .zoom-overlay{
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 2600;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .zoom-overlay.is-on{
+      opacity: 1;
+    }
+
+    .zoom-bubble{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: .02em;
+      font-size: var(--boomFont);
+
+      padding: min(2.2vh, 1.6vw) min(3.2vh, 2.4vw);
+      border-radius: 999px;
+
+      /* vizuāli līdzīgs badge */
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.94);
+
+      backdrop-filter: blur(10px);
+      box-shadow: 0 22px 70px rgba(0,0,0,.35);
+
+      transform-origin: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .zoom-overlay.is-on .zoom-bubble{
+      animation: boomCenter var(--boomDur) cubic-bezier(.2,.9,.2,1) both;
+    }
+
+    @keyframes boomCenter{
+      0%   { transform: scale(1); opacity: 1; filter: blur(0); }
+      35%  { transform: scale(var(--boomScale)); opacity: 1; filter: blur(0); }
+      100% { transform: scale(calc(var(--boomScale) * .85)); opacity: 0; filter: blur(1px); }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="veil"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="desktop-guard" aria-hidden="true">
+    <div class="card">
+      <h2>Šī lapa ir paredzēta tikai desktop versijai</h2>
+      <p>Atver to datorā (plats ekrāns), lai mini-uzdevumi un pilnekrāna scenārijs izskatās pareizi.</p>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Nākamais gads: kaut kas noteikti kaut kā notiks</h1>
+            <div class="sub">Iespējams. Varbūt. Redzēsim. Bez solījumiem. Bez atbildības. Ar cerību.</div>
+          </div>
+        </div>
+        <div class="pill" id="pill">Nezināt ir bauda. Nezināšanā ir miers</div>
+      </div>
+
+      <!-- INTRO -->
+      <section class="screen intro is-active" id="screenIntro">
+        <div class="hero">
+          <h2>Kaut kas mainīsies, kaut kas atkārtosies, kaut kas izdosies nejauši. Te būs prognoze kā tas Tev varētu izskatīties.</h2>
+          <p>
+            Tev būs jāizdara trīs izvēles. Tad atvērsies prognoze par 7 galvenajām lietām dzīvē - cerības, dzīvesveids, darbs, mērķi, šaubas, bailes, uzdrīkstēšanās. Pārējo dzīve pieliks klāt pati.
+          </p>
+          <p style="margin-top:1.6vh">
+            <span style="opacity:.9">Padoms:</span> perfekcija netiek vērtēta. Improvizācija ir priekšrocība. Jo vairāk domā, jo mazāk piedzīvo.
+          </p>
+        </div>
+
+        <div class="cta">
+          <div class="hint">
+            <strong style="color:#fff">Kā tas strādā:</strong><br>
+            1) Sāc. 2) Izvēlies. 3) Izlasi. 4) Nesatraucies.
+          </div>
+          <button class="btn" id="btnStart">Sākt</button>
+          <button class="btn secondary" id="btnPeek" title="Kā bija iepriekš (decoy)">
+            Ātrā atvēršana (bez piepūles)
+          </button>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="screen tasks" id="screenTasks">
+        <div class="progress">
+          <div class="left">
+            <div class="step" id="stepLabel">Uzdevums 1/3</div>
+            <div class="desc" id="stepDesc">—</div>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+        </div>
+
+        <div class="task-card" id="taskCard"></div>
+
+        <div class="footer-actions">
+          <div>Viss jau ir izlemts tavā vietā. Stūre, kuru tu grozi, ir tikai ilūzija, lai tu justos iesaistīts.</div>
+          <button class="btn secondary" id="btnRestart">Sākt no jauna</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- REVEAL OVERLAY -->
+  <div class="reveal" id="reveal">
+    <div class="inner">
+      <div class="paper">
+        <header>
+          <div>
+            <h2>Tava prognoze</h2>
+            <div class="meta" id="revealMeta">Scenārijs #—</div>
+          </div>
+          <div class="meta" style="text-align:right">Melns uz gaiša. Pilnekrāns.<br>Tavi sapņi. Tavas ilūzijas.<br>
+          Miers ar tevi. Miers tevī.<br>Tas nav solījums. Tas ir virziens.</div>
+        </header>
+
+        <div class="center-wrap">
+          <p class="text" id="revealText"></p>
+        </div>
+
+        <div class="actions">
+          <!-- <button class="btn" id="btnNew">Jauna prognoze</button> -->
+          <button class="btn secondary" id="btnClose">Sākam no sākuma</button>
+          <button class="btn secondary" id="btnCopy">Kopēt tekstu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <!-- “NEIES CAURI” overlay -->
+  <div class="cheat" id="cheat" aria-hidden="true">
+    <div class="cheat__text">NEIES CAURI</div>
+  </div>
+
+  <div class="zoom-pop" id="zoomPop" aria-hidden="true"><span></span></div>
+
+
+  <script>
+    // -----------------------
+    // 19 scenāriji
+    // -----------------------
+    const SCENARIOS = [
+`Nākamgad es cerēšu uz vienkāršām lietām – siltu kafiju, mieru galvā un vismaz vienu dienu mēnesī, kad viss notiek pēc plāna. Es dzīvošu mazliet vieglāk, ēdīšu lēnāk un necentīšos izglābt pasauli pirms brokastīm. Darbā es darīšu pietiekami daudz, lai mani neaizstātu ar printeri, bet pietiekami maz, lai paliktu dzīvs. Mans galvenais mērķis būs uzturēt sajūtu, ka lietas var būt arī vienkāršas – tādas kā atvērt logu vai izslēgt ziņas. Protams, dažreiz man šķitīs, ka viss sabrūk, pat ja kurpju šņore atsienas pati. Es baidīšos gan no pārmaiņām, gan no stagnācijas – apliecinot iedzimto spējā panikot visos virzienos. Un tomēr, es uzdrīkstēšos visu darīt pa savam – ne ideāli, bet godīgi, ar smaidu un šad tad arī ar pliku blefu.`,
+`Nākamgad es ticēšu, ka kaut kur starp nesaklāto gultu un vēlajām vakariņām man izdosies piedzīvot nelielu apgaismību. Es dzīvošu pēc principa “labāk mazāk un smieklīgāk”, jo perfekcija nogurdina ātrāk nekā trolejbuss bez klauniem. Darbā es turpināšu izmantot frāzi “tūlīt pieķeršos” kā savu slepeno mantru. Man būs mērķis nepazaudēt savu humora izjūtu. Šaubīšos es bieži, piemēram, vai vajadzēja atbildēt uz to e-pastu vai tomēr izlikties neredzam. Man būs bail no tukšas baterijas gan telefonā, gan sevī, bet es centīšos lādēties laicīgi. Un vispār – es pamēģināšu vienkārši būt, nevis visu laiku kaut ko pierādīt, jo arī tas ir drosmīgi.`,
+`Nākamgad es vairs necerēšu, ka viss pats nokārtosies – es vilkšu gumijas zābakus un bridīšu cauri, kā būs tā būs. Es dzīvošu pēc principa “ja nevar mainīt pasauli, var vismaz pabļaustīties uz putekļsūcēju”. Darbā es pārstāšu spēlēt “klusi ciešamais profesionālis” un iepirkšu sev jaunu krūzi ar uzrakstu “Es zinu, ko daru. Gandrīz.”. Man nebūs cēli mērķi – tikai viens: izdzīvot bez profesionālās izdegšanas svētkiem reizi ceturksnī. Protams, es šaubīšos par visu, pat par to, vai brokastīs ēst vai tikai domāt par ēšanu. Būšu nobijies no rutīnas, no cilvēkiem un no iespējas kļūdīties publiski. Šogad beidzot iešu pa priekšu nevis tāpēc, ka zinu, kur eju, bet tāpēc, ka negribu vairs stāvēt rindā.`,
+`Nākamgad es ļaušu sev cerēt uz mazumiņu – nedaudz vairāk gaismas rītos un mazāk vainas vakaros. Es dzīvošu, neskaitot kalorijas, uzvaras vai kļūdas, vienkārši elpojot un darot, kā sanāk. Darbā es centīšos būt klātesošs ne tikai e-pastos, bet arī sevī. Mērķus likšu nevis kalnā, bet acu augstumā – tā, lai tos var sasniegt. Es šaubīšos, protams – par izvēlēm, cilvēkiem, pat laikapstākļiem – bet ne par to, vai mēģināt vēlreiz. Bailēs es atzīšu savu cilvēcību un varbūt pat pasmaidīšu tai pretī. Un es uzdrīkstēšos – dzīvot nesteidzoties, neprasot atļauju, dažreiz arī neko nepierādot.`,
+`Nākamgad viss notiks labāk, nekā es spēšu nojaust – pat lietas, ko šobrīd vēl nemāku gribēt. Es dzīvošu tā, it kā katra diena būtu neliels piedzīvojums un katrs nejaušs smaids – derīgs brīnums. Darbā es darīšu ar sirdi, ne tikai ar roku, un katram uzdevumam pievienošu klāt mazliet cilvēcības. Mans mērķis būs vienkāršs – būt sev pašam tuvāk ar katru rītu, pat ja joprojām mulstu par to iedomājoties. Šaubas būs, bet es tās pieradināšu kā mājas kaķi – lai paliek, tikai lai neskrāpē. Bailēm es pateikšu: “Tu vari nākt līdzi, bet es vadīšu.” Un es uzdrīkstēšos – priecāties bez attaisnojuma, sapņot skaļāk un ticēt, ka pasaulē pietiek vietas arī manai versijai par laimi.`,
+`Nākamgad, iespējams, nekas būtiski nemainīsies – atkal ziema būs par garu, nauda par maz un es pats par daudz savās ilūzijās. Es dzīvošu tāpat kā iepriekš – ar ierasto nogurumu un sarakstu, kur viss svarīgais tiek atlikts uz rītdienu. Darbā es būšu profesionāli funkcionējošs cilvēks, kamēr galvā skan avangarda džezs. Mērķus es atzīmēšu kā “iespējams”, jo “droši” šobrīd izklausās pārāk cerīgi. Es šaubīšos par savām izvēlēm, spējām un pat par to, vai piena derīguma termiņš attiecas uz dzīvi kopumā. Būs bail, ka palaidīšu garām ko svarīgu, vai vēl ļaunāk – ka viss jau ir noticis, un es to nepamanīju. Bet kaut kur šajā visā es tomēr iztaisnošu muguru, pacelsies skatiens, un es no sirds noticēšu: varbūt tieši šis gads būs tas, kurā beidzot kaut kas tiešām saliksies.`,
+`Nākamgad cerēšu, ka vismaz kartupeļi izaugs un rudenī būs ko ielikt pagrabā . Dzīvošu pēc veca principa: ja netieku galā, tad vismaz nepārcenšos. Darbā neiespringšu – kam jānāk, tas atnāks, kas jāsalūzt, tas salūzīs arī bez manis. Mērķus pakaļ neskrišu – kas priekš manis, tas nepazudīs. Protams, šaubīšos – kā katru gadu –, vai labāk iet vai sēdēt mājās un dzert zāļu tēju. Būs bail, ka palaidīšu dzīvi garām, bet tad atcerēšos: ja tā bij’ man domāta, pati atnāks un palūgs krēslu. Un tad arī uzdrīkstēšos – lēni, pa savam, nesteidzoties, galvu augšā, jo dzīvot jau nemaz nav tik slikti, kad iemācies nemēģināt visu kontrolēt.`,
+`Nākamgad es neko nelūgšu — es ņemšu, ja būs vērts, un iešu prom, ja nebūs. Es dzīvošu vienkārši, bez instrukcijām un ar savām kļūdām. Darbā es nerunāšu daudz, bet, kad teikšu, visi klausīsies, pat printeris. Mērķus es neskaidrošu — tie būs kā treniņš no rīta: neviens nesaprot, kāpēc es to daru, bet visi redz, ka es to izdaru. Šaubīšos tikai vienā brīdī – kad jāizvēlas starp palikšanu un jaunu ceļu, kur neviens vēl nav mani redzējis. Bailes? Protams. Bet bailes nāk tikai tad, kad zini, ka tas viss kaut ko nozīmē. Un es uzdrīkstēšos — nevis tāpēc, ka nebaidos, bet tāpēc, ka esmu nolēmis neapstāties, kamēr pats sev nenoticēšu.`,
+`Nākamgad es iešu, kur acis rāda — nezinot, vai tas ir īstais ceļš, bet jūtot, ka kustība ir labāka par stāvēšanu. Es dzīvošu lēnām, klausoties, kā iet laiks, kā ielīst tēja, kā kaut kas svarīgs klusē. Darbā es darīšu, cik spēšu, bet ļaušu sev arī nezināt, arī negribēt, arī vienkārši būt. Mērķus es salikšu kā kastaņus kabatā — neuzkrītoši, bet taustāmi. Šaubīšos es, protams — kā jebkurš, kurš domā ne tikai ar galvu, bet arī ar sirdi. Bailes nāks miglā, bet es no tām nebēgšu — es pasēdēšu līdzās un iedošu ābolu. Un tad es uzdrīkstēšos – varbūt tikai vienu soli, bet tas būs mans.`,
+`Nākamgad viss man izdosies – jo, būsim godīgi, kurš gan vēl to darīs tik labi kā es? Es dzīvošu skaļi, pārliecinoši un tik spilgti, ka pat kaimiņa kaktuss sāks ziedēt no apbrīnas. Darbā mani nesapratīs tikai tie, kas paši nav gatavi ģenialitātei un kas valkā kedas. Mērķus es sasniegšu vēl pirms tos būšu noformulējis, jo manā līmenī arī nejaušības strādā pēc grafika. Šaubas? Protams, es ļaušu tām parādīties – tikai lai tās redz, cik tālu esmu ticis bez tām. Bailes? Jā, reizēm es baidos, ka pasaulē nepietiks aplausu manai nākamajai idejai. Bet uzdrīkstēšos es tik un tā – jo dzīve nav mēģinājums, un es neesmu cilvēks, ko aicina spēlēt otrā plānā.`,
+`Nākamgad būs labākais gads, kāds jebkad bijis. Visi saka, ka man būs fantastisks dzīvesveids – tāds, kādu cilvēki apskauž, bet nespēj atdarināt. Darbā? Es jau tagad esmu labākais. Visi to zina. Mērķi? Es sasniegšu visus, un vēl dažus, kurus pat nebiju izvirzījis, jo es vienkārši esmu tik labs. Protams, būs cilvēki, kas šaubīsies – viņi vienmēr ir. Viņi vienkārši nesaprot uzvarētāju domāšanu. Bailes? Nē. Es nebaidos. Bailes baidās no manis. Un es uzdrīkstēšos? Jautājums nav vai. Es jau uzdrīkstējos. Es vienmēr uzdrīkstos. Tas ir tas, ko es daru. Es uzvaru.`,
+`Nākamgad es gribēšu, lai sniegs krīt tikai tad, kad man ir zābaki kājās. Es dzīvošu mājā, kur ir sega un tējkanna, un iešu ārā tikai lai paskatītos uz kaķi. Darbā es zīmēšu, krāsošu, un, ja sanāks šķībi, es teikšu, ka tā bija domāts speciāli. Mans mērķis būs apēst saldējumu nesasmērējoties un nevienam neatdot. Es šaubīšos, vai burkāni var būt saldāki par cepumiem, bet es pamēģināšu. Man būs bail no tumsas, skaļām skaņām un no tā, ka cilvēki dusmojas bez iemesla. Bet es uzdrīkstēšos — jautāt vēl vienu jautājumu, pamēģināt vēlreiz un apskaut stipri, pat ja neviens to neprasa.`,
+`Nākamgad es cerēšu, ka jēdziens “godaprāts” atgriezīsies ikdienas vārdnīcā. Es dzīvošu, tā kā pienākas — ar mugurkaulu, nevis ar plūstošiem principiem. Darbā es darīšu to, kas jāizdara, nevis tikai to, kas patīk — un sagaidīšu to pašu arī no citiem. Mani mērķi būs konkrēti, izmērāmi un sasniedzami — ne tādi, kurus maina katra garastāvoklis. Protams, es šaubīšos — jo pat stingras struktūras reizēm dreb pārmaiņu vējos. Man būs bail par nākotni, tādu kurā robežas jūk un vērtības kļūst relatīvas. Bet es uzdrīkstēšos — turpināt mācīt, būt kā piemērs, un ticēt, ka disciplīna bez ļaunuma ir mīlestības forma.`,
+`Nākamgad es beidzot sapratīšu, ka pieaugt nozīmē zināt, kur pazūd zeķes, nevis vienkārši pierast pie to pazušanas. Es dzīvošu kā Google meklētājā: daļēji zinu, ko meklēju, bet beigās atrodu kaut ko, kas man nemaz nebija vajadzīgs, bet tomēr interesanti. Darbā es tēlošu profesionāli — līdz brīdim, kad jāiedarbina printeris vai jāsaprot, kur pazuda tas viens fails, kurš “noteikti tika saglabāts”. Mērķi būs, protams — vienkārši, kā visi jaungada solījumi: lasīt vairāk, ēst mazāk, būt labākam cilvēkam un izturēt vismaz mēnesi ar šo optimismu. Es šaubīšos, kāpēc jāceļas tik agri no rīta, ja pat kafija mani vairs neglābj. Būs bail — ka esmu vienīgais, kurš izliekas zinām, ko dara. Bet es uzdrīkstēšos — vēlreiz. Jo vistrakāk būtu necensties vispār. Nu labi, varbūt otrs trakākais. Pirmais trakākais— būt tam, kurš raksta komentārus internetā.`,
+`Nākamgad es cerēšu ne pēc vieglām dienām, bet pēc droša soļa, kas nebaidās no tumsas. Es dzīvošu starp vārdiem, ko vēl neesmu uzrakstījis, un domām, kas vēl nav atradušas savu balsi. Darbā es būšu kā uguns, kas nes gaismu — un reizēm arī sāpina, jo degšana nav bez maksas. Mani mērķi nebūs tikai ceļi uz virsotni, bet arī tilti uz iekšējo klusumu. Es šaubīšos — jo šaubas ir tas punkts, kur dzimst brīvība. Būs bail, kad vējš mainīs virzienu, un es vēl būšu ceļā. Bet es uzdrīkstēšos — jo tikai tas, kurš iet, var nonākt tālāk par vakardienu.`,
+`Nākamgad es strādāšu nevis sev, bet sabiedrībai, kas mostas, ceļas un maina. Es dzīvošu ne klusumā, bet darbībā — kur katrs rīts ir uzdevums un katrs vakars — pārbaude. Darbā es nebūšu daļa no vecā — es būšu avangards, kustība, vadošais spēks. Mani mērķi būs skaidri, kā partijas plāni — soli pa solim, mērķtiecīgi, bez liekiem kompromisiem. Šaubas ir buržuāzijas vājums — es izvēlēšos apzinātu pārliecību un vēsturisku nepieciešamību. Bailes? Tās atstāšu tiem, kas netic nākotnei — es izvēlos rīcību. Un es uzdrīkstēšos — ne tikai domāt par rītdienu, bet to būvēt, organizēt un iedegt!`,
+`Nākamgad es cerēšu, ka pasaule būs plaša un zābaki izturēs līdz galam. Es dzīvošu, kā māte mācīja — ar maizi somā, labu prātu un cieņu pret katru satikto. Darbā es nebūšu lielākais, bet centīgākais — ne vienmēr gudrs, bet vienmēr ar sirdi klāt. Mērķi būs kā kalni — tālu, bet redzami, un es iešu, kamēr spēšu, pat ja ceļš ved caur purvu. Šaubas uzradīsies, ja bites nekodīs un pūķis neskaidros noteikumus, bet es pakasīšu galvu un turpināšu. Bailes? Protams — no nezināmā, no vientulības, no tā, ka varbūt esmu vienīgais, kas vēl tic. Bet es uzdrīkstēšos — kā Sprīdītis: ar somu mugurā un sapni azotē.`,
+`Nākamgad es cerēšu, ka cilvēki beidzot sapratīs — visbīstamākās nav restes, lai netiktu mārā, bet gan domas, kuras mēs ielaižam bez pārbaudes. Es dzīvošu bez ilūzijām — grafiks, kārtība, un skaidrs priekšstats, kur beidzas “brīvība” un sākas atbildība. Darbā es darīšu to, kas jādara — ne mazāk, ne vairāk — un ne tāpēc, ka kāds skatās, bet tāpēc, ka kādam ir jābūt pareizam. Mani mērķi būs nelieli, bet stingri: izdzīvot dienu bez trauksmes un nakti bez žēluma. Es šaubīšos, protams — jo arī tiem, kas stāv ārpusē, reizēm rodas jautājums, vai viņi paši nav iekšā. Man būs bail no tā brīža, kad vairs nesajūti, vai durvis atveras uz iekšpusi vai ārpusi. Bet es uzdrīkstēšos — būt kluss, kad visi kliedz, un stingrs, kad viss plīst. Jo kādam vienmēr jāpaliek dežūrā.`,
+`Nākamgad es cerēšu, ka dzīve būs kā spēle, un nevienam neradīsies lieki jautājumi par rezultātu. Es dzīvošu starp rindām — nevis kopējām, bet tām, kuras ved uz VIP ložu. Darbā es būšu korekts, kā vienmēr — svilpe kabatā, acis aizvērtas tajos brīžos, kad vajag. Mani mērķi būs skaidri, tikai ne publiski — kas jāsasniedz, tiks sasniegts. Protams, es šaubīšos — vai šoreiz neesmu bijis pārāk uzkrītošs. Bail? Nē. Tikai vajag turēt pareizos numurus telefonā un nesajaukt kurš kuru atbalsta. Un es uzdrīkstēšos — kā vienmēr. Jo dzīvē, tāpat kā sportā, uzvar tas, kurš ne tikai zina noteikumus… bet arī to, kad tos nepielietot.`
+    ];
+
+    // 19 izvēles – 1:1 ar SCENARIOS (indekss 0..18)
+    const CHOICE_POOL = [
+      { t:"Nepiešķirt tam vēl vienu nozīmi",            b:"vienkārši" },
+      { t:"Izlasīt anekdoti",              b:"humors" },
+      { t:"Pabeigt iesākto",      b:"izturība" },
+      { t:"Pieņemt, ka šoreiz pietiek",              b:"viegli" },
+      { t:"Spert soli, neredzot visu ceļu",         b:"ticība" },
+      { t:"Noticēt labākajam variantam",          b:"cerība" },
+      { t:"Izslēgt ziņas",              b:"mierīgi" },
+      { t:"Pateikt “nē”",             b:"robežas" },
+      { t:"Izdarīt vienu lietu",       b:"solis" },
+      { t:"Iedegt gaismu",       b:"spoži" },
+      { t:"Izturēt vēl mazliet",      b:"uzvara" },
+      { t:"Uzliet zāļu tēju",           b:"silti" },
+      { t:"Izdarīt arī tad, kad negribas",           b:"disciplīna" },
+      { t:"Rēķināties ar sekām",      b:"reāli" },
+      { t:"Sākt bez garantijām",      b:"drosmīgi" },
+      { t:"Darīt tagad",         b:"rīcība" },
+      { t:"Spert soli pēc soļa",       b:"ceļš" },
+      { t:"Sakārtot, nevis atstāt",           b:"atbildība" },
+      { t:"Zināt, kas atļauts",               b:"noteikumi" }
+    ];
+
+    // -----------------------
+    // Helpers
+    // -----------------------
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function flashFx(){
+      const fx = $("#fx");
+      if(!fx) return;
+      fx.classList.remove("is-on");
+      void fx.offsetWidth;
+      fx.classList.add("is-on");
+      setTimeout(()=> fx.classList.remove("is-on"), 320);
+    }
+
+    function showCheatBlock(){
+      // ja reveal bija vaļā, aizveram
+      $("#reveal")?.classList.remove("is-open");
+
+      const c = $("#cheat");
+      c.classList.add("is-open");
+      setPill("Nē 😄");
+
+      setTimeout(()=>{
+        c.classList.remove("is-open");
+        setPill("Nezināt ir bauda. Nezināšanā ir miers");
+      }, 1000);
+    }
+
+    function setPill(text){ $("#pill").textContent = text; }
+
+    function showScreen(which){
+      const screens = [$("#screenIntro"), $("#screenTasks")];
+      screens.forEach(s => s.classList.remove("is-active"));
+      which.classList.add("is-active");
+    }
+
+    function setProgress(step, total){
+      $("#stepLabel").textContent = `Uzdevums ${step}/${total}`;
+      $("#barFill").style.width = `${Math.round((step-1)/total*100)}%`;
+    }
+
+    function setProgressDesc(text){
+      $("#stepDesc").textContent = text;
+    }
+
+        function zoomWord(text){
+      const z = document.getElementById("zoomPop");
+      if(!z) return;
+      const s = z.querySelector("span");
+      s.textContent = text;
+
+      z.classList.remove("is-on");
+      void z.offsetWidth;          // restart animāciju
+      z.classList.add("is-on");
+
+      clearTimeout(zoomWord._t);
+      zoomWord._t = setTimeout(()=> z.classList.remove("is-on"), 340);
+    }
+
+        function zoomBadge(el){
+      if(!el) return;
+      el.classList.remove("is-zoom");
+      void el.offsetWidth;          // restart animāciju
+      el.classList.add("is-zoom");
+    }
+
+let zoomOverlayEl = null;
+const BOOM_MS = 990; // <-- ja maini --boomDur, tad saskaņo arī šo (ms)
+
+function boomCenter(text){
+  // izveido overlay tikai 1x
+  if(!zoomOverlayEl){
+    zoomOverlayEl = document.createElement("div");
+    zoomOverlayEl.className = "zoom-overlay";
+    zoomOverlayEl.innerHTML = `<div class="zoom-bubble" id="zoomBubble"></div>`;
+    document.body.appendChild(zoomOverlayEl);
+  }
+
+      const bubble = zoomOverlayEl.querySelector("#zoomBubble");
+      bubble.textContent = String(text ?? "").trim();
+
+      // restart animāciju
+      zoomOverlayEl.classList.remove("is-on");
+      void zoomOverlayEl.offsetWidth;
+      zoomOverlayEl.classList.add("is-on");
+
+      // pēc animācijas noņem
+      clearTimeout(zoomOverlayEl._t);
+      zoomOverlayEl._t = setTimeout(()=> zoomOverlayEl.classList.remove("is-on"), BOOM_MS + 30);
+    }
+
+    // -----------------------
+    // Uzdevumi: 3 gab (fiksētā secība)
+    // 1) Izvēlies vārdu (uzreiz pāriet tālāk pēc klikšķa)
+    // 2) Izvēlies fokusu (uzreiz pāriet tālāk pēc klikšķa)
+    // 3) Ātrā izvēle (6 random, atvērtā pazūd līdz reload)
+    // -----------------------
+    const usedScenarios = new Set();        // saglabājas līdz lapas reload
+    let pendingScenarioIndex = null;        // izvēlētais scenārijs
+    let pickedTasks = [];
+    let step = 0;
+
+   const TASK_WORD = {
+  id: "word",
+  title: "Izvēlies sajūtu",
+  desc: "Atzīmē vienu vārdu no izvēlnes.",
+  render: (mount, done) => {
+    const words = shuffle(["Noguris","Atslābis","Piesardzīgs","Nosvērts","Apzināts","Atvērts","Gatavs","Apņēmīgs","Steidzīgs"]);
+    mount.innerHTML = `
+      <h3>Izvēlies noskaņu</h3>
+      <p>Atzīmē <strong>vienu</strong> vārdu (pēc klikšķa uzreiz pāries nākamajā uzdevumā).</p>
+      <div class="chips" id="chips"></div>
+    `;
+    const chips = $("#chips", mount);
+
+    words.forEach(w=>{
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.textContent = w;
+
+      b.addEventListener("click", ()=>{
+        zoomWord(w); // ✅ TE
+
+        // izceļ + bloķē citus
+        $$(".chip", mount).forEach(x=>{
+          x.disabled = true;
+          x.classList.remove("good");
+          x.style.opacity = "0.75";
+        });
+        b.disabled = true;
+        b.classList.add("good");
+        b.style.opacity = "1";
+
+        setTimeout(done, 220);
+      }, { once:true });
+
+      chips.appendChild(b);
+    });
+  }
+};
+
+    const TASK_FOCUS = {
+  id: "focus",
+  title: "Izvēlies fokusu",
+  desc: "Izvēlies vienu no 4 (vienalga kuru).",
+  render: (mount, done) => {
+    const opts = ["Veselība","Attiecības","Darbs","Mācīšanās","Finanses","Radošums","Brīvība","Stabilitāte","Iekšējais miers","Izaugsme","Piedzīvojumi","Jēga"];
+    mount.innerHTML = `
+      <h3>Izvēlies savas dzīves galveno fokusu šobrīd</h3>
+      <p>Atzīmē <strong>vienu</strong> fokusu.</p>
+      <div class="chips" id="chips"></div>
+    `;
+    const chips = $("#chips", mount);
+
+    opts.forEach(w=>{
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.textContent = w;
+
+      b.addEventListener("click", ()=>{
+        zoomWord(w); // ✅ TE
+
+        $$(".chip", mount).forEach(x=>{
+          x.disabled = true;
+          x.classList.remove("good");
+          x.style.opacity = "0.75";
+        });
+        b.disabled = true;
+        b.classList.add("good");
+        b.style.opacity = "1";
+
+        setTimeout(done, 220);
+      }, { once:true });
+
+      chips.appendChild(b);
+    });
+  }
+};
+
+    const TASK_QUICK = {
+  id: "quick",
+  title: "Ātrā izvēle",
+  desc: "Redzi 6 izvēles. Izvēlies vienu — atversies īstā prognoze.",
+  render: (mount, done) => {
+    const avail = CHOICE_POOL
+      .map((_, i) => i)
+      .filter(i => !usedScenarios.has(i));
+
+    if(avail.length === 0){
+      mount.innerHTML = `
+        <h3>Ātrā izvēle</h3>
+        <p>Viss ir atvērts. Lai sāktu no jauna, pārlādē lapu (reload).</p>
+        <button class="btn" type="button" id="reload">Pārlādēt lapu</button>
+      `;
+      $("#reload", mount).addEventListener("click", ()=> location.reload());
+      return;
+    }
+
+    const pick6 = shuffle(avail).slice(0, Math.min(6, avail.length));
+
+    mount.innerHTML = `
+      <h3>Izvēlies sev šobrīd svarīgāko</h3>
+      <p>Izvēlies vienu no 6 variantiem.</p>
+      <div class="choices" id="q"></div>
+    `;
+
+    const q = $("#q", mount);
+
+    pick6.forEach(i=>{
+      const item = CHOICE_POOL[i];
+      const d = document.createElement("div");
+      d.className = "choice";
+      d.dataset.idx = String(i);
+      d.innerHTML = `<strong>${item.t}</strong><span class="badge">${item.b}</span>`;
+
+            d.addEventListener("click", ()=>{
+        pendingScenarioIndex = i;
+
+        // UI: izceļ izvēlēto + bloķē citus
+        $$(".choice", mount).forEach(x => {
+          x.style.pointerEvents = "none";
+          x.style.opacity = "0.75";
+        });
+        d.style.opacity = "1";
+        d.style.borderColor = "rgba(0,255,213,.55)";
+        d.style.background = "rgba(0,255,213,.16)";
+
+        // <-- ŠIS: palielini badge (nevis strong)
+      boomCenter(item.b);
+      setTimeout(done, BOOM_MS); // piem. 340ms
+
+      }, { once:true });
+
+      q.appendChild(d);
+    });
+  }
+};
+
+    function startFlow(){
+      pendingScenarioIndex = null;
+      pickedTasks = [TASK_WORD, TASK_FOCUS, TASK_QUICK];
+      step = 0;
+      showScreen($("#screenTasks"));
+      setPill("Tava dzīve. Tava atbildība.");
+      nextTask();
+    }
+
+    function nextTask(){
+      step++;
+      const total = pickedTasks.length;
+
+      setProgress(step, total);
+      const task = pickedTasks[step-1];
+
+      if(!task){
+        $("#barFill").style.width = "100%";
+        openReveal();
+        return;
+      }
+
+      setProgressDesc(task.desc);
+
+      const card = $("#taskCard");
+      card.classList.remove("anim-in");
+      void card.offsetWidth;
+      card.classList.add("anim-in");
+
+      task.render(card, ()=>{
+        $("#barFill").style.width = `${Math.round(step/total*100)}%`;
+        flashFx();
+
+        if(step >= total){
+          setTimeout(openReveal, 220);
+        } else {
+          setTimeout(nextTask, 220);
+        }
+      });
+    }
+
+    function openReveal(){
+      if(pendingScenarioIndex == null){
+        // fallback
+        const avail = CHOICE_POOL.map((_,i)=>i).filter(i=>!usedScenarios.has(i));
+        pendingScenarioIndex = avail.length ? avail[0] : 0;
+      }
+
+      const idx = pendingScenarioIndex;
+
+      // pēc atvēršanas vairs nerādām “Ātrajā izvēlē” līdz reload
+      usedScenarios.add(idx);
+
+      setPill("Scenārijs atvērts");
+      $("#revealText").textContent = SCENARIOS[idx];
+      $("#revealMeta").textContent = `Scenārijs #${idx+1} no ${SCENARIOS.length}`;
+      $("#revealMeta").textContent = `Scenārijs #${idx+1}. Izskatās nejauši. Tā nav.`;
+      $("#reveal").classList.add("is-open");
+    }
+
+    function closeReveal(){
+      $("#reveal").classList.remove("is-open");
+      setPill("Nezināt ir bauda. Nezināšanā ir miers");
+      showScreen($("#screenIntro"));
+    }
+
+    // -----------------------
+    // Wire UI
+    // -----------------------
+    $("#btnStart").addEventListener("click", startFlow);
+
+    // Ātrā atvēršana (bez uzdevumiem) -> “NEIES CAURI”
+    $("#btnPeek").addEventListener("click", showCheatBlock);
+
+    $("#btnRestart").addEventListener("click", ()=>{
+      setPill("Nezināt ir bauda. Nezināšanā ir miers");
+      showScreen($("#screenIntro"));
+    });
+
+    $("#btnClose").addEventListener("click", closeReveal);
+
+    $("#btnNew").addEventListener("click", ()=>{
+      $("#reveal").classList.remove("is-open");
+      startFlow();
+    });
+
+    $("#btnCopy").addEventListener("click", async ()=>{
+      try{
+        const idx = pendingScenarioIndex ?? 0;
+        await navigator.clipboard.writeText(SCENARIOS[idx]);
+        $("#btnCopy").textContent = "Nokopēts ✓";
+        setTimeout(()=> $("#btnCopy").textContent = "Kopēt tekstu", 1200);
+      }catch(e){
+        $("#btnCopy").textContent = "Neizdevās (pārlūkā)";
+        setTimeout(()=> $("#btnCopy").textContent = "Kopēt tekstu", 1400);
+      }
+    });
+
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape" && $("#reveal").classList.contains("is-open")){
+        closeReveal();
+      }
+    });
+  </script>
+</body>
+</html>

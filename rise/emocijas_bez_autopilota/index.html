@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pēc-āķa špikeris — impulss → pauze → reakcija</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --ink: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --r: 18px;
+
+      --good: #2dd4bf;
+      --warn: #fbbf24;
+      --bad:  #fb7185;
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{background: var(--bg);}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow-x:hidden;
+      background: transparent;
+    }
+
+    /* stabils fons (bez “lēkāšanas” skrollējot) */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(1200px 800px at 10% 0%, #17203a 0%, #0e1320 50%, #0b0f19 100%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.18));
+      transform: translateZ(0);
+    }
+
+    a{color:inherit}
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 14px 120px;
+    }
+
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      padding:14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      position:sticky;
+      top:10px;
+      z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    .h-left{min-width:0}
+    .title{
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size: clamp(18px, 2.3vw, 28px);
+      margin:0 0 6px;
+      line-height:1.1;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: 14px;
+      line-height:1.35;
+    }
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size: 12px;
+      color:var(--muted);
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    /* viena kolonna */
+    .stack{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .card h2{
+      font-size: 16px;
+      margin:0 0 10px;
+      letter-spacing:.2px;
+    }
+    .card p, .card li{
+      color:var(--muted);
+      line-height:1.45;
+      font-size: 14px;
+    }
+
+    .row{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--ink);
+      padding:10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight:700;
+      font-size: 13px;
+      transition: transform .05s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(125,211,252,.30), rgba(167,139,250,.18));
+      border-color: rgba(125,211,252,.35);
+    }
+    .btn.small{padding:7px 10px; border-radius:10px; font-weight:700; font-size:12px}
+    .btn.ghost{background: transparent}
+    .btn.good{border-color: rgba(45,212,191,.45)}
+    .btn.warn{border-color: rgba(251,191,36,.45)}
+    .btn.bad{border-color: rgba(251,113,133,.45)}
+    .btn.good.active{background: rgba(45,212,191,.18)}
+    .btn.warn.active{background: rgba(251,191,36,.18)}
+    .btn.bad.active{background: rgba(251,113,133,.18)}
+
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+    .muted{color:var(--muted)}
+    .kicker{
+      font-size:12px;
+      color: rgba(255,255,255,.72);
+      letter-spacing:.18px;
+      text-transform: uppercase;
+    }
+
+    .steps{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:8px;
+    }
+    .step{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      border-radius: 14px;
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .num{
+      width:26px; height:26px; flex:0 0 26px;
+      border-radius:9px;
+      display:grid; place-items:center;
+      font-weight:900;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.90);
+    }
+    .step b{color: rgba(255,255,255,.92)}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px dashed rgba(255,255,255,.20);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.84);
+      font-size: 12px;
+      user-select:none;
+    }
+
+    .rituals{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (min-width: 760px){
+      .rituals{grid-template-columns: 1fr 1fr;}
+    }
+    .ritual{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(0,0,0,.14));
+      border-radius: var(--r);
+      padding:12px;
+    }
+    .ritual h3{
+      margin:0 0 6px;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .ritual .goal{margin:0 0 10px; color:var(--muted); font-size:13px}
+
+    details{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.14);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      color: rgba(255,255,255,.90);
+      outline:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .details-body{margin-top:10px}
+
+    .notearea{
+      width:100%;
+      min-height: 110px;
+      resize: vertical;
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color: var(--ink);
+      font-size: 14px;
+      line-height:1.4;
+      outline:none;
+    }
+
+    .hr{height:1px; background: rgba(255,255,255,.12); margin:12px 0}
+    .tiny{font-size:12px; color: rgba(255,255,255,.70)}
+
+    /* Footer ar “Zelta likumu” */
+    .footerbar{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      padding:10px 12px;
+      background: rgba(10,14,25,.78);
+      backdrop-filter: blur(10px);
+      border-top:1px solid rgba(255,255,255,.12);
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      z-index:20;
+    }
+    .golden{
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid rgba(125,211,252,.35);
+      background: linear-gradient(180deg, rgba(125,211,252,.34), rgba(167,139,250,.22));
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      font-weight: 900;
+      letter-spacing:.35px;
+      text-transform: uppercase;
+      text-align:center;
+      color: rgba(255,255,255,.96);
+    }
+    .golden span{display:inline-block; padding:0 6px;}
+    .golden .arrow{opacity:.95}
+    @media (max-width: 520px){
+      .golden{width:100%;}
+      .footerbar .btn{width:100%; max-width:520px;}
+    }
+
+    /* Toast (moto) */
+    .toast{
+      position: fixed;
+      left:50%;
+      top: 22%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.65);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius: 18px;
+      padding:14px 16px;
+      box-shadow: 0 25px 60px rgba(0,0,0,.55);
+      max-width: min(720px, 92vw);
+      color: rgba(255,255,255,.95);
+      display:none;
+      z-index: 50;
+    }
+    .toast .t-title{font-weight:900; font-size:14px; margin:0 0 6px}
+    .toast .t-body{margin:0; color: rgba(255,255,255,.80); line-height:1.4}
+    .toast .t-meta{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap}
+    .pulse{animation: pulse 1.2s ease-in-out infinite;}
+    @keyframes pulse{
+      0%,100%{box-shadow: 0 0 0 rgba(125,211,252,0)}
+      50%{box-shadow: 0 0 0 10px rgba(125,211,252,.10)}
+    }
+
+    /* “Ātrā palīdzība” modālis */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      z-index: 60;
+      padding: 18px;
+    }
+    .modal .box{
+      max-width: 760px;
+      margin: 8vh auto 0;
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.35));
+      border-radius: 18px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.6);
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .modal h3{margin:0 0 8px; font-size:16px; letter-spacing:.2px}
+    .modal p{margin:0; color: rgba(255,255,255,.80); line-height:1.45}
+    .modal .bullets{margin:10px 0 0; padding-left:18px; color: rgba(255,255,255,.78)}
+
+    @media (max-width: 860px){
+  body.scrolled header{ display:none; }
+}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="h-left">
+        <h1 class="title">Emocijas - lietošanas vadmotīvi.</h1>
+        <p class="sub">
+          Universāli visām situācijām: <b>sajūta</b> <b>-></b> <b>pauze</b> <b>-></b> <b>izvēlēta reakcija</b>.
+          <span class="tiny">Mērķis nav “nejust”, mērķis ir maksimāli iespējami pareizi reaģēt uz saņemto kairinājumu.</span>
+        </p>
+      </div>
+      <div class="chips" aria-label="Ātrās atgādnes">
+        <div class="chip">Sajūta nav komanda</div>
+        <div class="chip">Vispirms ķermenis, tad vārdi</div>
+        <div class="chip">Mazāk pierādīt, vairāk darīt</div>
+        <div class="chip">Regulāra atkārtošana. Tikai.</div>
+      </div>
+    </header>
+
+    <div class="stack">
+      <!-- 1) SEMAFORS + PROTOKOLS -->
+      <section class="card" id="semafors">
+        <div class="kicker">1) PAŠSAJŪTAS TESTS</div>
+        <h2>Jutīguma semafors (pieejamo resursu izvērtējums)</h2>
+        <p>
+          Ja esi noguris/slims/stresā, “āķis” ieduras dziļāk. Semafors palīdz izvēlēties pareizo reakcijas apjomu.
+        </p>
+
+        <div class="row" role="group" aria-label="Izvēlies stāvokli">
+          <button class="btn good" data-state="green">Zaļš</button>
+          <button class="btn warn" data-state="yellow">Dzeltens</button>
+          <button class="btn bad" data-state="red">Sarkans</button>
+          <span class="badge mono" id="stateStamp">Režīms: nav uzstādīts</span>
+        </div>
+
+        <div class="hr"></div>
+        <div id="stateAdvice" class="muted">Izvēlies stāvokli — ieteikums parādīsies te.</div>
+
+        <div class="hr"></div>
+
+        <div class="kicker">2) Mehānisms visiem gadījumiem</div>
+        <h2>3 Punkti: Pauze → Nosaukšana → Pāreja</h2>
+
+        <ul class="steps" id="protoSteps">
+          <li class="step">
+            <div class="num">1</div>
+            <div>
+              <b>Pauze (ķermenis)</b><br/>
+              1 lēna izelpa (garāka par ieelpu), atbrīvo plecus/žokli, samazini “spriedzes” tonusu.
+              <div class="stamp"><span class="badge">🧯 Moto: “Sākumā nodzēšam liesmu.”</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="num">2</div>
+            <div>
+              <b>Nosaukšana (prāts)</b><br/>
+              “Šī ir emocija.” / “Es neapzināti reaģēju.” / “Sajūta nav komanda.”
+              <div class="stamp"><span class="badge">🧠 Moto: “Fakts: jūtu. Secinājums: vēl nav jāpieņem.”</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="num">3</div>
+            <div>
+              <b>Pāreja (rīcība)</b><br/>
+              Izvēlies vienu: <span class="mono">A) atlikt</span>, <span class="mono">B) robeža</span>, <span class="mono">C) mazs noderīgs solis</span>.
+              <div class="stamp"><span class="badge">🧭 Moto: “Kompass ieslēgts. Reflekss izslēgts.”</span></div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="start60">Sākt 60 sek. pauzi</button>
+          <button class="btn" id="showToast">Parādīt “moto”</button>
+          <button class="btn ghost" id="copyProto">Kopēt protokolu</button>
+          <span class="badge mono" id="timerBadge">⏱️ 60s režīms: izslēgts</span>
+        </div>
+
+        <div class="hr"></div>
+
+        <h2>Automātika, ko šoreiz nebarojam</h2>
+        <p class="tiny">Tas ir “vecais rituāls”: ātri, skaļi, un pēc tam nožēla. Mērķis: palikt pie stūres.</p>
+        <ul class="steps">
+          <li class="step">
+            <div class="num">✖</div>
+            <div>
+              <b>Neatbildēt uzreiz</b> tikai tāpēc, ka “izbesīja”.
+              <div class="stamp"><span class="badge">⏸️ Moto: “Reakcija bez pauzes ir rūpnīcas iestatījums.”</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="num">✖</div>
+            <div>
+              <b>Neiet strīdā / pierādīšanā</b> lai atbrīvotos no nepatīkamās sajūtas.
+              <div class="stamp"><span class="badge">🥊 Moto: “Uzvarēt konfliktu nav tas pats, kas uzvarēt sevi.”</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="num">✖</div>
+            <div>
+              <b>Neizdomāt galvā “īstenību” un turpinājumu</b> (pēcapstrāde, scenāriji, atbildes, kuras vairs nevajag).
+              <div class="stamp"><span class="badge">📵 Moto: “Prāts: stop. Reklāmas pauze.”</span></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2) JAUNIE RITUĀLI -->
+      <section class="card" id="menu">
+        <div class="kicker">3) Jaunie rituāli (aizvietotāji)</div>
+        <h2>Ko darīt vietā (vienkārši un universāli)</h2>
+        <p>Izvēlies 1–2 “ko darīt pēc noklusējuma”, lai nav jādomā daudz.</p>
+
+        <div class="rituals">
+          <div class="ritual" data-ritual="nowait">
+            <h3>“Nav jāreaģē uzreiz” (30–60 sek)</h3>
+            <p class="goal"><b>Mērķis:</b> iegūt laiku, līdz sistēma atkal ir vadāma.</p>
+            <details>
+              <summary>Soļi</summary>
+              <div class="details-body">
+                <ol class="muted">
+                  <li>1 lēna izelpa + pleci lejā.</li>
+                  <li>Iekšēji: “Tagad pauze.”</li>
+                  <li>Ja vajag ārēji: “Atgriezīšos pie tā vēlāk.”</li>
+                </ol>
+                <div class="badge">⏱️ Moto: “Laiks ir mans superierocis.”</div>
+              </div>
+            </details>
+            <div class="row">
+              <button class="btn small primary doRitual">Izpildi</button>
+              <button class="btn small ghost copyStamp" data-text="Laiks ir mans superierocis.">Kopēt moto</button>
+            </div>
+          </div>
+
+          <div class="ritual" data-ritual="lab">
+            <h3>“Emociju laboratorija” (2 min)</h3>
+            <p class="goal"><b>Mērķis:</b> pārvērst “man slikti” par skaidru karti: kas notika un ko darīt.</p>
+            <details>
+              <summary>Soļi</summary>
+              <div class="details-body">
+                <ol class="muted">
+                  <li>Kas bija trigeris?</li>
+                  <li>Kāda emocija (bailes/dusmas/kauns/skumjas)?</li>
+                  <li>Kāds mazs noderīgs solis tagad?</li>
+                </ol>
+                <div class="badge">🧪 Moto: “Drāma atcelta tehnisku iemeslu dēļ &gt;.”</div>
+              </div>
+            </details>
+            <div class="row">
+              <button class="btn small primary doRitual">Izpildi</button>
+              <button class="btn small ghost copyStamp" data-text="Dati > drāma.">Kopēt moto</button>
+            </div>
+          </div>
+
+          <div class="ritual" data-ritual="budget">
+            <h3>“Reaģēšanas budžets: 0” (10 sek)</h3>
+            <p class="goal"><b>Mērķis:</b> ātrs stop signāls, kad esi sarkanajā režīmā.</p>
+            <details>
+              <summary>Soļi</summary>
+              <div class="details-body">
+                <ol class="muted">
+                  <li>Iekšēji: “Šobrīd netērēju enerģiju uz reakciju.”</li>
+                  <li>Ūdens + 1 min kustība (restart).</li>
+                </ol>
+                <div class="badge">📉 Moto: “Šodien netirgojam emocijas.”</div>
+              </div>
+            </details>
+            <div class="row">
+              <button class="btn small primary doRitual">Izpildi</button>
+              <button class="btn small ghost copyStamp" data-text="Šodien netirgojam emocijas.">Kopēt moto</button>
+            </div>
+          </div>
+
+          <div class="ritual" data-ritual="micro">
+            <h3>“Mikro-solis vērtībās” (5–12 min)</h3>
+            <p class="goal"><b>Mērķis:</b> aizvietot reakciju ar darbību, kas ir <i>tev</i> svarīga.</p>
+            <details>
+              <summary>Soļi</summary>
+              <div class="details-body">
+                <ol class="muted">
+                  <li>Izvēlies vienu: miers / veselība / skaidrība / meistarība.</li>
+                  <li>Izdari 1 mazu soli (10 min sakārto, 10 min mācies, 2 min kustība).</li>
+                  <li>Beigās: “Progress noticis.”</li>
+                </ol>
+                <div class="badge">🏗️ Moto: “Man vajag, lai stāv, nevis spīd.”</div>
+              </div>
+            </details>
+            <div class="row">
+              <button class="btn small primary doRitual">Izpildi</button>
+              <button class="btn small ghost copyStamp" data-text="Pamati, ne pieminekļi.">Kopēt moto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="kicker">4) Default komplekti</div>
+        <h2>Divi noklusētie režīmi (viegli atcerēties)</h2>
+
+        <details open>
+          <summary>Default A — “Pauze + mikro-solis”</summary>
+          <div class="details-body">
+            <p class="muted"><b>Mērķis:</b> nepavilkties uz refleksu un pārvērst enerģiju progresā.</p>
+            <ol class="muted">
+              <li>Nav jāreaģē uzreiz.</li>
+              <li>5–12 min mikro-solis vērtībās.</li>
+              <li>Moto: “Progress noticis.”</li>
+            </ol>
+            <div class="row">
+              <button class="btn small primary runDefault" data-default="A">Palaist Default A</button>
+              <span class="badge">🏁 Moto: “Es praktizēju, nevis pierādu.”</span>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Default B — Sarkanais režīms</summary>
+          <div class="details-body">
+            <p class="muted"><b>Mērķis:</b> minimālā reakcija + fizioloģiska stabilizācija.</p>
+            <ol class="muted">
+              <li>Reaģēšanas budžets: 0.</li>
+              <li>Ūdens + 1 min kustība.</li>
+              <li>Beigas. Bez pēcapstrādes.</li>
+            </ol>
+            <div class="row">
+              <button class="btn small primary runDefault" data-default="B">Palaist Default B</button>
+              <span class="badge">🧯 Moto: “Drāma atcelta tehnisku iemeslu dēļ.”</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 3) PIEZĪMES (saīsinātas) -->
+      <section class="card" id="notes">
+        <div class="kicker">5) Piezīmes (2 min, pietiek)</div>
+        <h2>Trigeris → emocija → nākamais solis</h2>
+        <p class="tiny">Mērķis: uzlikt skaidrību un aizvērt cilpu.</p>
+
+        <textarea class="notearea" id="note"
+          placeholder="1) Trigeris: …&#10;2) Emocija: … (bailes/dusmas/kauns/skumjas?)&#10;3) Nākamais solis: … (pauze/robeža/mikro-solis)&#10;Moto: …"></textarea>
+
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="saveNote">Saglabāt</button>
+          <button class="btn" id="clearNote">Notīrīt</button>
+          <button class="btn ghost" id="exportNotes">Lejupielādēt piezīmes (.txt)</button>
+          <span class="badge mono" id="savedBadge">💾 Nav saglabāts</span>
+        </div>
+
+        <div class="hr"></div>
+
+        <details>
+          <summary>Ātrās frāzes (ja vajag “nepavilkties”)</summary>
+          <div class="details-body">
+            <ul class="muted">
+              <li><span class="mono">Atlikt:</span> “Es atgriezīšos pie tā vēlāk.”</li>
+              <li><span class="mono">Robeža:</span> “Šobrīd negribu par šo runāt.”</li>
+              <li><span class="mono">Pāreja:</span> “Tagad man vajag brīdi citam. Turpināsim pēc tam.”</li>
+            </ul>
+            <div class="badge">🪞 Moto: “Es izvēlos reakciju, nevis refleksu.”</div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <div class="footerbar" aria-label="Ātrie taustiņi">
+    <button class="btn primary" id="quickDefault">Palaist manu default (A)</button>
+
+    <div class="golden" aria-label="Reaģēšanas Zelta likums">
+      Reaģēšanas Zelta likums:
+      <span class="arrow">IMPULSS</span> → <span class="arrow">PAUZE</span> → <span class="arrow">REAKCIJA</span>
+    </div>
+
+    <button class="btn" id="quickHelp">Ātrā palīdzība</button>
+    <button class="btn" id="panic">Sarkanais režīms (B)</button>
+  </div>
+
+  <!-- toast (moto) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="t-title" id="toastTitle">Moto</div>
+    <p class="t-body" id="toastBody">—</p>
+    <div class="t-meta">
+      <button class="btn small" id="toastCopy">Kopēt</button>
+      <button class="btn small ghost" id="toastClose">Aizvērt</button>
+    </div>
+  </div>
+
+  <!-- Ātrā palīdzība modālis -->
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Ātrā palīdzība">
+    <div class="box">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Ātrā palīdzība (30 sekundes)</h3>
+        <button class="btn small" id="helpClose">Aizvērt</button>
+      </div>
+      <p>
+        Ja jūties emocionāli slikti: <b>nereaģē autopilotā</b>. Tev nav jāatbild, jārisina vai jāuzvar uzreiz.
+        <b>Impulss ir signāls, nevis pavēle.</b>
+      </p>
+      <ul class="bullets">
+        <li><b>1 izelpa</b> (garāka par ieelpu) + atbrīvo plecus/žokli.</li>
+        <li>Nosauc: “Man ir emocija.” (bailes/laime/kauns…)</li>
+        <li>Izvēlies vienu: <b>atlikt</b> / <b>novilkt robežu</b> / <b>glāze ūdens, pastaiga (mazs solis labāks par lielu reakciju)</b>.</li>
+      </ul>
+      <div class="hr"></div>
+      <div class="badge">🧯 Moto: “Vispirms miers. Tad risinājumi.”</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (q,root=document)=>root.querySelector(q);
+    const $$ = (q,root=document)=>[...root.querySelectorAll(q)];
+
+    const stateButtons = $$('[data-state]');
+    const stateStamp = $('#stateStamp');
+    const stateAdvice = $('#stateAdvice');
+
+    const timerBadge = $('#timerBadge');
+    const start60 = $('#start60');
+
+    const toast = $('#toast');
+    const toastTitle = $('#toastTitle');
+    const toastBody  = $('#toastBody');
+    const toastCopy  = $('#toastCopy');
+
+    const note = $('#note');
+    const saveNote = $('#saveNote');
+    const clearNote = $('#clearNote');
+    const exportNotes = $('#exportNotes');
+    const savedBadge = $('#savedBadge');
+
+    const quickDefault = $('#quickDefault');
+    const panic = $('#panic');
+
+    const helpModal = $('#helpModal');
+    const quickHelp = $('#quickHelp');
+    const helpClose = $('#helpClose');
+    const helpClose2 = $('#helpClose'); // same button
+    const helpCloseBtn = $('#helpClose');
+
+    const KEY_STATE = 'afterhook_state';
+    const KEY_DEFAULT = 'afterhook_default';
+    const KEY_NOTES = 'afterhook_notes';
+
+    let currentState = localStorage.getItem(KEY_STATE) || '';
+    let defaultFlow = localStorage.getItem(KEY_DEFAULT) || 'A';
+    let timer = null;
+    let timerLeft = 0;
+    let lastToastText = '';
+
+    function setActiveState(s){
+      currentState = s;
+      localStorage.setItem(KEY_STATE, s);
+      stateButtons.forEach(b => b.classList.toggle('active', b.dataset.state === s));
+
+      const label = s === 'green' ? 'Zaļš'
+                  : s === 'yellow' ? 'Dzeltens'
+                  : s === 'red' ? 'Sarkans' : '—';
+
+      const stamp = s === 'green' ? '🟢 Moto: “Varu izvēlēties apdomīgi.”'
+                  : s === 'yellow' ? '🟡 Moto: “Īsi un pagaidām pietiek.”'
+                  : s === 'red' ? '🔴 Moto: “Atlikt. Resursi taupības režīmā.”' : '—';
+
+      stateStamp.textContent = 'Režīms: ' + label + ' — ' + stamp;
+
+      const advice = s === 'green'
+        ? `<b>Zaļš:</b> vari runāt, risināt, jokot — bet vienmēr ar pauzi. <span class="badge">😎 Moto: “Es neesmu steiga.”</span>`
+        : s === 'yellow'
+        ? `<b>Dzeltens:</b> izvēlies novilkt robežu vai atlikšanu. <span class="badge">🟡 Moto: “Vienā teikumā un viss.”</span>`
+        : s === 'red'
+        ? `<b>Sarkans:</b> nekas nav jārisina. Ūdens + 1 min kustība. <span class="badge">🧯 Moto: “Atslābstam. Atliekam.”</span>`
+        : `Izvēlies stāvokli, lai ieteikums kļūtu konkrēts.`;
+
+      stateAdvice.innerHTML = advice;
+    }
+
+    function showToast(title, text){
+      lastToastText = text;
+      toastTitle.textContent = title;
+      toastBody.textContent = text;
+      toast.style.display = 'block';
+      toast.classList.add('pulse');
+      setTimeout(()=>toast.classList.remove('pulse'), 700);
+    }
+    function hideToast(){ toast.style.display = 'none'; }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast('Kopēts', text);
+      }catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Kopēts (fallback)', text);
+      }
+    }
+
+    stateButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=> setActiveState(btn.dataset.state));
+    });
+
+    function startTimer(seconds){
+      clearInterval(timer);
+      timerLeft = seconds;
+      timerBadge.textContent = `⏱️ 60s režīms: ieslēgts (${timerLeft}s)`;
+      start60.disabled = true;
+
+      showToast('60 sek. reset', '1) Izelpa. 2) “Man ir emocija.” 3) Izvēlos atlikt/robeža/neitrālu rīcību.');
+
+      timer = setInterval(()=>{
+        timerLeft -= 1;
+        timerBadge.textContent = `⏱️ 60s režīms: ieslēgts (${timerLeft}s)`;
+
+        if(timerLeft === 40){
+          showToast('Solis 1', 'Izelpa garāka par ieelpu. Pleci lejā. Moto: “Sākumā nodzēšam liesmu.”');
+        }
+        if(timerLeft === 20){
+          showToast('Solis 2', 'Nosauc: “Man ir emocija.” Moto: “Fakts: jūtu. Secinājums: vēl nav jāpieņem.”');
+        }
+        if(timerLeft === 5){
+          showToast('Solis 3', 'Izvēlies: atlikt / robeža / neitrālu rīcību. Moto: “Kompass ieslēgts. Pārdzīvojumi izslēgti.”');
+        }
+
+        if(timerLeft <= 0){
+          clearInterval(timer);
+          timerBadge.textContent = '⏱️ 60s režīms: pabeigts';
+          start60.disabled = false;
+          showToast('Pabeigts', 'Tu nepavilcies. Tu izvēlējies. Moto: “Progress noticis.”');
+        }
+      }, 1000);
+    }
+    start60.addEventListener('click', ()=> startTimer(60));
+
+    const motos = [
+      'Sajūta nav komanda.',
+      'Vispirms miers. Tad risinājumi.',
+      'Fakti > pārdzīvojumi.',
+      'Laiks ir mana superierocis.',
+      'Pamati, ne pieminekļi.',
+      'Es izvēlos reakciju, nevis refleksu.',
+      'Reakcija bez pauzes ir rūpnīcas iestatījums.'
+    ];
+    $('#showToast').addEventListener('click', ()=>{
+      const s = motos[Math.floor(Math.random()*motos.length)];
+      showToast('Moto', s);
+    });
+
+    toastCopy.addEventListener('click', ()=> copyText(lastToastText || ''));
+    $('#toastClose').addEventListener('click', hideToast);
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        hideToast();
+        helpModal.style.display = 'none';
+      }
+    });
+
+    $('#copyProto').addEventListener('click', ()=>{
+      const text =
+`3P: PAUZE → NOSAUKŠANA → PĀREJA
+1) Pauze: 1 lēna izelpa, pleci/žoklis lejā.
+2) Nosaukšana: “Man ir emocija. Sajūta nav komanda.”
+3) Pāreja: atlikt / robeža / mini darbība.
+Moto: “Es izvēlos reakciju, nevis refleksu.”`;
+      copyText(text);
+    });
+
+    $$('.doRitual').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const ritual = btn.closest('.ritual');
+        const name = $('h3', ritual).textContent.trim();
+        const detail = $('details', ritual);
+        if(detail) detail.open = true;
+
+        const ritualId = ritual.dataset.ritual;
+        const mapping = {
+          nowait: 'Pauze + “atgriezīšos vēlāk”. Laiks ir mana supervara.',
+          lab: 'Trigeris → emocija → nākamais solis. Dati > drāma.',
+          budget: 'Reaģēšanas budžets: 0. Ūdens + 1 min kustība.',
+          micro: 'Neitrāla darbība. Prakse, prestižs.'
+        };
+        showToast('Rituāls', name + ' — ' + (mapping[ritualId] || 'Izpildi soļus un viss.'));
+      });
+    });
+
+    $$('.copyStamp').forEach(btn=>{
+      btn.addEventListener('click', ()=> copyText(btn.dataset.text || ''));
+    });
+
+    function runDefault(which){
+      localStorage.setItem(KEY_DEFAULT, which);
+      defaultFlow = which;
+
+      if(which === 'A'){
+        showToast('Default A', 'Nav jāreaģē uzreiz → neitrāla darbība 5–12 min → “Progress noticis.”');
+      }else{
+        showToast('Default B', 'Budžets: 0 → ūdens + 1 min kustība → beigas.');
+      }
+      quickDefault.textContent = `Palaist manu default (${defaultFlow})`;
+    }
+    $$('.runDefault').forEach(btn=>{
+      btn.addEventListener('click', ()=> runDefault(btn.dataset.default));
+    });
+
+    quickDefault.addEventListener('click', ()=> runDefault(defaultFlow));
+    panic.addEventListener('click', ()=>{
+      setActiveState('red');
+      runDefault('B');
+    });
+
+    // Notes persistence
+    function loadNotes(){
+      const raw = localStorage.getItem(KEY_NOTES);
+      try{ return raw ? JSON.parse(raw) : []; }catch(e){ return []; }
+    }
+    function saveNotesList(list){
+      localStorage.setItem(KEY_NOTES, JSON.stringify(list));
+    }
+    function setSavedLabel(msg){
+      savedBadge.textContent = msg;
+    }
+
+    saveNote.addEventListener('click', ()=>{
+      const text = note.value.trim();
+      if(!text){
+        showToast('Piezīmes', 'Nav ko saglabāt. Moto: “Tukšums arī ir informācija.”');
+        return;
+      }
+      const list = loadNotes();
+      list.unshift({ ts: new Date().toISOString(), text });
+      saveNotesList(list.slice(0, 50));
+      setSavedLabel('💾 Saglabāts (' + new Date().toLocaleString('lv-LV') + ')');
+      showToast('Saglabāts', 'Protokols saglabāts. Moto: “Pārdzīvojumi atcelti.”');
+    });
+
+    clearNote.addEventListener('click', ()=>{
+      note.value = '';
+      setSavedLabel('💾 Notīrīts');
+      showToast('Notīrīts', 'Notīrīts. Moto: “Jauna lapa, veca gudrība.”');
+    });
+
+    exportNotes.addEventListener('click', ()=>{
+      const list = loadNotes();
+      const lines = list.map(n => `# ${new Date(n.ts).toLocaleString('lv-LV')}\n${n.text}\n`).join('\n---\n\n');
+      const content = lines || 'Nav saglabātu piezīmju.';
+      const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pec-aka-piezimes.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Eksports', 'Piezīmes lejupielādētas. Moto: “Korekta informācija glābj dzīvību.”');
+    });
+
+    // Ātrā palīdzība modal
+    function openHelp(){ helpModal.style.display = 'block'; }
+    function closeHelp(){ helpModal.style.display = 'none'; }
+
+    quickHelp.addEventListener('click', openHelp);
+    helpCloseBtn.addEventListener('click', closeHelp);
+    helpModal.addEventListener('click', (e)=>{ if(e.target === helpModal) closeHelp(); });
+
+    // Init
+    if(currentState) setActiveState(currentState);
+    quickDefault.textContent = `Palaist manu default (${defaultFlow})`;
+    setSavedLabel('💾 Gatavs');
+
+// Header: redzams tikai, kad esi pašā augšā
+function updateHeaderVisibility(){
+  const TH = 10; // px slieksnis
+  document.body.classList.toggle("scrolled", window.scrollY > TH);
+}
+
+window.addEventListener("scroll", updateHeaderVisibility, { passive:true });
+window.addEventListener("load", updateHeaderVisibility);
+
+
+  </script>
+</body>
+</html>

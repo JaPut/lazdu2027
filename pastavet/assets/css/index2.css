@@ -1,0 +1,66 @@
+/* Tumšs literārais plakāts ar tipogrāfisku titulu un orbītu zīmējumu. */
+.nakts {
+  --paper: #141720; --ink: #f6f4ff; --muted: #bbbcc9; --accent: #c6b6ff;
+  --panel: #212531; --line: #454857; --width: 82rem;
+  --display: "Segoe UI", Arial, sans-serif;
+  background: var(--paper); color: var(--ink);
+}
+.nakts .press-line { padding-block: 1rem; gap: 1rem; }
+.nakts .press-line > span { font: 600 .88rem/1.4 var(--mono); letter-spacing: .025em; text-transform: none; }
+.nakts .press-line nav { gap: .4rem; }
+.nakts .press-line nav a {
+  padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 2rem;
+}
+.nakts .press-line nav a:hover, .nakts .press-line nav a:focus-visible { background: var(--ink); color: var(--paper); }
+.nakts .masthead-intro {
+  isolation: isolate; overflow: hidden; margin-block: 1.25rem; border: 0; border-radius: 1.4rem;
+  padding: clamp(1.5rem,4vw,4rem); min-height: 20rem; background: #c9c0fe; color: #211e35;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem;
+}
+.nakts .masthead-intro::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 40% 0 0; pointer-events: none;
+  background: repeating-radial-gradient(ellipse at 12% 115%, transparent 0 1.35rem, #50417336 1.38rem 1.45rem, transparent 1.49rem 2.3rem);
+  mask-image: linear-gradient(80deg, black 50%, transparent 97%);
+}
+.nakts .masthead .wordmark {
+  min-width: 0; max-width: 100%; justify-self: center; color: inherit; overflow-wrap: anywhere;
+  font: 750 clamp(3.8rem,7vw,7.2rem)/1 var(--display); letter-spacing: -.075em;
+}
+.nakts .masthead p { justify-self: end; color: #312a48; font: italic clamp(1rem,1.3vw,1.16rem)/1.5 var(--serif); }
+.nakts .press-front { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 1rem; margin-top: 0; }
+.nakts .press-front > article { min-width: 0; border: 0; border-radius: 1.4rem; padding: clamp(1.35rem,3vw,2.8rem); }
+.nakts .press-lead { background: #212532; }
+.nakts .press-revival { background: #d6e9dc; color: #142e29; --accent: #28574c; --muted: #3d5a51; }
+.nakts .press-front :is(h1,h2), .nakts .press-more :is(h2,h3) { font-family: var(--display); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.nakts .press-lead h1 { max-width: none; font-size: clamp(2.8rem,5vw,5rem); }
+.nakts .press-excerpt, .nakts .press-more article > p:not(.kicker) { color: #d3d4de; }
+.nakts .press-revival > p:not(.section-tag) { color: #29483f; }
+.nakts .press-art { border-radius: .7rem; }
+.nakts .section-tag::before { display: none; }
+.nakts .section-tag, .nakts .kicker { font: 600 .87rem/1.5 var(--mono); letter-spacing: .03em; }
+.nakts .press-front > .press-slip {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(8rem,1fr) minmax(0,3fr);
+  gap: 1rem; align-items: baseline; background: #f2c29e; color: #392619;
+}
+.nakts .press-slip .section-tag, .nakts .press-slip a:hover { color: #543624; }
+.nakts .press-slip figure { margin: 0; }
+.nakts .press-slip blockquote { font: italic clamp(1.5rem,2.7vw,2.5rem)/1.18 var(--serif); }
+.nakts .press-slip blockquote::before { display: none; }
+.nakts .press-slip figcaption { color: #543624; border: 0; margin-top: .75rem; padding: 0; }
+.nakts .press-more { border: 0; margin-block: 2.6rem; }
+.nakts .press-more > div { display: block; margin-top: 1.2rem; }
+.nakts .press-more article { display: grid; grid-template-columns: 1fr 1.4fr 1.8fr auto; align-items: baseline; gap: 1rem; border-top: 1px solid var(--line); padding: 1.2rem 0; }
+.nakts .press-more h3, .nakts .press-more time { margin: 0; }
+.nakts .foot-home { font-family: var(--display); }
+@media (max-width: 55rem) {
+  .nakts .masthead-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .nakts .masthead .wordmark { padding: 0; }
+  .nakts .masthead p { justify-self: center; text-align: center; }
+  .nakts .press-more article { grid-template-columns: 1fr 2fr; }
+}
+@media (max-width: 42rem) {
+  .nakts .press-front, .nakts .press-front > .press-slip, .nakts .press-more article { grid-template-columns: minmax(0,1fr); }
+  .nakts .press-more article { gap: .4rem; }
+  .nakts .press-line nav { row-gap: .65rem; }
+  .nakts .press-line nav a { padding-inline: .65rem; }
+}

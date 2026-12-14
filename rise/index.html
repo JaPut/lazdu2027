@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Eleganti. Ironiski. Mierīgi.</title>
+
+  <!-- Classic + modern type pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      /* high-contrast, classic palette */
+      --bg: #0e1320;         /* deep navy */
+      --surface: #ffffff;    /* card background */
+      --text: #0f1222;       /* body text on white */
+      --muted: #5b6170;      /* secondary text */
+      --accent: #c19a2b;     /* elegant gold */
+      --accent-2:#1f3a93;    /* royal blue line */
+      --ring: rgba(31,58,147,.35);
+      --radius: 14px;
+      --shadow: 0 10px 24px rgba(0,0,0,.25);
+      --shadow-soft: 0 6px 14px rgba(0,0,0,.18);
+      --gap: 1.1rem;
+      --maxw: 1100px;
+      --speed: .35s;
+    }
+
+    *{box-sizing:border-box}
+    html{font-size:16px}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#e9eef7;
+      background: radial-gradient(1200px 800px at 10% 0%, #17203a 0%, #0e1320 50%, #0b0f19 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Page frame */
+    .wrap{max-width: var(--maxw); margin: 0 auto; padding: 2.2rem 1rem 4.5rem}
+
+    /* Title */
+    header{
+      text-align:center;
+      margin-bottom: 1.6rem;
+    }
+    header h1{
+      font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+      font-weight:700;
+      letter-spacing:.02em;
+      margin:.2rem 0 .4rem;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color:#fff;
+    }
+    header p{
+      margin:0;
+      color:#c7cede;
+      font-size: clamp(.95rem, 2.2vw, 1.05rem);
+    }
+
+    /* Cards grid */
+    .grid{
+      display:grid;
+      gap: var(--gap);
+      grid-template-columns: 1fr;               /* phone: 1 */
+    }
+    @media (min-width: 800px){
+      .grid{ grid-template-columns: 1fr 1fr; }  /* desktop: 2 */
+    }
+
+    /* Card */
+    .card{
+      position: relative;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      overflow: clip;
+      transition: transform var(--speed) ease, box-shadow var(--speed) ease, border-color var(--speed) ease;
+      border: 1px solid #e6e8ef;
+      isolation: isolate;
+    }
+    /* elegant top accent line */
+    .card::before{
+      content:"";
+      position:absolute; inset:0 0 auto 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index:1;
+    }
+    .card:hover{ transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card:focus-within{ outline: 2px solid var(--ring); outline-offset: 2px; }
+
+    .card-inner{ padding: 1.15rem 1.15rem 1.05rem; }
+    .card h3{
+      font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+      font-weight:700;
+      font-size: 1.15rem;
+      margin: .1rem 0 .35rem;
+      line-height: 1.35;
+      color:#111528;
+    }
+    .card p{
+      margin:.2rem 0 .9rem;
+      color: var(--muted);
+      line-height:1.6;
+      font-size: .98rem;
+    }
+
+    /* Link as button */
+    .card a.more{
+      display:inline-block;
+      text-decoration:none;
+      color:#fff;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      padding: .6rem .9rem;
+      border-radius: 999px;
+      font-weight:600;
+      letter-spacing:.02em;
+      transition: filter .2s ease, transform .2s ease;
+      box-shadow: 0 6px 14px rgba(31,58,147,.22);
+    }
+    .card a.more:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+    .card a.more:focus-visible{ outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    /* Footer */
+    footer{
+      position: fixed;
+      inset: auto 0 0 0;
+      background: rgba(255,255,255,.06);
+      border-top: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color:#e8edf6;
+      font-size:.9rem;
+    }
+    .footer-inner{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem;
+    }
+    .footer-inner small{opacity:.9}
+    .footer-inner .sep{opacity:.35}
+
+    .eyebrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  color: rgba(255,255,255,.92);
+  font-family: Inter, system-ui, sans-serif;
+  font-size:.95rem;
+  letter-spacing:.06em;
+}
+
+.jp-icon{
+  width: 22px;
+  height: 22px;
+  display:inline-flex;
+  opacity:.9;
+}
+
+.jp-icon svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+
+    /* Print (optional nice output) */
+    @media print{
+      body{ background:#fff; color:#000 }
+      footer{ position:static; background:#fff; border:none }
+      .card{ box-shadow:none; border:1px solid #ccc }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Viss Ir Kaut Kas</h1>
+      <p>Uzticami avoti, drošība un pārskatāma piekļuves kontrole.</p>
+    </header>
+
+    <main class="grid" aria-live="polite">
+      <!-- Start with five cards; duplicate <article class="card">…</article> to add more -->
+     </article>
+        <article class="card">
+        <div class="card-inner">
+          <h3>Pasakas</h3>
+          <p>Pasakas. Cilvēka radītas. Algoritmi nepiedalījās. Ar nepilnībām. Tāpēc īstas.</p>
+          <a class="more" href="./pasakas/index.php">Apskatīt</a>
+        </div>
+      </article>
+     </article>
+        <article class="card">
+        <div class="card-inner">
+          <h3>Emocijas bez autopilota</h3>
+          <p>Lai reaģētu gudrāk uz apkārt notiekošo: sajūta → pauze → izvēlēta reakcija.</p>
+          <a class="more" href="./emocijas_bez_autopilota/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Vizuāls kairinājums</h3>
+          <p>Neuzbāzīgs kontrasts, uzvedinoša dinamika un kontrolēts uzmanības piesaiste. Precīzi noregulēts estētiskais troksnis.</p>
+          <a class="more" href="rise-shine.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Ja - Tad - Jo</h3>
+          <p>Vērtības un principi strādā tad, kad tie pārtop par darbību. Kā to dabūt gatavu.</p>
+          <a class="more" href="./jatadjo/jatadjo.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Domāšanas aizvietotājs</h3>
+          <p>Bez kompromisiem. Tikai skarbs “jā” vai “nē” — īsa, brutāli godīga saruna ar realitāti.</p>
+          <a class="more" href="ja_ne.html">Apskatīt</a>
+        </div>
+      </article>    
+      <article class="card">
+        <div class="card-inner">
+          <h3>Domāšanas aizvietotājs 2</h3>
+          <p>Ar kompromisiem. Un izvēles opcijām.</p>
+          <a class="more" href="./projekts/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Laiks</h3>
+          <p>Oriģinalitāte nav nepieciešama. Nepieciešams tikai savs skatījums. Vai arī ne savs.</p>
+          <a class="more" href="./nedali/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <!-- <article class="card">
+        <div class="card-inner">
+          <h3>Prognoze NY2026</h3>
+          <p>Nezināšana ir laime. Vairāk nevajag.</p>
+          <a class="more" href="./ny26/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Horoskopi</h3>
+          <p>Neviens nevar pateikt, ka tā nebūs — un ar to pilnīgi pietiek.</p>
+          <a class="more" href="./horoskopi/index3.html">Apskatīt</a>
+        </div>
+      </article> -->
+      <article class="card">
+        <div class="card-inner">
+          <h3>Absurdā sadaļa</h3>
+          <p>godīgas pogas, aizdomīgas atbildes un mierīga bezjēdzība.</p>
+          <a class="more" href="./absurds/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Mājas spēka programma</h3>
+          <p>30 minūšu vingrojumu instrukcija mājās.</p>
+          <a class="more" href="./vingro/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-inner">
+          <h3>Vecums nenāk viens</h3>
+          <p>Kā ar to tikt galā.</p>
+          <a class="more" href="./kardio/index.html">Apskatīt</a>
+        </div>
+      </article>
+      <!-- <article class="card">
+        <div class="card-inner">
+          <h3>Laiks</h3>
+          <p>Oriģinalitāte nav nepieciešama. Nepieciešams tikai savs skatījums. Vai arī ne savs.</p>
+          <a class="more" href="./nedali/index.html">Apskatīt</a>
+        </div>
+      </article> -->
+
+    
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <small id="today">—</small>
+      <span class="sep"><p>Sāc bez mērķa. Dažreiz tas ir vienīgais pareizais mērķis.</p></span>
+      <small>&copy; <span id="year"></span> JP</small>
+    </div>
+  </footer>
+
+  <script>
+    // Footer date & year (LV format)
+    (function(){
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('lv-LV', { year:'numeric', month:'long', day:'2-digit' });
+      document.getElementById('today').textContent = fmt.format(now);
+      document.getElementById('year').textContent = now.getFullYear();
+    })();
+  </script>
+</body>
+</html>

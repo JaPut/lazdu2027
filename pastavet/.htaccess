@@ -1,0 +1,4 @@
+DirectoryIndex index.php
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteRule ^([a-z0-9-]+)\.html$ index.php?page=$1 [END]

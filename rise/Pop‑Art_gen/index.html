@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pop‑Art Citātu parādītājs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.png">
+  <style>
+    :root{
+      --bg1:#ff3366;
+      --bg2:#00bbf9;
+      --ink:#0f172a;
+      --paper:#fff;
+      --accent:#fee440;
+      --hot:#ff3366;
+      --green:#06d6a0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      color:#0b1020;
+      display:grid;
+      min-height:100vh;
+      min-height:100svh;
+      background:
+        radial-gradient(circle at 12% 18%, #fee440 0 0.7rem, transparent .75rem) 0 0/54px 54px,
+        radial-gradient(circle at 78% 16%, rgba(255,255,255,.28) 0 12%, transparent 13%),
+        radial-gradient(circle at 16% 82%, rgba(6,214,160,.82) 0 14%, transparent 15%),
+        conic-gradient(from 210deg at 50% 50%, var(--bg1), #fee440, var(--green), var(--bg2), #f15bb5, var(--bg1));
+      overflow-x:hidden;
+    }
+    .wrap{display:grid;place-items:center;min-height:100%;min-height:100svh;padding:24px}
+    .app{width:min(1120px,100%);}
+
+    header{
+      display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;
+      color:#fff;text-align:center;text-shadow:3px 3px 0 var(--ink)
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:58px;height:58px;border-radius:8px;box-shadow:6px 6px 0 var(--ink);border:4px solid var(--ink);transform:rotate(-6deg);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), transparent 45%),
+        radial-gradient(circle at 70% 70%, rgba(0,0,0,.3), transparent 46%),
+        conic-gradient(from 180deg, #ff3d81, #ffd33d, #2ee6a6, #53a8ff, #b574ff, #ff3d81);
+    }
+    h1{font-family:Montserrat,system-ui,sans-serif;letter-spacing:0;font-weight:900;margin:0;font-size:clamp(28px,5vw,58px);text-transform:uppercase}
+    .sub{font-size:1rem;color:#fff;font-weight:800}
+
+    main{
+      margin-top:18px;
+      display:grid;grid-template-columns:1fr;gap:18px
+    }
+
+    .stage{
+      position:relative;
+      background:
+        linear-gradient(90deg, rgba(15,23,42,.08) 1px, transparent 1px) 0 0/28px 28px,
+        linear-gradient(rgba(15,23,42,.08) 1px, transparent 1px) 0 0/28px 28px,
+        var(--paper);
+      border:6px solid var(--ink);
+      border-radius:8px;
+      min-height:500px;
+      padding:52px 34px 56px;
+      display:grid;
+      place-items:center;
+      box-shadow:
+        10px 10px 0 var(--ink),
+        0 22px 48px rgba(0,0,0,.28);
+      overflow:hidden;
+      isolation:isolate;
+    }
+    /* POP‑ART halftone layers */
+    .dots, .stripes, .burst{position:absolute;inset:-20%;pointer-events:none;opacity:.18;mix-blend-mode:multiply}
+    .dots{background:radial-gradient(currentColor 10%,transparent 11%) 0 0/18px 18px}
+    .stripes{background:repeating-linear-gradient(45deg,currentColor 0 10px,transparent 10px 22px)}
+    .burst{background:conic-gradient(from 0deg, currentColor 0 5deg, transparent 5deg 10deg);mask:radial-gradient(transparent 18%, #000 18%) }
+
+    .poster-collage{position:absolute;inset:0;pointer-events:none;z-index:0}
+    .art-img{
+      position:absolute;width:clamp(105px,18vw,190px);aspect-ratio:1;
+      object-fit:cover;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);
+      background:#fff;filter:saturate(1.28) contrast(1.08)
+    }
+    .art-img.one{left:28px;top:28px;transform:rotate(-9deg)}
+    .art-img.two{right:34px;top:42px;transform:rotate(8deg)}
+    .art-img.three{left:58px;bottom:36px;transform:rotate(7deg)}
+    .art-img.four{right:54px;bottom:34px;transform:rotate(-7deg)}
+
+    .bubble{
+      position:relative;
+      margin:auto;
+      background:#fff;
+      border-radius:8px;
+      padding:34px 34px 30px;
+      max-width:720px;
+      border:6px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink), 0 0 0 10px rgba(255,255,255,.72);
+      transform:rotate(-.4deg);
+      z-index:2;
+    }
+    .bubble::after{
+      content:""; position:absolute; bottom:-18px; left:60px; width:0; height:0;
+      border-width:18px 22px 0 0; border-style:solid; border-color:var(--ink) transparent transparent transparent;
+      filter:drop-shadow(6px 0 0 var(--ink));
+    }
+    .bubble::before{
+      content:""; position:absolute; bottom:-14px; left:60px; width:0; height:0;
+      border-width:14px 18px 0 0; border-style:solid; border-color:#fff transparent transparent transparent;
+      z-index:2
+    }
+    blockquote{margin:0;font-size:clamp(25px,4vw,48px);line-height:1.12;font-family:Montserrat,system-ui,sans-serif;font-weight:900;word-break:break-word;text-transform:uppercase}
+    .author{margin-top:12px;font-weight:700;font-size:clamp(14px,2.2vw,18px)}
+
+    .toolbar{
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px
+    }
+    .btn{
+      background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+      border-radius:8px;padding:10px 14px;font-weight:800;font-family:Montserrat,system-ui,sans-serif;cursor:pointer;
+      transform:translateZ(0); transition:transform .06s ease, box-shadow .06s ease; user-select:none
+    }
+    .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+    .btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+    .btn.primary{background:var(--accent);color:#042f2e}
+    .btn.small{font-size:.9rem;padding:8px 10px}
+    .btn.big{
+      min-height:76px;padding:18px 24px;font-size:clamp(18px,2.6vw,28px);
+      text-transform:uppercase
+    }
+    .btn.enough{background:var(--hot);color:#fff;transform:rotate(1.5deg)}
+    .btn.new{transform:rotate(-1.5deg)}
+
+    .panel{
+      background:rgba(255,255,255,.92);color:var(--ink);border:5px solid var(--ink);border-radius:8px;
+      padding:16px;box-shadow:8px 8px 0 var(--ink)
+    }
+    .actions{display:grid;grid-template-columns:minmax(180px,1fr) auto auto minmax(160px,1fr);gap:12px;align-items:center}
+
+    footer{color:#fff;text-align:center;margin-top:14px;text-shadow:2px 2px 0 var(--ink);font-weight:800}
+
+    dialog{border:none;border-radius:18px;max-width:min(720px,92vw);padding:0;overflow:hidden}
+    dialog::backdrop{background:#0008}
+    .modal{display:grid;gap:16px;background:#0b1220;color:#e5e7eb;padding:18px 18px 20px}
+    .modal h3{margin:0 0 6px 0;font-family:Montserrat;font-weight:900}
+    .field{display:grid;gap:6px}
+    input[type="text"], textarea{width:100%;border-radius:10px;border:2px solid #1f2937;background:#0f172a;color:#e5e7eb;padding:10px;font-family:Nunito}
+    .closed-screen{min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#fff;text-align:center}
+
+    /* responsive tweaks */
+    @media (min-width:761px){
+      body{overflow:hidden}
+      .wrap{padding:10px 22px}
+      .app{height:calc(100svh - 20px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-content:start}
+      header{gap:10px}
+      .logo{width:48px;height:48px;border-width:3px;box-shadow:5px 5px 0 var(--ink)}
+      h1{font-size:clamp(28px,4.2vw,50px)}
+      .sub{font-size:.9rem;line-height:1.1}
+      main{min-height:0;margin-top:8px;gap:10px;align-content:start}
+      .stage{min-height:0;height:clamp(320px,52svh,470px);padding:28px 30px 34px}
+      .art-img{width:clamp(92px,13vw,160px);border-width:4px;box-shadow:6px 6px 0 var(--ink)}
+      .bubble{max-width:min(720px,68vw);padding:28px 32px 26px}
+      blockquote{font-size:clamp(24px,3.4vw,44px)}
+      .author{font-size:clamp(13px,1.5vw,17px)}
+      .panel{padding:10px 14px}
+      .actions{gap:10px}
+      .btn.big{min-height:58px;padding:12px 22px;font-size:clamp(17px,2vw,24px)}
+      footer{margin-top:6px;line-height:1}
+    }
+
+    @media (max-width:760px){
+      .stage{min-height:520px;padding:32px 18px 38px}
+      .art-img{opacity:.45;width:120px}
+      .actions{grid-template-columns:1fr 1fr}
+      .btn.big{grid-column:span 2}
+    }
+    @media (max-width:520px){
+      .wrap{padding:14px}
+      .bubble{padding:22px}
+      .toolbar{gap:8px}
+      .btn{font-size:.95rem}
+      .actions{grid-template-columns:1fr}
+      .btn.big{grid-column:auto}
+      .art-img.three,.art-img.four{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Pop‑Art Citātu parādītājs</h1>
+            <div class="sub">sakām Vārdi ar autoriem stulbā režīmā.</div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="stage" id="stage" aria-live="polite">
+          <div class="dots" id="layerDots"></div>
+          <div class="stripes" id="layerStripes"></div>
+          <div class="burst" id="layerBurst"></div>
+          <div class="poster-collage" aria-hidden="true">
+            <img class="art-img one" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%23fee440'/%3E%3Ccircle cx='88' cy='86' r='54' fill='%23ff3366' stroke='%230f172a' stroke-width='10'/%3E%3Cpath d='M52 160c32-44 92-44 124 0v40H52z' fill='%2306d6a0' stroke='%230f172a' stroke-width='10'/%3E%3Cpath d='M28 28h184v184H28z' fill='none' stroke='%230f172a' stroke-width='8'/%3E%3C/svg%3E">
+            <img class="art-img two" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%2300bbf9'/%3E%3Cg fill='%23fff' opacity='.78'%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Ccircle cx='64' cy='24' r='7'/%3E%3Ccircle cx='104' cy='24' r='7'/%3E%3Ccircle cx='144' cy='24' r='7'/%3E%3Ccircle cx='184' cy='24' r='7'/%3E%3C/g%3E%3Cpath d='M54 120l78-66v132z' fill='%23fff' stroke='%230f172a' stroke-width='10'/%3E%3Cpath d='M132 84l58-24v120l-58-24z' fill='%23ff3366' stroke='%230f172a' stroke-width='10'/%3E%3Cpath d='M58 146l34 54' stroke='%230f172a' stroke-width='14'/%3E%3C/svg%3E">
+            <img class="art-img three" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%23f15bb5'/%3E%3Cpath d='M128 18l24 74 78-2-64 44 26 74-64-46-64 46 26-74-64-44 78 2z' fill='%23fee440' stroke='%230f172a' stroke-width='9'/%3E%3Ccircle cx='120' cy='120' r='32' fill='%23fff' stroke='%230f172a' stroke-width='8'/%3E%3C/svg%3E">
+            <img class="art-img four" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%2306d6a0'/%3E%3Cpath d='M28 74c44-50 140-50 184 0-6 54-40 94-92 112C68 168 34 128 28 74z' fill='%23fff' stroke='%230f172a' stroke-width='10'/%3E%3Ccircle cx='84' cy='92' r='14' fill='%230f172a'/%3E%3Ccircle cx='156' cy='92' r='14' fill='%230f172a'/%3E%3Cpath d='M72 138c28 22 68 22 96 0' fill='none' stroke='%23ff3366' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+          </div>
+          <div class="bubble" id="bubble">
+            <blockquote id="quote">Brīvība nav zināt ceļu — tā ir drosme iet.</blockquote>
+            <div class="author" id="author">— Pop‑Art Sirdsapziņa</div>
+          </div>
+        </section>
+
+        <div class="panel">
+          <div class="actions">
+            <button class="btn primary big new" id="btnNew">Jauns citāts</button>
+            <button class="btn small" id="btnPNG">Lejupielādēt PNG</button>
+            <button class="btn small" id="btnAdd">+ Pievienot savu</button>
+            <button class="btn big enough" id="btnEnough">Pietiek</button>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <small>Pop‑art principiāli bezprincipiāla demonstrācija.</small>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <dialog id="modalAdd">
+    <form method="dialog" class="modal" id="formAdd">
+      <h3>Pievienot savu citātu</h3>
+      <div class="field">
+        <label for="quoteText">Citāts</label>
+        <textarea id="quoteText" rows="3" required placeholder="Raksti šeit…"></textarea>
+      </div>
+      <div class="field">
+        <label for="quoteAuthor">Autors (pēc izvēles)</label>
+        <input type="text" id="quoteAuthor" placeholder="Vārds vai pseidonīms" />
+      </div>
+      <div class="toolbar" style="justify-content:flex-end">
+        <button class="btn" type="button" id="btnCancelAdd">Atcelt</button>
+        <button class="btn primary" id="btnSaveAdd" value="ok">Saglabāt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // ==== Data ====
+    const PALETTES = [
+      ['#ff3366','#ffd166','#06d6a0','#118ab2','#073b4c'],
+      ['#22d3ee','#f472b6','#a3e635','#f97316','#0ea5e9'],
+      ['#ffe74c','#ff5964','#6bf178','#35a7ff','#6c5ce7'],
+      ['#ff3d81','#53a8ff','#2ee6a6','#ffd33d','#b574ff'],
+      ['#00F5D4','#FEE440','#F15BB5','#9B5DE5','#00BBF9']
+    ];
+
+    const STOCK_QUOTES = [
+      { t:"Brīvība nav zināt ceļu — tā ir drosme iet.", a:"Ceļš, kas netika uzzīmēts kartē" },
+      { t:"Pārmērīga domāšana ir lielisks veids, kā neko nepiedzīvot.", a:"Prāts bez izslēgšanas pogas" },
+      { t:"Ja recepte nesanāk, vaino mērci — un gatavo vēl vienu.", a:"Virtuves filozofs" },
+      { t:"Domā skaļi, dari klusi.", a:"Ciniķis" },
+      { t:"Skrūve, kas paliek pāri, nav kļūda. Tā ir rezerves cerība.", a:"DIY orākuls" },
+      { t:"Pietiek ar pirmo pakāpienu — pārējie nāks paši.", a:"Kāpņu līdzgaitnieks" },
+      { t:"Ne visi līkumi ir apvedceļi.", a:"Ceļmalas doma" },
+      { t:"Brokoļi nav sods. Tie ir alibi.", a:"Zaļumu advokāts" },
+      { t:"Saruna ar sevi nav monologs. Ja klausies.", a:"Iekšējais moderators" },
+      { t:"Lēni arī ir virziens.", a:"Ceļojuma mugursoma" },
+      { t:"Pasaki sev ‘viss būs labi’, pat ja nezini, kā. Dažreiz universs uzklausa blefu.", a:"Iekšējais vērotājs, kurš vairs necenšas" },
+      { t:"Ja nekas nelīp, paņem citu līmi.", a:"Meistars90" },
+      { t:"Tu neesi atpalicis – tu vienkārši ej citu maršrutu.", a:"Dzīves navigācija ar vēstures kļūdām" },
+      { t:"Līme nav problēma. Problēma ir domā, ka jālīmē.", a:"Dzīvesveida remontstrādnieks bez instrukcijas" },
+      { t:"Varbūt problēma nav līmē – varbūt tie vienkārši nevēlas būt kopā.", a:"Pārgudrais domāšanas pods" },
+      { t:"Dažreiz jāmaina ne tikai līme, bet arī tas, ko centies ssalīmēt.", a:"Rīta sarunu terapeits" },
+      { t:"Instinkti nav tikai dzīvniekiem. Arī tev ir iekšējais pērtiķis. Ieklausies viņā.", a:"Intuīcija, kas beidzot nogurusi no ignorēšanas" },
+      { t:"Tu neesi dokumentētājs. Tu esi dalībnieks.", a:"Emocionāli izsalkušas smadzenes" },
+      { t:"Kad skaties ekrānā, dzīve notiek tev aiz muguras.", a:"Aizkadrā palikušais saulriets" },
+      { t:"Nezināmais nav dēmons skapī. Tā ir dāvana bez etiķetes.", a:"Pieredze, kas vēl nav notikusi" },
+      { t:"Skumjas nav ienaidnieks. Tās ir stāsts, kas vēl nav ticis sadzirdēts.", a:"Veca vēstule, kura beidzot tika atvērta" },
+      { t:"Tas, ka tu to nesaproti, nenozīmē, ka tas ir slikti.", a:"Krēsls, kurā neviens negrib sēdēt, bet vajadzētu" },
+      { t:"Ļauj skumjām izstāstīt savu versiju – tad tās, iespējams, dosies prom pašas.", a:"Prāts, kurš mācās kļūt par draugu" },
+      { t:"Skaistums nav paslēpies – tu vienkārši skrien viņam garām.", a:"Rīta gaisma uz virtuves flīzēm" },
+      { t:"Domāšana bez sajūtas ir kā ēdiens bez garšas.", a:"Pārcepta doma ar negaršīgu piedevu" },
+      { t:"Steiga reti dziedē. Laiks – biežāk.", a:"Pulkstenis bez modinātāja" },
+      { t:"Ēst var steigā. Bet baudīt – nekad.", a:"Kafijas pauze, kas pārvērtās apgaismībā" },
+      { t:"Ko lai vēl apēd? - Ir labāks jautājums nekā “Kāpēc es esmu šeit?\".", a:"Eksistenciāli izsalcis prāts" },
+      { t:"Katrs pats sev psihologs. Arī pacients. Un, jā… arī tas, kurš kavē vizīti.", a:"Psiholoģiskā pašnodarbinātība" },
+      { t:"Ja pats sevi neuzslavēsi – kas gan cits uzņemsies šo smalko darbu?.", a:"Ego, kurš aizmirsa, kā klusēt" },
+      { t:"Maini ainavu, ja prāts ir pelēks. Varbūt saule palīdzēs. Varbūt – tikai vīns.", a:"Emocionāli noguris ceļotājs ar optimisma kripatu" },
+      { t:"Vieta mainās. Tu nāc sev līdzi.", a:"Apziņa, kuru nevar atstāt mājās" },
+      { t:"Dzīve dod, bet arī iekasē. Parasti – kad esi jau aizmirsis, ka esi paņēmis.", a:"Likums, ko neviens neizlasa līdz galam" },
+      { t:"Atvērts iepakojums netiek mainīts. Nedz arī tava izvēle.", a:"Likums, ko neviens neizlasa līdz galam" },
+      { t:"Viss notiek, kā paredzēts. Tikai tu nezināji, ka tas bija paredzēts.", a:"Likums, ko neviens neizlasa līdz galam" },
+      { t:"Viss notiek atbilstoši noteiktai kārtībai. Diemžēl parasti tā nav tava kārtība.", a:"Līgums, ko tu parakstīji pirms dzimšanas" },
+      { t:"Sākumā prognozē visu, kas var noiet greizi. Tad dari. Visticamāk, atradīsies vēl kas.", a:"Trauksmes stratēģis" },
+      { t:"Šaubas ir domājošā cilvēka dzinējs. Un viņa bremze.", a:"Iekšējais diskutētājs bez mikrofona" },
+      { t:"Gudrie šaubās. Muļķi jau drukā instrukcijas.", a:"Pašrefleksijas cienītājs" },
+      { t:"Saprast var vēlāk. Vai arī nekad – galvenais, ka esi kursā.", a:"Sociālo tīklu plūsmas pārraugs bez filtra" },
+      { t:"Agrāk nebija psihologu, un visi tāpat izauga normāli. Realitāte: protams, normāls neizauga neviens.", a:"Bērnības trauma ar labu humora izjūtu" },
+      { t:"Veselīgi saldumi neeksistē. Tikai meli uz iepakojuma.", a:"Cukura tolerances robeža" },
+      { t:"Zaudē svaru – zaudē dzīves jēgu. Iegūsti baudu – iegūsti vainas apziņu.", a:"Ķermenis pēc trīm konfektēm un viena motivējoša teksta" },
+      { t:"Līdzsvars dzīvē: ēd seleriju, kad gribas kūku. Un stāsti sev, ka esi brīvs cilvēks.", a:"Sevis maldināšanas čempions" },
+      { t:"Vislabākais veids, kā to paveikt – vienkārši sāc.", a:"Tava nākotne, kas nogura gaidīt" },
+      { t:"Sāc, pat ja nezini kā. Sliktāk nebūs.", a:"Pašpārliecinātība bez pamata (bet ar mugurkaulu)" },
+      { t:"Slikts starts ir tuvāk finišam nekā perfekta vilcināšanās.", a:"Visi neveiksmīgie mēģinājumi, kas aizveda tālāk" },
+      { t:"Ceļojums nesākas ar somu – tas sākas ar soli.", a:"Līgums, ko tu parakstīji pirms dzimšanas" },
+      { t:"Pareizi lietots “maz” dod vairāk nekā neatbilstoši lietots “daudz”.", a:"Gudrība ar ierobežotu datu plānu" },
+      { t:"Trešā kūkas šķēle nav tik garšīga kā pirmā. Ir jāapstājas uz garšas augstākā punkta.", a:"Saldumu kritiķis ar sirdsapziņu" },
+      { t:"Vienīgais, ko tu vari droši prognozēt ir tas, ka viss notiks savādāk nekā tu esi iedomājies. Un pienāks daudz ātrāk.", a:"Līgums, ko tu parakstīji pirms dzimšanas" },
+      { t:"Tavs prāts nav objektīvs – tas ir tavā pusē, arī kad tu kļūdies.", a:"Domas, kuras negrib pārbaudīt sevi" },
+      { t:"Neviens nevar kļūt bagāts, kamēr nav brīvs no sevis salīdzināšanās.", a:"Neapskaužamais miers" },
+      { t:"\"Viss ir kārtībā\" reti nozīmē, ka viss ir kārtībā.", a:"Sarunu sākums, kas aizsargā klusumu" },
+      { t:"Laiku nevar ieekonmēt. Palaist garām, var.", a:"Dzīves navigācija bez pauzes pogas" },
+      { t:"Laiks nav ezers, tas ir upe. Un tu jau esi tajā iekšā.", a:"Sarkastisks dzenbudists" },
+      { t:"Cilvēks kļūst par problēmu, kad viņš sāk domāt, ka ir risinājums visam pārējam.", a:"Evolūcija, kura pārdomā savus lēmumus" },
+      { t:"Cilvēks nav vadītājs – viņš ir tikai viens no pasažieriem. Un vilciens jau sen ir kustībā.", a:"Planēta ar nogurušu pacietību" },
+      { t:"Tu vari izvēlēties, kas priekš tevis ir vērtīgs. Īstenībā... laikam tomēr tas jau tika izvēlēts tavā vietā", a:"Zemapziņa ar saviem algoritmiem" },
+      { t:"Brīvība izvēlēties vērtības – tik ilgi, kamēr tās nesakrīt ar tavu audzināšanu, gēniem un traumām.", a:"Tava vakardiena, kas joprojām vada šodienu" },
+      { t:"Tu neesi šo spēli sācis, neesi izvēlējies noteikumus, un pat stūre tev iedota rokās tikai lai tu justos nedaudz labāk.", a:"Eksistenciālā braukšanas skola bez adreses kursiem, kuros nav instruktora un eksāmeniem, kuriem nav pareizu atbilžu" },
+      { t:"Aprobežotie nešaubās, jo neko nesaprot. Un tieši tāpēc viņi iet visātrāk.", a:"Evolūcija ar sarkastisku smaidu" },
+      { t:"Šaubas kavē. Neziņa paātrina. Un dzīve izvēlas ātrāko.", a:"Atlase bez eksāmeniem" },
+      { t:"Evolūcija: ātrāk nav gudrāk, bet efektīvāk.", a:": Daba, kura nekad neprasa IQ testu" },
+      { t:"Evolūcija nekad nav prasījusi gudrību. Tikai ātru pielāgošanos.", a:"Baktērija ar 3 miljardu gadu pieredzi" },
+      { t:"Evolūcija nerēķina gudrību. Tā rēķina izdzīvošanas ātrumu.", a:"Dabas inženieris bez diploma" },
+      { t:"Evolūcija nav intelekta sacensība. Tā ir ātruma spēle: kurš pirmais pielāgojas, tas paliek.", a:"Visums ar minimālisma filozofiju" },
+      { t:"Dzīvē drošības garantiju nav. Ir tikai mūsu pašu radītas ilūzijas par tām.", a:"Veselais saprāts bez apdrošināšanas polises" },
+      { t:"Drošība dzīvē ir sajūta, nevis fakts.", a:"Neprognozējamības maigā balss" },
+      { t:"Ja gribi garantijas — pērc tehniku. Dzīve tādas nepiedāvā.", a:"Dzīves kvalitātes inspektors bez sertifikāta" },
+      { t:"Drošības spilveni nomierina, bet nekustina. Komforts reti zina, kur ir ceļš.", a:"Drošības ilūzijas arhitekts" },
+      { t:"Jo vairāk spilvenu, jo mazāk kustības. Drošība ir dārga — tā maksā brīvību.", a:"Brīdis starp diviem lēmumiem" },
+      { t:"Dievišķā taisnība nav matemātika. Tāpēc zaglis no krusta nokļuva tur pirmais.", a:"Universa loģikas atteikuma komisija" },
+      { t:"Pasaule redz tavu pagātni. Dievs — tavu tagadni.", a:"Laiks, kas nenes līdzi biogrāfiju" },
+      { t:"Mēģināt sevi motivēt ar dziesmu, kad gribas gulēt, ir kā mēģināt kļūt gudrākam, kasot olas.", a:"Apgaismības birojs (slēgts līdz turpmākam rīkojumam)" },
+      { t:"Ja tu domā, ka esi šeit nejauši — brīnišķīgi. Tā tas arī bija paredzēts.", a:"Līgums, ko tu parakstīji pirms dzimšanas" },
+      { t:"Tev ir brīvā griba. Bet tikai izvēlēs starp iespējām, kas tāpat notiks.", a:"Līgums, ko tu parakstīji pirms dzimšanas (pielikums “Ilūzijas”)" },
+      { t:"Ir trīs veidi, kā manipulēt ar sievietēm. Tikai neviens tos nezina. Pat sievietes ne.", a:"Attiecību teorētiķis bez prakses" },
+      { t:"Ja jūties apgaismots, pagaidi — tas pāries. Tas vienmēr pāriet.", a:"Eksistenciālās apgaismošanas dienests" },
+      { t:"Ir trīs veidi, kā manipulēt ar sievietēm. Tikai neviens tos nezina. Pat sievietes ne.", a:"Attiecību teorētiķis bez prakses" },
+      { t:"Dzīve vienkārši notiek. Tu esi komentāru sadaļa ar viedokli, kuru neviens nelūdza.", a:"Eksistenciālās apgaismošanas dienests" },
+      { t:"Dzīve ir vienkārša. Tas esi tu, kurš to sarežģī.", a:"Veselais saprāts (neaktīvs)" },
+      { t:"Dzīve ir vienkārša. Sarežģīts esi tu — vāverei viss ir ļoti skaidrs.", a:"Vāveres loģika" },
+      { t:"Vilšanās: tu gaidīji gudrību, bet saņēmi patiesību. Un tā gadās.", a:"Nežēlīgi godīgo atbilžu nodaļa" },
+      { t:"Pārraksti savu scenāriju, nevis mēģini mainīt realitāti.”", a:"Dzīves dramaturģijas institūts" },
+      { t:"Ja nevari atrisināt – atliec. Ja nevari atlaist – piedod sev.”", a:"Iekšējās Mierināšanas Hronists" },
+      { t:"Tu veido stāstu. Realitāte apkārt nosaka žanru.”", a:"RRežisors, kuru neviens nav redzējis, bet visi jūt" },
+      { t:"Neprasīt sev spēku katru dienu arī ir spēks.”", a:"Optimisma departaments bez budžeta" },
+      { t:"Neuztver sevi pārāk nopietni. Pasaule to tāpat nedara.”", a:"Pašvērtības Rezerves Fonds" },
+      { t:"Maigums pret sevi nav greznība. Tā ir standarta apkopes procedūra.", a:"Iekšējais Mehāniķis" },
+      { t:"Tu vari vairāk, nekā šobrīd jūti. Sajūtas nav objektīvi ierobežojumi.”", a:"Klusā Pašapziņa" },
+      { t:"Laiks tāpat paiet. Labāk lai tas paiet, darot kaut ko jēdzīgu.", a:"Eksistenciālās Apgaismošanas Dienests" },
+      { t:"Ja neviens vēl nav pret tevi — iespējams, tu vienkārši vēl neesi sācis.", a:"Realitātes Sarkastiskais Mentors" },
+      { t:"Pārliecība bez šaubām ir kā auto bez bremzēm — brauciens iespaidīgs.”", a:"Eksistenciālā autoskola" },
+      { t:"Šaubas netraucē domāt. Tās traucē muļķībām.”", a:"Smadzeņu drošības mehānisms" },
+      { t:"Tas, kurš nekad nešaubās, parasti kļūdās pārliecinoši.”", a:"Kritiskās domāšanas pēdējais bastions" },
+      { t:"Zinātne teica ‘pagaidi’. Veselais saprāts teica ‘ejam’. Problēmas teica ‘sveiki’.", a:"Seku uzskaites birojs" },
+      { t:"Zinātne skaidro. Dzīve prasa rīcību. Veselais saprāts izvēlas ātrumu. Sekas izvēlas mūs.", a:"Cēloņsakarību anatomija" },
+      { t:"Ja kaut kas salūza, tātad tas bija slikti uztaisīts.", a:"Instrukciju nelasītāju biedrība" },
+      { t:"Ne tu izvēlējies spēli, ne noteikumus. Bet piedalīšanās ir obligāta.", a:"Līgums, ko tu parakstīji pirms dzimšanas" },
+      { t:"Mēs ejam, lai beidzot varētu neiet.", a:"Vēlīnā atklāsme" },
+      { t:"Tu neignorē realitāti. Tu vienkārši to neredzi.", a:"Selektīvā akluma nodaļa" },
+      { t:"Mēs redzam to, kam esam gatavi.", a:"Iekšējā gatavība" },
+      { t:"Pārslēdz uzmanību — pārslēgsies pasaule.", a:"Iekšējais slēdzis" },
+      { t:"Tas, kam pievērs uzmanību, kļūst par tavu realitāti.", a:"Kognitīvā aksioma" },
+      { t:"Ja tam nepievērs uzmanību, tas kādu brīdi neeksistē.", a:"Psihes taupības režīms" },
+      { t:"Tu nedzīvo realitātē — tu dzīvo tajā, uz ko tu skaties.", a:"Fokusētā apziņa" },
+      { t:"Tas, kam pievērs uzmanību, kļūst svarīgs. Pat ja sākumā nebija.", a:"Psihes inflācija" },
+      { t:"Mēs ejam, lai beidzot varētu neiet.", a:"Vēlīnā atklāsme" },
+      { t:"Drošība ir doma. Kritiens — pieredze.", a:"Izdzīvošanas filozofija" },
+      { t:"Tas, ko tu gaidi, atnāks. Bet ne tā, kā tu to iedomājies. Un ne tajā laikā.", a:"Laika ironija" },
+      { t:"Komforts ir kā narkotika. Jo ilgāk lieto, jo lielāku devu prasa.", a:"Psiholoģiskā tolerance" },
+      { t:"Komforts pieradina. Un pieradums nekad nav apmierināts.", a:"Iekšējās adaptācijas likums" },
+      { t:"Komforts ir brīnišķīgs. Tieši tāpēc no tā ir grūti atteikties.", a:"Pašapmāna luksusa nodaļa" },
+      { t:"Vakar bija ērti. Šodien tas jau ir minimums.", a:"Komforta inflācija" },
+      { t:"Komforts sola mieru, bet prasa arvien vairāk.", a:"Slēptās izmaksas" },
+      { t:"Mēs saucam to par dzīves kvalitāti, jo baidāmies to saukt par ieradumu.", a:"Patēriņa ironija" },
+      { t:"Ja tev pastāvīgi vajag atpūsties no savas dzīves, problēma nav nogurumā.", a:"Dzīves kvalitāte" },
+      { t:"Komforts uzlabo dzīvi tikai līdz brīdim, kad sāk to aizvietot.", a:"Dzīves kvalitāte" },
+      { t:"Tas nebija notikums. Tā bija tava versija par notikumu.", a:"Pēcfakta skaidrojumi" },
+      { t:"Cilvēki strīdas nevis par faktiem, bet par interpretācijām.", a:"Realitātes komentāru sadaļa" },
+      { t:"Ja realitāte traucē, nomaini tās skaidrojumu.", a:"Psihes UX dizains" },
+      { t:"Mēs aizstāvam savus skaidrojumus pat tad, kad tie sāp.", a:"Pašapmāna anatomija" },
+      { t:"Reaģējot, tu paliec shēmā. Atbildot, tu no tās izej.", a:"Apzinātā izvēle" },
+      { t:"Tu neizvēlies kārtis. Tu izvēlies, kā spēlēt.", a:"Brīvās gribas minimums" },
+      { t:"Zināšanas atver durvis uz vēl vairāk durvīm.", a:"Praktiskā ironija" },
+      { t:"Dabisks ir haoss. Miers ir prasme.", a:"Nervu sistēmas realitāte" },
+      { t:"Vienīgā patiesība necieš pārbaudi.", a:"Atvērtā sistēma" },
+      { t:"Ja tev ir viena patiesība, tev vairs nav jādomā.", a:"Intelektuālā ekonomija" },
+      { t:"Viena patiesība ir ļoti ērta. Tā vienmēr ir pareiza.", a:"Pašapmāna nodaļa" },
+      { t:"Viena patiesība ir siena. Daudzas — logs.", a:"Iekšējā arhitektūra" },
+      { t:"Mēs nesaņemam melus. Mēs saņemam tieši to, ko gribam dzirdēt.", a:"Komforta algoritms" },
+      { t:"Cilvēks necieš no realitātes. Viņš cieš no cīņas ar to.", a:"Eksistenciālās apgaismošanas dienests" },
+      { t:"Pieņemt realitāti nav padošanās. Tā ir adaptācija.", a:"Izdzīvošanas loģika" },
+      { t:"Noteikumi ir nosacīti, reakcijas atkārtojas, uzvara nav vienīgais mērķis.", a:"Dzīves spēles apraksts" },
+      { t:"Impulss – pauze – reakcija.", a:"Iekšējās brīvības algoritms" },
+      { t:"Patstāvīgas imaiņas nerodas no viena soļa. Tās rodas no tā, ka turpini iet.", a:"Ceļa loģika" },
+      { t:"Atziņa paskaidro. Prakse pārveido.", a:"Dzīves kvalitāte" },
+      { t:"Pašapmāns mīl loģiku. Tā izklausās kā patiesība.", a:"Pašapmāna anatomija" },
+      { t:"Visbīstamākā sadaļa ir tā, kuru pāršķir, jo “tas jau tāpat skaidrs.", a:"Nodaļa, kuru visi izlaiž, bet tieši tur ir īstā diagnoze" },
+      { t:"Mēs visi darām tikai to, ko izvēlamies darīt. Tikai. Vienīgi.", a:"Atbildības maksimums" },
+      { t:"Cilvēks ir brīvs savā izvēlē, bet nav brīvs no savas izvēles sekām.", a:"Pamata algoritms" },
+      { t:"Brīva griba pastāv. Atteikšanās no tās sekām — nē.", a:"Atbildības likums" },
+      { t:"Cilvēks mīl brīvo gribu. Tās sekas — ne vienmēr.", a:"Praktiskā ironija" },
+      { t:"“Man nebija izvēles” parasti nozīmē “man nepatika citas”.", a:"Praktiskā ironija" },
+      { t:"Ja neko nemaini, rezultāts ir ļoti paredzams.", a:"Praktiskā ironija" },
+      { t:"Vairums problēmu sākas ar domu: “šoreiz gan darīšu citādi”.", a:"Praktiskā ironija" },
+      { t:"Tas, ko dari bieži, neprasa motivāciju. Tas prasa tikai iespēju.", a:"Ieradumu fizika" },
+      { t:"Viss, kas notiek, ir vai nu ietekmējams, vai pieņemams.", a:"Praktiskā skaidrība" },
+      { t:"zvēle nav starp diviem labumiem.", a:"Realitātes kompromiss" },
+      { t:"Jā, tieši tavs komentārs saliks visu pa vietām.", a:"Praktiskā ironija" },
+      { t:"Jā, būs tieši tā, kā tu iedomājies. Protams.", a:"Pragmatiskais sarkasms" },
+      { t:"JMazāk rīcības, vairāk interpretācijas. Efektīvi.", a:"Kognitīvā kosmetika" },
+      { t:"Nekad” — ātrākais veids, kā kļūdīties pārliecinoši.", a:"Kļūdu loģistika" },
+      { t:"Tu neesi nokavējis savu iespēju. Iespējams, tā vienkārši nepienāca.", a:"Ilūziju administrācija" },
+      { t:"Dažreiz jāpalaiž vaļā. Dažreiz tevi jau sen neviens netur.", a:"Iztēles teātris" },
+      { t:"Dzīve ir skolotāja. Tikai kontroldarbi nāk pirms vielas apguves.", a:"Izglītības birojs" },
+      { t:"Esi tu pats. Bet nebrīnies par sekām.", a:"Pašizpausmes centrs" },
+      { t:"Ne katrs zaudējums ir mācība. Dažreiz tas ir tikai zaudējums.", a:"Narratīvu fabrika" },
+      { t:"Dzīve deva zīmes. Tev vienkārši vajadzēja subtitrus.", a:"Tulkošanas nodaļa" },
+      { t:"Ne viss ir kontrolējams. Tas nav sistēmas defekts.", a:"Realitātes mehānika" },
+      { t:"Dažreiz vienkārši jāgaida. Traģiski, zinu.", a:"Pacietības departaments" },
+      { t:"Atmiņas ir ērtas — tās nekad nestrīdas pretī.", a:"Iekšējā komforta centrs" },
+      { t:"Cilvēki, kuri reiz bija, neatgriežas kopā ar atmiņām par viņiem.", a:"Skarbi godīgais skatiens" }
+    ];
+
+
+    const USER_QUOTES_FILE = 'user_quotes.json';
+    const SAVE_QUOTE_ENDPOINT = 'save_quote.php';
+
+    // ==== Elements ====
+    const qEl = document.getElementById('quote');
+    const aEl = document.getElementById('author');
+    const stage = document.getElementById('stage');
+    const layerDots = document.getElementById('layerDots');
+    const layerStripes = document.getElementById('layerStripes');
+    const layerBurst = document.getElementById('layerBurst');
+
+    // ==== State ====
+    let current = { t: qEl.textContent, a: 'Pop‑Art Sirdsapziņa' };
+    let userQuotes = [];
+    let lastShakeQuoteAt = 0;
+    let motionPermissionAsked = false;
+
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+
+    function normalizeQuotes(data){
+      return (Array.isArray(data) ? data : []).map(q=>({
+        t: String(q.t || '').trim(),
+        a: String(q.a || '').trim()
+      })).filter(q=>q.t);
+    }
+
+    async function loadUserQuotes(){
+      try{
+        const res = await fetch(`${USER_QUOTES_FILE}?v=${Date.now()}`, { cache:'no-store' });
+        if(!res.ok) return;
+        userQuotes = normalizeQuotes(await res.json());
+      }catch(e){
+        userQuotes = [];
+      }
+    }
+
+    function allQuotes(){
+      return [...STOCK_QUOTES, ...userQuotes];
+    }
+
+    function newQuote(){
+      const list = allQuotes();
+      if(!list.length) return;
+      current = pick(list);
+      qEl.textContent = current.t;
+      aEl.textContent = current.a ? '— '+current.a : '';
+      randomizeStyle();
+      stageShake();
+    }
+
+    function randomizeStyle(){
+      const pal = pick(PALETTES);
+      const base1 = pal[0], base2 = pal[1];
+      document.documentElement.style.setProperty('--bg1', base1);
+      document.documentElement.style.setProperty('--bg2', base2);
+      document.documentElement.style.setProperty('--accent', pick(pal));
+      const ink = '#0b1020';
+      document.documentElement.style.setProperty('--ink', ink);
+      // Layer colors & visibility
+      const c = pick(pal);
+      layerDots.style.color = c;
+      layerStripes.style.color = pick(pal);
+      layerBurst.style.color = pick(pal);
+      layerDots.style.opacity = Math.random()*.22 + .08;
+      layerStripes.style.opacity = Math.random()*.18 + .06;
+      layerBurst.style.opacity = Math.random()*.22 + .06;
+      layerDots.style.transform = `rotate(${(Math.random()*8-4).toFixed(2)}deg)`;
+      layerStripes.style.transform = `rotate(${(Math.random()*20-10).toFixed(2)}deg)`;
+      layerBurst.style.transform = `rotate(${(Math.random()*20-10).toFixed(2)}deg)`;
+      // Bubble micro-tilt
+      document.getElementById('bubble').style.transform = `rotate(${(Math.random()*2-1).toFixed(2)}deg)`
+    }
+
+    function stageShake(){
+      stage.animate([
+        { transform:'translate(0,0)' },
+        { transform:'translate(-2px,1px)' },
+        { transform:'translate(2px,-1px)' },
+        { transform:'translate(0,0)' }
+      ], { duration:180, iterations:1, easing:'ease-in-out' });
+    }
+
+    // ==== Add custom ====
+    async function addCustom(t,a){
+      const quote = { t:String(t).trim(), a:String(a||'').trim() };
+      const res = await fetch(SAVE_QUOTE_ENDPOINT, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify(quote)
+      });
+      const data = await res.json().catch(()=>({ error:'Neizdevās nolasīt servera atbildi.' }));
+      if(!res.ok || data.error){
+        throw new Error(data.error || 'Neizdevās saglabāt citātu failā.');
+      }
+      userQuotes = normalizeQuotes(data.quotes);
+      return quote;
+    }
+
+    // ==== PNG export (simple canvas render) ====
+    function downloadPNG(){
+      const W=1200,H=1600; const pad=80; const canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H; const ctx=canvas.getContext('2d');
+      // bg gradient
+      const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,getComputedStyle(document.documentElement).getPropertyValue('--bg1').trim()); g.addColorStop(1,getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim());
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      // dot overlay
+      ctx.globalAlpha=0.12; ctx.fillStyle='#000'; const step=24; for(let y=-20;y<H+20;y+=step){ for(let x=-20;x<W+20;x+=step){ ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill(); } }
+      ctx.globalAlpha=1;
+      // speech bubble
+      const r=28; const bx=pad, by=pad*1.2, bw=W-pad*2, bh=H-pad*2.2; ctx.fillStyle='#fff'; ctx.strokeStyle='#0b1020'; ctx.lineWidth=12;
+      roundRect(ctx,bx,by,bw,bh,r,true,true);
+      // tail
+      ctx.beginPath(); ctx.moveTo(bx+120,by+bh); ctx.lineTo(bx+180,by+bh); ctx.lineTo(bx+120,by+bh+60); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // text
+      ctx.fillStyle='#0b1020';
+      const quoteFont = '900 60px Montserrat, Arial Black, sans-serif';
+      const authorFont = '700 34px Montserrat, Arial, sans-serif';
+      wrapText(ctx,current.t,bx+32,by+56, bw-64, 72, quoteFont);
+      if(current.a){ drawText(ctx,'— '+current.a,bx+32, by+bh-40, authorFont); }
+      const url=canvas.toDataURL('image/png');
+      const a=document.createElement('a'); a.href=url; a.download='popart-citats.png'; a.click();
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke){
+      if (w < 2*r) r = w/2; if (h < 2*r) r = h/2;
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y,   x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x,   y+h, r);
+      ctx.arcTo(x,   y+h, x,   y,   r);
+      ctx.arcTo(x,   y,   x+w, y,   r);
+      ctx.closePath();
+      if (fill) ctx.fill(); if (stroke) ctx.stroke();
+    }
+    function drawText(ctx, text, x, y, font){ ctx.font=font; ctx.textBaseline='alphabetic'; ctx.fillText(text,x,y); }
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, font){
+      ctx.font=font; ctx.textBaseline='top';
+      const words = text.split(/\s+/); let line=''; let yy=y;
+      for(let n=0;n<words.length;n++){
+        const testLine = line + words[n] + ' ';
+        const { width } = ctx.measureText(testLine);
+        if(width > maxWidth && n>0){ ctx.fillText(line, x, yy); line = words[n] + ' '; yy += lineHeight; }
+        else{ line = testLine; }
+      }
+      ctx.fillText(line.trim(), x, yy);
+    }
+
+    function closePage(){
+      window.open('', '_self');
+      window.close();
+      setTimeout(()=>{
+        document.body.innerHTML = '<div class="closed-screen"><h1>Pietiek.</h1></div>';
+      }, 220);
+    }
+
+    function enableShakeQuotes(){
+      if(!('DeviceMotionEvent' in window)) return;
+      window.addEventListener('devicemotion', (event)=>{
+        const a = event.accelerationIncludingGravity || event.acceleration;
+        if(!a) return;
+        const force = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+        const now = Date.now();
+        if(force > 24 && now - lastShakeQuoteAt > 1300){
+          lastShakeQuoteAt = now;
+          newQuote();
+        }
+      });
+    }
+
+    async function requestMotionPermission(){
+      if(motionPermissionAsked) return;
+      motionPermissionAsked = true;
+      if(typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'){
+        try{ await DeviceMotionEvent.requestPermission(); }catch(e){}
+      }
+    }
+
+    // ==== UI bindings ====
+    document.getElementById('btnNew').onclick = ()=>{ newQuote(); };
+    document.getElementById('btnAdd').onclick = ()=>{ document.getElementById('modalAdd').showModal(); };
+    document.getElementById('btnCancelAdd').onclick = ()=>{ document.getElementById('modalAdd').close(); };
+    document.getElementById('btnPNG').onclick = downloadPNG;
+    document.getElementById('btnEnough').onclick = closePage;
+    document.body.addEventListener('pointerdown', requestMotionPermission, { once:true });
+
+    document.getElementById('formAdd').addEventListener('submit', (e)=>{
+      e.preventDefault();
+    });
+    document.getElementById('btnSaveAdd').onclick = async ()=>{
+      const t = document.getElementById('quoteText').value.trim();
+      const a = document.getElementById('quoteAuthor').value.trim();
+      if(!t) return;
+      const saveBtn = document.getElementById('btnSaveAdd');
+      saveBtn.disabled = true;
+      try{
+        const quote = await addCustom(t,a);
+        notify('Pievienots failā!');
+        document.getElementById('modalAdd').close();
+        document.getElementById('quoteText').value='';
+        document.getElementById('quoteAuthor').value='';
+        current=quote;
+        qEl.textContent=quote.t;
+        aEl.textContent=quote.a?('— '+quote.a):'';
+        randomizeStyle();
+        stageShake();
+      }catch(error){
+        notify(error.message || 'Neizdevās saglabāt.');
+      }finally{
+        saveBtn.disabled = false;
+      }
+    }
+
+    function notify(msg){
+      const n = document.createElement('div');
+      n.textContent = msg;
+      n.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#10b981;color:#04130f;padding:10px 14px;border-radius:12px;border:3px solid #064e3b;box-shadow:4px 4px 0 #064e3b;font-weight:800;font-family:Montserrat;z-index:9999';
+      document.body.appendChild(n);
+      setTimeout(()=>n.remove(), 1400);
+    }
+
+    async function init(){
+      await loadUserQuotes();
+      enableShakeQuotes();
+      newQuote();
+    }
+
+    init();
+  </script>
+</body>
+</html>

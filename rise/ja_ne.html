@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domāšanas palīgs — lēmumu pieņemšanas ģenerators</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --parchment:#f3efe6;
+      --ink:#2b2a28;
+      --gold:#c59b2a;
+      --olive:#6b705c;
+      --burgundy:#7b2d26;
+      --emerald:#1e7f4d;
+      --shadow:rgba(0,0,0,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin: 0;
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(0deg, rgba(255,255,255,.0), rgba(0,0,0,.06)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'><defs><pattern id='p' width='180' height='180' patternUnits='userSpaceOnUse' patternTransform='rotate(-6)'><rect width='180' height='180' fill='%23f3efe6'/><g fill='none' stroke='%23c59b2a' stroke-width='1.2' opacity='0.5'><path d='M30,120 q24,-40 48,0 q-24,40 -48,0z'/><path d='M150,60 q-24,40 -48,0 q24,-40 48,0z'/><path d='M90,20 l0,60'/></g><g fill='none' stroke='%236b705c' stroke-width='1.2' opacity='0.45'><rect x='110' y='120' width='40' height='6'/><path d='M110,126 h40 m-36,0 v24 m32,-24 v24'/><path d='M112,150 q20,16 36,0'/></g><g fill='none' stroke='%237b2d26' stroke-width='1.2' opacity='0.38'><circle cx='60' cy='60' r='18'/><path d='M60,42 v36 M42,60 h36'/><path d='M51,51 l18,18 M69,51 l-18,18'/></g><g fill='none' stroke='%236b705c' stroke-width='1.2' opacity='0.45'><path d='M24,24 q18,6 30,-10 q-10,18 -30,30'/></g></pattern></defs><rect width='100%' height='100%' fill='url(%23p)'/></svg>");
+  background-size: cover;
+  background-attachment: fixed;
+    }
+
+    header{padding:28px 18px 10px; text-align:center}
+    h1{font-family:Cinzel, serif; font-weight:800; letter-spacing:.5px; margin:0; font-size:clamp(26px,4.8vw,52px); color:#1f1e1c; text-shadow:0 2px 0 #fff, 0 8px 24px var(--shadow)}
+    .sub{margin-top:8px; font-size:clamp(14px,1.8vw,18px); opacity:.9}
+
+    main{display:grid; place-items:center; padding:20px}
+
+    .card{
+      width:min(900px,100%);
+      background:rgba(243,239,230,.92);
+      border:1px solid #d7d0bd; border-radius:18px; box-shadow:0 20px 60px var(--shadow), inset 0 0 0 4px rgba(197,155,42,.12);
+      padding:22px; display:grid; gap:14px; justify-items:center
+    }
+
+    label{font-weight:600; font-size:clamp(13px,1.4vw,16px)}
+    textarea{
+      width:clamp(300px,30vw,760px);
+      min-height:120px; max-width:100%; resize:vertical;
+      padding:14px 16px; border-radius:14px; border:2px solid #c9c2ad; background:#fffaf2;
+      font:600 18px/1.35 "Cormorant Garamond", Georgia, serif; color:#333;
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.05);
+    }
+    textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(197,155,42,.18), inset 0 2px 8px rgba(0,0,0,.06)}
+
+    .btn{
+      margin-top:8px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+      font-family:Cinzel, serif; font-weight:800; letter-spacing:.5px;
+      padding:14px 22px; border-radius:14px; font-size:clamp(16px,2vw,22px);
+      color:#1c1a15; background:linear-gradient(#f9e7c3,#e6c16e); border:2px solid #a88221;
+      box-shadow:0 10px 0 #8b6b19, 0 12px 24px rgba(0,0,0,.25);
+      transition:transform .06s ease, box-shadow .06s ease;
+    }
+    .btn:active{transform:translateY(2px); box-shadow:0 8px 0 #8b6b19, 0 10px 18px rgba(0,0,0,.22)}
+
+    footer{padding:16px; text-align:center; font-size:14px; opacity:.9}
+    .sep{opacity:.35; margin:0 6px}
+
+    /* Fullscreen result */
+    .result{position:fixed; inset:0; display:none; place-items:center; z-index:50; color:#fff;}
+    .result.show{display:grid; animation:fade .25s ease-out}
+    .result h2{font-family:Cinzel, serif; font-weight:800; font-size:clamp(48px,12vw,220px); margin:0; letter-spacing:2px; text-shadow:0 10px 26px rgba(0,0,0,.35)}
+    .result .again{position:absolute; bottom:24px; left:50%; transform:translateX(-50%); font:600 16px/1.1 "Cormorant Garamond", serif; background:rgba(0,0,0,.2); border:1px solid rgba(255,255,255,.4); padding:10px 12px; border-radius:10px}
+
+    @keyframes fade{from{opacity:0} to{opacity:1}}
+
+    /* Ornament transition overlay */
+    .transition{
+      position:fixed; inset:0; z-index:40; pointer-events:none;
+      display:grid; place-items:center;
+      opacity:0; transform:scale(1.04);
+      background:radial-gradient(circle at 50% 40%, rgba(243,239,230,.92), rgba(123,45,38,.55));
+    }
+    .transition.show{
+      animation:veil 0.9s ease-out forwards;
+      pointer-events:auto;
+    }
+    @keyframes veil{
+      0%{opacity:0; transform:scale(1.08);}
+      20%{opacity:1;}
+      100%{opacity:0; transform:scale(1);}
+    }
+    .ornament-ring{
+      width:min(55vmin,420px); height:min(55vmin,420px);
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 35%, rgba(255,255,255,.9), rgba(243,239,230,.0)),
+                  conic-gradient(from 0deg, rgba(197,155,42,.0) 0deg, rgba(197,155,42,.7) 40deg, rgba(197,155,42,.1) 80deg, rgba(197,155,42,.8) 120deg, rgba(197,155,42,.15) 180deg, rgba(197,155,42,.75) 220deg, rgba(197,155,42,.2) 260deg, rgba(197,155,42,.85) 300deg, rgba(197,155,42,.0) 340deg, rgba(197,155,42,.0) 360deg);
+      border:3px solid rgba(255,255,255,.6);
+      box-shadow:0 0 0 4px rgba(123,45,38,.4), 0 28px 60px rgba(0,0,0,.4);
+      display:grid; place-items:center;
+      animation:ringSpin 9s linear infinite;
+      position:relative;
+      overflow:hidden;
+    }
+    .ornament-ring::before{
+      content:"";
+      position:absolute; inset:16%;
+      border-radius:inherit;
+      border:1px dashed rgba(43,42,40,.35);
+    }
+    .ornament-icon{
+      font-family:Cinzel, serif;
+      font-size:clamp(22px,3.2vw,28px);
+      text-align:center;
+      padding:0 16px;
+      color:#3a3025;
+      text-shadow:0 1px 0 #fff;
+    }
+    .corner-orn{
+      position:absolute; width:110px; height:110px; border-radius:50%;
+      border:1px solid rgba(243,239,230,.7);
+      box-shadow:0 0 0 1px rgba(197,155,42,.7);
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), rgba(243,239,230,.0));
+      opacity:.7;
+    }
+    .corner-orn:nth-child(2){top:24px; left:24px;}
+    .corner-orn:nth-child(3){top:24px; right:24px;}
+    .corner-orn:nth-child(4){bottom:24px; left:24px;}
+    .corner-orn:nth-child(5){bottom:24px; right:24px;}
+    @keyframes ringSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+
+    /* Mobile tweaks */
+    @media (max-width:600px){
+      .card{padding:16px}
+      textarea{min-height:110px}
+      .corner-orn{width:80px; height:80px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Domāšanas aizvietotājs. lēmumu pieņemšanas ģenerators</h1>
+    <div class="sub">uzraksti savu slēgto jautājumu (atbilde būs jā vai nē)</div>
+    <div class="sub">Nospiežot pogu ATBILDE saņemsi ATBILDI</div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Jautājuma ievade">
+      <label for="q">Tavs jautājums</label>
+      <textarea id="q" placeholder="Piemērs: DARĪT?" aria-label="Ieraksti jautājumu"></textarea>
+      <button class="btn" id="answerBtn">ATBILDE</button>
+    </section>
+  </main>
+
+  <footer>
+    <span id="year"></span> <span class="sep">©</span> kā būtu pareizāk tāpat nezin neviens. nedomā. dari. <span class="sep">—</span> Nospiežot lielo pogu, notiks tās kam jānotiek.
+  </footer>
+
+  <!-- Ornament transition overlay -->
+  <div id="transition" class="transition" aria-hidden="true">
+    <div class="corner-orn"></div>
+    <div class="corner-orn"></div>
+    <div class="corner-orn"></div>
+    <div class="corner-orn"></div>
+    <div class="ornament-ring">
+      <div class="ornament-icon">ars cogitandi · fortuna · virtus</div>
+    </div>
+  </div>
+
+  <div id="result" class="result" role="dialog" aria-live="assertive">
+    <h2 id="resultText">JĀ</h2>
+    <div class="again">spied ESC vai klikšķini, lai atgrieztos</div>
+  </div>
+
+  <script>
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const btn = document.getElementById('answerBtn');
+    const res = document.getElementById('result');
+    const resText = document.getElementById('resultText');
+    const q = document.getElementById('q');
+    const transition = document.getElementById('transition');
+
+    const headerEl = document.querySelector('header');
+    const mainEl = document.querySelector('main');
+    const footerEl = document.querySelector('footer');
+
+    function decide(){
+      const yes = Math.random() < 0.5;
+      resText.textContent = yes ? 'JĀ' : 'NĒ';
+      res.style.background = yes ? '#1e7f4d' : '#b3261e';
+
+      // start transition overlay
+      document.body.style.overflow='hidden';
+      transition.classList.remove('show');
+      void transition.offsetWidth; // restart animation
+      transition.classList.add('show');
+
+      // after short delay, switch to result view
+      setTimeout(()=>{
+        headerEl.style.display='none';
+        mainEl.style.display='none';
+        footerEl.style.display='none';
+        res.classList.add('show');
+        res.setAttribute('aria-hidden','false');
+      }, 420);
+
+      // remove transition class after animation
+      setTimeout(()=>{
+        transition.classList.remove('show');
+      }, 950);
+    }
+
+    function restore(){
+      res.classList.remove('show');
+      headerEl.style.display='';
+      mainEl.style.display='';
+      footerEl.style.display='';
+      document.body.style.overflow='';
+      res.setAttribute('aria-hidden','true');
+      transition.classList.remove('show');
+      q.focus();
+    }
+
+    btn.addEventListener('click', decide);
+    q.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey||e.shiftKey)){ e.preventDefault(); decide(); } });
+
+    // Allow click/Escape to close result
+    res.addEventListener('click', restore);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && res.classList.contains('show')) restore(); });
+  </script>
+</body>
+</html>

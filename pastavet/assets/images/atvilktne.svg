@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="620" viewBox="0 0 640 620" role="img" aria-labelledby="title desc">
+<title id="title">Atvilktne ar jūru</title><desc id="desc">Zaļa dokumentu skapja atvērtajā atvilktnē glabājas jūra ar mazu papīra laivu, un ūdens iztek ārpus tās.</desc>
+<defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#7b886e" stroke-width=".5" opacity=".2"/></pattern><radialGradient id="rust" cx="30%" cy="24%" r="75%"><stop stop-color="#c5815b"/><stop offset="1" stop-color="#8d3f29"/></radialGradient></defs>
+<path fill="#f2efe6" d="M0 0H640V620H0Z"/><circle cx="310" cy="265" r="203" fill="#e4e6d8"/><circle cx="310" cy="265" r="203" fill="url(#grid)"/>
+<g fill="none" stroke="#99a58a" stroke-width=".8"><circle cx="135" cy="207" r="23"/><path d="M100 207H171M135 173V243"/></g>
+<path d="M98 445L347 356L542 438L287 534Z" fill="#c9cbb8"/><path d="M98 445V458L287 548V534Z" fill="#9caa96"/><path d="M287 534L542 438V451L287 548Z" fill="#7f927d"/>
+
+ <path d="M202 173L326 140L401 178L277 212Z" fill="#b5c1a5"/><path d="M202 173L277 212V418L202 380Z" fill="#7f9476"/><path d="M277 212L401 178V385L277 418Z" fill="#526e58"/>
+ <path d="M289 226L387 200V252L289 278ZM289 340L387 314V368L289 394Z" fill="#819a80" stroke="#344c3c" stroke-width="2"/>
+ <path d="M326 238L352 231M326 354L352 347" stroke="#d5d7bd" stroke-width="5"/>
+ <path d="M287 289L386 263L456 298L355 326Z" fill="#99b4aa"/><path d="M287 289V321L355 359V326Z" fill="#8b9c7c"/><path d="M355 326L456 298V331L355 359Z" fill="#b6c1a2"/>
+ <path d="M305 290Q321 280 336 289T370 280T407 288M326 306Q344 296 359 305T394 295T432 304" stroke="#e6eadc" stroke-width="2" fill="none"/>
+ <path d="M380 285L409 276L396 297Z" fill="#f3f0e4"/><path d="M393 280V254L407 277Z" fill="#e4e6d5"/>
+ <path d="M421 309Q448 321 428 349T427 397Q437 411 406 430L385 422Q414 407 402 386T409 343Q423 329 409 313Z" fill="#99b4aa"/>
+ <ellipse cx="395" cy="429" rx="49" ry="13" fill="#99b4aa"/>
+ <ellipse cx="195" cy="438" rx="25.2" ry="8" fill="#596e52" opacity=".22"/><circle cx="187" cy="412" r="21" fill="url(#rust)"/>
+<g transform="translate(536 91) rotate(12)"><circle r="45" stroke="#98492f" stroke-width=".8" fill="none"/><text y="-13" text-anchor="middle" font-family="monospace" font-size="8" fill="#98492f"><tspan x="0" dy="0">SATURS</tspan><tspan x="0" dy="15">NEIETILPST</tspan><tspan x="0" dy="15">VEIDLAPĀ</tspan></text></g>
+<path d="M60 572H580" stroke="#bdc3b1" stroke-width="1"/><text x="60" y="594" font-family="monospace" font-size="9" fill="#53604d">Att. 10 — atvilktne ar jūru</text><text x="580" y="611" text-anchor="end" font-family="monospace" font-size="8" fill="#53604d">Tilpums: nenosakāms</text></svg>

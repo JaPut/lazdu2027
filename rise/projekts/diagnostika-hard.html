@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>Hard mode diagnostika – ko man vajadzētu izvēlēties?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="page">
+  <div class="detail-wrapper">
+    <div class="top-bar">
+      <a href="index.html" class="home-link">
+        <span class="home-link-icon">🏠</span>
+        <span>Atpakaļ uz sākumlapu</span>
+      </a>
+    </div>
+
+    <div class="diag-card">
+      <h1 class="diag-title">Hard mode diagnostika</h1>
+      <div class="diag-tagline">vairāk jautājumu, tikpat maz garantiju</div>
+
+      <p class="diag-intro">
+        Šis ir “izvērstais” režīms. Vairāk jautājumu, smalkāki svari un nedaudz gudrāks minējums,
+        kurā virzienā tev šobrīd visvairāk būtu vērts pakustēties.  
+        Tas joprojām nav liktenis – tikai labi noformēts minējums.
+      </p>
+
+      <form id="diagHardForm">
+
+        <!-- Jautājums 1 -->
+        <div class="diag-question">
+          <div class="diag-question-title">1. Kas šobrīd visvairāk “velk uz leju”?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="rado">
+                Neizpausta radošā enerģija – gribas, bet nesanāk “sākt”.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="zina">
+                Sajūta, ka es stagnēju zināšanās un prātā.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="karj">
+                Neapmierinātība ar darbu / karjeru / profesiju kopumā.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="kers">
+                Fizisks nogurums, sāpes, vāja fiziskā forma.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="attie">
+                Attiecību drāmas, konflikti, vientulība vai vilšanās cilvēkos.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="miers">
+                Iekšējais troksnis – trauksme, nemiers, pārdomas, kas nelaiž vaļā.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="piedz">
+                Garlaicība, rutīna, sajūta, ka viss ir “vienā tonī”.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="palig">
+                Sajūta, ka esmu pārāk fokusēts tikai uz sevi un savām problēmām.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="mat">
+                Nauda, drošība, rēķini, kredīti – viss, kas saistīts ar materiālo pusi.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq1" value="briv">
+                Pārāk daudz pienākumu, kas velk gabalos – gribas no kaut kā atteikties.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 2 -->
+        <div class="diag-question">
+          <div class="diag-question-title">2. Cik daudz enerģijas tev šobrīd reāli ir?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq2" value="zema">
+                Zema – gribas segas, nevis kalnus. Maz kas liekas iespējams.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq2" value="videja">
+                Vidēja – varu darīt, bet labāk bez lielām drāmām un revolūcijām.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq2" value="augsta">
+                Augsta – varu ielikt piekto ātrumu, ja vien ir skaidrs virziens.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 3 -->
+        <div class="diag-question">
+          <div class="diag-question-title">3. Dominējošā sajūta pēdējā laikā?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq3" value="izdegs">
+                Izdedzis / iztukšots – daru, bet nejūtu jēgu.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq3" value="nemiers">
+                Nemiers / trauksme – galva strādā, ķermenis skrien līdzi.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq3" value="garlaic">
+                Garlaicība – it kā viss kārtībā, bet “iekšēji žāvājos”.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq3" value="apjuks">
+                Apjukums – pārāk daudz virzienu, negribas izvēlēties ne vienu.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq3" value="pietrukst-cilv">
+                Pietrūkst īstu sarunu un īstas klātbūtnes no cilvēkiem.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 4 -->
+        <div class="diag-question">
+          <div class="diag-question-title">4. Kas tevi visvairāk biedē, skatoties nākotnē?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq4" value="bail-nabadz">
+                Palikt finansiāli iesprostotam / nabadzīgam / atkarīgam no citiem.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq4" value="bail-vienatn">
+                Palikt vienam – emocionāli vai fiziski, bez “savējiem”.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq4" value="bail-vesel">
+                Palikt slimam / vājam tā, ka nevar dzīvot kā gribas.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq4" value="bail-nekas">
+                Sajūta, ka “nekas neiznāks” – nenotiks nekas jēdzīgs, ko atcerēties.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq4" value="bail-iesprost">
+                Būt iesprostotam sistēmās, pienākumos un lomās, kas nav manas.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 5 -->
+        <div class="diag-question">
+          <div class="diag-question-title">5. Cik lielu izmaiņu tu šobrīd patiešām spētu panest?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq5" value="mini">
+                Mazas korekcijas – niecīgi soļi, bez radikāliem lēmumiem.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq5" value="merens">
+                Vidējas izmaiņas – varu nomainīt dažus ieradumus, bet ne visu dzīvi.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq5" value="liels">
+                Lielas izmaiņas – esmu gatavs uz nopietniem soļiem, ja ir jēga.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 6 -->
+        <div class="diag-question">
+          <div class="diag-question-title">6. Kur tev šobrīd ir visvairāk resursu?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq6" value="laiks">
+                Laiks – nav galīgi tukšs grafiks, varu kaut ko pielikt klāt.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq6" value="nauda">
+                Nauda – ir neliela finansiāla rezerve, ko varētu ieguldīt.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq6" value="cilv">
+                Cilvēki – pazīstu, kam varu jautāt, ar ko sadarboties, kam uzticēties.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq6" value="energ">
+                Enerģija – esmu gatavs darīt, bet vajag virzienu.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq6" value="zin">
+                Zināšanas – daudz ko zinu, bet ne vienmēr izmantoju praksē.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 7 -->
+        <div class="diag-question">
+          <div class="diag-question-title">7. Ja algoritms kļūdās, kādā virzienā tu gribētu, lai tas kļūdās?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq7" value="rado_piedz">
+                Labāk uz radošumu / piedzīvojumiem, nevis sausu praktiskumu.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq7" value="karj_mat">
+                Labāk uz karjeru / naudu, nevis abstraktām sajūtām.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq7" value="miers_kers">
+                Labāk uz mieru un veselību, nekā vēl vairāk iespringt.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq7" value="attie_palig">
+                Labāk uz cilvēkiem un palīdzību, nekā uz “būt vienam un gudram”.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq7" value="briv">
+                Labāk uz brīvību un atmešanu, nekā uz vēl vairāk saistībām.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jautājums 8 -->
+        <div class="diag-question">
+          <div class="diag-question-title">8. Cik ļoti tu šobrīd tici, ka kaut ko vispār vari mainīt?</div>
+          <div class="diag-options">
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq8" value="skept">
+                Esmu skeptisks – ne īpaši ticu, ka kaut kas būtiski mainīsies.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq8" value="neutr">
+                Neitrāls – nezinu, bet varbūt vērts pamēģināt.
+              </label>
+            </div>
+            <div class="diag-option">
+              <label>
+                <input type="radio" name="hq8" value="ticu">
+                Ticu – ja būs plāns, varu patiešām pakustināt lietas.
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-actions">
+          <button type="submit" class="diag-submit-btn">hard mode diagnoze</button>
+          <button type="button" id="diagHardReset" class="diag-reset-btn">notīrīt atbildes</button>
+        </div>
+      </form>
+
+      <div id="diagHardResult" class="diag-result" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    const hardTopicMeta = {
+      rado: {
+        title: "Radošums",
+        file: "radosums.html",
+        teaser: "Smadzenes grib izpausties, ne tikai apstrādāt informāciju."
+      },
+      zina: {
+        title: "Zināšanas un mācīšanās",
+        file: "zinasanas.html",
+        teaser: "Tev vajag ko jaunu ielikt galvā, nevis tikai vēl vienu dienu izturēt."
+      },
+      karj: {
+        title: "Karjera un profesionalitāte",
+        file: "karjera.html",
+        teaser: "Darba un jēgas tēma ir pārāk skaļa, lai to ignorētu."
+      },
+      kers: {
+        title: "Ķermenis un veselība",
+        file: "kermenis-veseliba.html",
+        teaser: "Tavs ķermenis nav tikai transports smadzenēm – tas prasa uzmanību."
+      },
+      attie: {
+        title: "Attiecības un cilvēki",
+        file: "attiecibas.html",
+        teaser: "Cilvēki gan nogurdina, gan atjauno – laiks sakārtot šo zonu."
+      },
+      miers: {
+        title: "Iekšējais miers un garīgums",
+        file: "ieksejais-miers.html",
+        teaser: "Iekšējais troksnis prasa mazāk skaļuma un vairāk klātbūtnes."
+      },
+      piedz: {
+        title: "Piedzīvojumi un kustība",
+        file: "piedzivojumi.html",
+        teaser: "Rutīna ir kļuvusi pārāk šaura, vajag kādu apzinātu līkumu."
+      },
+      palig: {
+        title: "Palīdzība citiem",
+        file: "palidziba-citiem.html",
+        teaser: "Iespējams, tieši dodot tu atgūsi kontaktu ar sevi."
+      },
+      mat: {
+        title: "Materiālā stabilitāte",
+        file: "materiala-stabilitate.html",
+        teaser: "Prāts būs mierīgāks, kad pamats zem kājām būs skaidrāks."
+      },
+      briv: {
+        title: "Brīvība un minimālisms",
+        file: "briviba-minimalisms.html",
+        teaser: "Tev vajag mazāk piesiešanas un vairāk telpas elpai."
+      }
+    };
+
+    const hardForm = document.getElementById("diagHardForm");
+    const hardResultBox = document.getElementById("diagHardResult");
+    const hardResetBtn = document.getElementById("diagHardReset");
+
+    hardForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const data = new FormData(hardForm);
+      const scores = {
+        rado: 0,
+        zina: 0,
+        karj: 0,
+        kers: 0,
+        attie: 0,
+        miers: 0,
+        piedz: 0,
+        palig: 0,
+        mat: 0,
+        briv: 0
+      };
+
+      // helper to see if anything atbildēts
+      const answered = (name) => !!data.get(name);
+
+      const anyAnswered = ["hq1","hq2","hq3","hq4","hq5","hq6","hq7","hq8"].some(answered);
+      if (!anyAnswered) {
+        hardResultBox.style.display = "block";
+        hardResultBox.innerHTML = `
+          <h2>Rezultāts</h2>
+          <p>Hard mode vai ne, bez atbildēm pat algoritms ir bezspēcīgs. Pamēģini aizpildīt vismaz pāris jautājumus.</p>
+        `;
+        return;
+      }
+
+      // Q1 – tieša piesaiste + lielāks svars
+      const hq1 = data.get("hq1");
+      if (hq1 && scores[hq1] !== undefined) {
+        scores[hq1] += 3;
+      }
+
+      // Q2 – enerģijas līmenis
+      const hq2 = data.get("hq2");
+      if (hq2 === "zema") {
+        scores.miers += 2;
+        scores.kers += 2;
+        scores.palig += 1;
+      } else if (hq2 === "videja") {
+        scores.zina += 1;
+        scores.attie += 1;
+        scores.mat += 1;
+        scores.briv += 1;
+      } else if (hq2 === "augsta") {
+        scores.rado += 2;
+        scores.piedz += 2;
+        scores.kers += 1;
+        scores.karj += 1;
+      }
+
+      // Q3 – dominējošā sajūta
+      const hq3 = data.get("hq3");
+      if (hq3 === "izdegs") {
+        scores.kers += 1;
+        scores.miers += 2;
+        scores.karj += 1;
+      } else if (hq3 === "nemiers") {
+        scores.miers += 2;
+        scores.zina += 1;
+        scores.mat += 1;
+      } else if (hq3 === "garlaic") {
+        scores.piedz += 2;
+        scores.rado += 1;
+      } else if (hq3 === "apjuks") {
+        scores.briv += 1;
+        scores.miers += 1;
+        scores.zina += 1;
+      } else if (hq3 === "pietrukst-cilv") {
+        scores.attie += 2;
+        scores.palig += 1;
+      }
+
+      // Q4 – bailes par nākotni
+      const hq4 = data.get("hq4");
+      if (hq4 === "bail-nabadz") {
+        scores.mat += 3;
+        scores.karj += 1;
+      } else if (hq4 === "bail-vienatn") {
+        scores.attie += 2;
+        scores.palig += 1;
+      } else if (hq4 === "bail-vesel") {
+        scores.kers += 3;
+        scores.miers += 1;
+      } else if (hq4 === "bail-nekas") {
+        scores.rado += 1;
+        scores.zina += 1;
+        scores.karj += 1;
+        scores.piedz += 1;
+      } else if (hq4 === "bail-iesprost") {
+        scores.briv += 2;
+        scores.piedz += 1;
+        scores.mat += 1;
+      }
+
+      // Q5 – izmaiņu “kapacitāte”
+      const hq5 = data.get("hq5");
+      if (hq5 === "mini") {
+        scores.miers += 1;
+        scores.briv += 1;
+        scores.palig += 1;
+      } else if (hq5 === "merens") {
+        scores.zina += 1;
+        scores.rado += 1;
+        scores.attie += 1;
+      } else if (hq5 === "liels") {
+        scores.karj += 2;
+        scores.mat += 1;
+        scores.piedz += 1;
+      }
+
+      // Q6 – resursi
+      const hq6 = data.get("hq6");
+      if (hq6 === "laiks") {
+        scores.zina += 1;
+        scores.rado += 1;
+        scores.miers += 1;
+      } else if (hq6 === "nauda") {
+        scores.mat += 2;
+        scores.karj += 1;
+      } else if (hq6 === "cilv") {
+        scores.attie += 2;
+        scores.palig += 1;
+      } else if (hq6 === "energ") {
+        scores.piedz += 2;
+        scores.kers += 1;
+        scores.rado += 1;
+      } else if (hq6 === "zin") {
+        scores.zina += 2;
+        scores.karj += 1;
+      }
+
+      // Q7 – kurā virzienā drīkst kļūdīties
+      const hq7 = data.get("hq7");
+      if (hq7 === "rado_piedz") {
+        scores.rado += 1;
+        scores.piedz += 1;
+      } else if (hq7 === "karj_mat") {
+        scores.karj += 1;
+        scores.mat += 1;
+      } else if (hq7 === "miers_kers") {
+        scores.miers += 1;
+        scores.kers += 1;
+      } else if (hq7 === "attie_palig") {
+        scores.attie += 1;
+        scores.palig += 1;
+      } else if (hq7 === "briv") {
+        scores.briv += 2;
+      }
+
+      // Q8 – ticība pārmaiņām
+      const hq8 = data.get("hq8");
+      if (hq8 === "skept") {
+        scores.miers += 1;
+        scores.briv += 1;
+      } else if (hq8 === "neutr") {
+        scores.zina += 1;
+      } else if (hq8 === "ticu") {
+        scores.karj += 1;
+        scores.piedz += 1;
+        scores.rado += 1;
+      }
+
+      // Atrodam TOP 2 tēmas
+      const sorted = Object.entries(scores)
+        .sort((a, b) => b[1] - a[1]);
+
+      const best = sorted[0];
+      const second = sorted[1];
+
+      if (!best || best[1] <= 0) {
+        hardResultBox.style.display = "block";
+        hardResultBox.innerHTML = `
+          <h2>Rezultāts</h2>
+          <p>Algoritms nespēja izcelt skaidru virzienu. Varbūt šobrīd pietiek ar “Negribu izvēlēties neko”.</p>
+          <p class="diag-note">
+            Ieteikums: aizver šo lapu, atver logu vai izej ārā. Dažreiz ķermenis diagnosticē labāk par formu.
+          </p>
+        `;
+        return;
+      }
+
+      const [bestKey, bestScore] = best;
+      const [secondKey, secondScore] = second || [null, null];
+
+      const mainMeta = hardTopicMeta[bestKey];
+      const secondMeta = secondKey ? hardTopicMeta[secondKey] : null;
+
+      let html = `
+        <h2>Galvenais ieteikums: <a class="topic-link" href="${mainMeta.file}">${mainMeta.title}</a></h2>
+        <p>${mainMeta.teaser}</p>
+      `;
+
+      if (secondMeta && secondScore > 0 && secondKey !== bestKey) {
+        html += `
+          <p><strong>Alternatīvais virziens:</strong> <a class="topic-link" href="${secondMeta.file}">${secondMeta.title}</a><br>
+          Iespējams, abas tēmas ir savienotas – dzīve reti ir tikai vienā krāsā.</p>
+        `;
+      }
+
+      html += `
+        <p class="diag-note">
+          Hard mode nozīmē tikai to, ka jautājumu bija vairāk. Atbildība par izvēli joprojām paliek pie tevis.
+        </p>
+      `;
+
+      hardResultBox.style.display = "block";
+      hardResultBox.innerHTML = html;
+    });
+
+    hardResetBtn.addEventListener("click", () => {
+      hardForm.reset();
+      hardResultBox.style.display = "none";
+      hardResultBox.innerHTML = "";
+    });
+  </script>
+</body>
+</html>

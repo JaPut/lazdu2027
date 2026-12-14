@@ -1,0 +1,662 @@
+[
+  {
+    "t": "Brīvība nav zināt ceļu — tā ir drosme iet.",
+    "a": "Ceļš, kas netika uzzīmēts kartē"
+  },
+  {
+    "t": "Pārmērīga domāšana ir lielisks veids, kā neko nepiedzīvot.",
+    "a": "Prāts bez izslēgšanas pogas"
+  },
+  {
+    "t": "Ja recepte nesanāk, vaino mērci — un gatavo vēl vienu.",
+    "a": "Virtuves filozofs"
+  },
+  {
+    "t": "Domā skaļi, dari klusi.",
+    "a": "Ciniķis"
+  },
+  {
+    "t": "Skrūve, kas paliek pāri, nav kļūda. Tā ir rezerves cerība.",
+    "a": "DIY orākuls"
+  },
+  {
+    "t": "Pietiek ar pirmo pakāpienu — pārējie nāks paši.",
+    "a": "Kāpņu līdzgaitnieks"
+  },
+  {
+    "t": "Ne visi līkumi ir apvedceļi.",
+    "a": "Ceļmalas doma"
+  },
+  {
+    "t": "Brokoļi nav sods. Tie ir alibi.",
+    "a": "Zaļumu advokāts"
+  },
+  {
+    "t": "Saruna ar sevi nav monologs. Ja klausies.",
+    "a": "Iekšējais moderators"
+  },
+  {
+    "t": "Lēni arī ir virziens.",
+    "a": "Ceļojuma mugursoma"
+  },
+  {
+    "t": "Pasaki sev ‘viss būs labi’, pat ja nezini, kā. Dažreiz universs uzklausa blefu.",
+    "a": "Iekšējais vērotājs, kurš vairs necenšas"
+  },
+  {
+    "t": "Ja nekas nelīp, paņem citu līmi.",
+    "a": "Meistars90"
+  },
+  {
+    "t": "Tu neesi atpalicis – tu vienkārši ej citu maršrutu.",
+    "a": "Dzīves navigācija ar vēstures kļūdām"
+  },
+  {
+    "t": "Līme nav problēma. Problēma ir domā, ka jālīmē.",
+    "a": "Dzīvesveida remontstrādnieks bez instrukcijas"
+  },
+  {
+    "t": "Varbūt problēma nav līmē – varbūt tie vienkārši nevēlas būt kopā.",
+    "a": "Pārgudrais domāšanas pods"
+  },
+  {
+    "t": "Dažreiz jāmaina ne tikai līme, bet arī tas, ko centies ssalīmēt.",
+    "a": "Rīta sarunu terapeits"
+  },
+  {
+    "t": "Instinkti nav tikai dzīvniekiem. Arī tev ir iekšējais pērtiķis. Ieklausies viņā.",
+    "a": "Intuīcija, kas beidzot nogurusi no ignorēšanas"
+  },
+  {
+    "t": "Tu neesi dokumentētājs. Tu esi dalībnieks.",
+    "a": "Emocionāli izsalkušas smadzenes"
+  },
+  {
+    "t": "Kad skaties ekrānā, dzīve notiek tev aiz muguras.",
+    "a": "Aizkadrā palikušais saulriets"
+  },
+  {
+    "t": "Nezināmais nav dēmons skapī. Tā ir dāvana bez etiķetes.",
+    "a": "Pieredze, kas vēl nav notikusi"
+  },
+  {
+    "t": "Skumjas nav ienaidnieks. Tās ir stāsts, kas vēl nav ticis sadzirdēts.",
+    "a": "Veca vēstule, kura beidzot tika atvērta"
+  },
+  {
+    "t": "Tas, ka tu to nesaproti, nenozīmē, ka tas ir slikti.",
+    "a": "Krēsls, kurā neviens negrib sēdēt, bet vajadzētu"
+  },
+  {
+    "t": "Ļauj skumjām izstāstīt savu versiju – tad tās, iespējams, dosies prom pašas.",
+    "a": "Prāts, kurš mācās kļūt par draugu"
+  },
+  {
+    "t": "Skaistums nav paslēpies – tu vienkārši skrien viņam garām.",
+    "a": "Rīta gaisma uz virtuves flīzēm"
+  },
+  {
+    "t": "Domāšana bez sajūtas ir kā ēdiens bez garšas.",
+    "a": "Pārcepta doma ar negaršīgu piedevu"
+  },
+  {
+    "t": "Steiga reti dziedē. Laiks – biežāk.",
+    "a": "Pulkstenis bez modinātāja"
+  },
+  {
+    "t": "Ēst var steigā. Bet baudīt – nekad.",
+    "a": "Kafijas pauze, kas pārvērtās apgaismībā"
+  },
+  {
+    "t": "Ko lai vēl apēd? - Ir labāks jautājums nekā “Kāpēc es esmu šeit?\".",
+    "a": "Eksistenciāli izsalcis prāts"
+  },
+  {
+    "t": "Katrs pats sev psihologs. Arī pacients. Un, jā… arī tas, kurš kavē vizīti.",
+    "a": "Psiholoģiskā pašnodarbinātība"
+  },
+  {
+    "t": "Ja pats sevi neuzslavēsi – kas gan cits uzņemsies šo smalko darbu?.",
+    "a": "Ego, kurš aizmirsa, kā klusēt"
+  },
+  {
+    "t": "Maini ainavu, ja prāts ir pelēks. Varbūt saule palīdzēs. Varbūt – tikai vīns.",
+    "a": "Emocionāli noguris ceļotājs ar optimisma kripatu"
+  },
+  {
+    "t": "Vieta mainās. Tu nāc sev līdzi.",
+    "a": "Apziņa, kuru nevar atstāt mājās"
+  },
+  {
+    "t": "Dzīve dod, bet arī iekasē. Parasti – kad esi jau aizmirsis, ka esi paņēmis.",
+    "a": "Likums, ko neviens neizlasa līdz galam"
+  },
+  {
+    "t": "Atvērts iepakojums netiek mainīts. Nedz arī tava izvēle.",
+    "a": "Likums, ko neviens neizlasa līdz galam"
+  },
+  {
+    "t": "Viss notiek, kā paredzēts. Tikai tu nezināji, ka tas bija paredzēts.",
+    "a": "Likums, ko neviens neizlasa līdz galam"
+  },
+  {
+    "t": "Viss notiek atbilstoši noteiktai kārtībai. Diemžēl parasti tā nav tava kārtība.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas"
+  },
+  {
+    "t": "Sākumā prognozē visu, kas var noiet greizi. Tad dari. Visticamāk, atradīsies vēl kas.",
+    "a": "Trauksmes stratēģis"
+  },
+  {
+    "t": "Šaubas ir domājošā cilvēka dzinējs. Un viņa bremze.",
+    "a": "Iekšējais diskutētājs bez mikrofona"
+  },
+  {
+    "t": "Gudrie šaubās. Muļķi jau drukā instrukcijas.",
+    "a": "Pašrefleksijas cienītājs"
+  },
+  {
+    "t": "Saprast var vēlāk. Vai arī nekad – galvenais, ka esi kursā.",
+    "a": "Sociālo tīklu plūsmas pārraugs bez filtra"
+  },
+  {
+    "t": "Agrāk nebija psihologu, un visi tāpat izauga normāli. Realitāte: protams, normāls neizauga neviens.",
+    "a": "Bērnības trauma ar labu humora izjūtu"
+  },
+  {
+    "t": "Veselīgi saldumi neeksistē. Tikai meli uz iepakojuma.",
+    "a": "Cukura tolerances robeža"
+  },
+  {
+    "t": "Zaudē svaru – zaudē dzīves jēgu. Iegūsti baudu – iegūsti vainas apziņu.",
+    "a": "Ķermenis pēc trīm konfektēm un viena motivējoša teksta"
+  },
+  {
+    "t": "Līdzsvars dzīvē: ēd seleriju, kad gribas kūku. Un stāsti sev, ka esi brīvs cilvēks.",
+    "a": "Sevis maldināšanas čempions"
+  },
+  {
+    "t": "Vislabākais veids, kā to paveikt – vienkārši sāc.",
+    "a": "Tava nākotne, kas nogura gaidīt"
+  },
+  {
+    "t": "Sāc, pat ja nezini kā. Sliktāk nebūs.",
+    "a": "Pašpārliecinātība bez pamata (bet ar mugurkaulu)"
+  },
+  {
+    "t": "Slikts starts ir tuvāk finišam nekā perfekta vilcināšanās.",
+    "a": "Visi neveiksmīgie mēģinājumi, kas aizveda tālāk"
+  },
+  {
+    "t": "Ceļojums nesākas ar somu – tas sākas ar soli.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas"
+  },
+  {
+    "t": "Pareizi lietots “maz” dod vairāk nekā neatbilstoši lietots “daudz”.",
+    "a": "Gudrība ar ierobežotu datu plānu"
+  },
+  {
+    "t": "Trešā kūkas šķēle nav tik garšīga kā pirmā. Ir jāapstājas uz garšas augstākā punkta.",
+    "a": "Saldumu kritiķis ar sirdsapziņu"
+  },
+  {
+    "t": "Vienīgais, ko tu vari droši prognozēt ir tas, ka viss notiks savādāk nekā tu esi iedomājies. Un pienāks daudz ātrāk.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas"
+  },
+  {
+    "t": "Tavs prāts nav objektīvs – tas ir tavā pusē, arī kad tu kļūdies.",
+    "a": "Domas, kuras negrib pārbaudīt sevi"
+  },
+  {
+    "t": "Neviens nevar kļūt bagāts, kamēr nav brīvs no sevis salīdzināšanās.",
+    "a": "Neapskaužamais miers"
+  },
+  {
+    "t": "\"Viss ir kārtībā\" reti nozīmē, ka viss ir kārtībā.",
+    "a": "Sarunu sākums, kas aizsargā klusumu"
+  },
+  {
+    "t": "Laiku nevar ieekonmēt. Palaist garām, var.",
+    "a": "Dzīves navigācija bez pauzes pogas"
+  },
+  {
+    "t": "Laiks nav ezers, tas ir upe. Un tu jau esi tajā iekšā.",
+    "a": "Sarkastisks dzenbudists"
+  },
+  {
+    "t": "Cilvēks kļūst par problēmu, kad viņš sāk domāt, ka ir risinājums visam pārējam.",
+    "a": "Evolūcija, kura pārdomā savus lēmumus"
+  },
+  {
+    "t": "Cilvēks nav vadītājs – viņš ir tikai viens no pasažieriem. Un vilciens jau sen ir kustībā.",
+    "a": "Planēta ar nogurušu pacietību"
+  },
+  {
+    "t": "Tu vari izvēlēties, kas priekš tevis ir vērtīgs. Īstenībā... laikam tomēr tas jau tika izvēlēts tavā vietā",
+    "a": "Zemapziņa ar saviem algoritmiem"
+  },
+  {
+    "t": "Brīvība izvēlēties vērtības – tik ilgi, kamēr tās nesakrīt ar tavu audzināšanu, gēniem un traumām.",
+    "a": "Tava vakardiena, kas joprojām vada šodienu"
+  },
+  {
+    "t": "Tu neesi šo spēli sācis, neesi izvēlējies noteikumus, un pat stūre tev iedota rokās tikai lai tu justos nedaudz labāk.",
+    "a": "Eksistenciālā braukšanas skola bez adreses kursiem, kuros nav instruktora un eksāmeniem, kuriem nav pareizu atbilžu"
+  },
+  {
+    "t": "Aprobežotie nešaubās, jo neko nesaprot. Un tieši tāpēc viņi iet visātrāk.",
+    "a": "Evolūcija ar sarkastisku smaidu"
+  },
+  {
+    "t": "Šaubas kavē. Neziņa paātrina. Un dzīve izvēlas ātrāko.",
+    "a": "Atlase bez eksāmeniem"
+  },
+  {
+    "t": "Evolūcija: ātrāk nav gudrāk, bet efektīvāk.",
+    "a": ": Daba, kura nekad neprasa IQ testu"
+  },
+  {
+    "t": "Evolūcija nekad nav prasījusi gudrību. Tikai ātru pielāgošanos.",
+    "a": "Baktērija ar 3 miljardu gadu pieredzi"
+  },
+  {
+    "t": "Evolūcija nerēķina gudrību. Tā rēķina izdzīvošanas ātrumu.",
+    "a": "Dabas inženieris bez diploma"
+  },
+  {
+    "t": "Evolūcija nav intelekta sacensība. Tā ir ātruma spēle: kurš pirmais pielāgojas, tas paliek.",
+    "a": "Visums ar minimālisma filozofiju"
+  },
+  {
+    "t": "Dzīvē drošības garantiju nav. Ir tikai mūsu pašu radītas ilūzijas par tām.",
+    "a": "Veselais saprāts bez apdrošināšanas polises"
+  },
+  {
+    "t": "Drošība dzīvē ir sajūta, nevis fakts.",
+    "a": "Neprognozējamības maigā balss"
+  },
+  {
+    "t": "Ja gribi garantijas — pērc tehniku. Dzīve tādas nepiedāvā.",
+    "a": "Dzīves kvalitātes inspektors bez sertifikāta"
+  },
+  {
+    "t": "Drošības spilveni nomierina, bet nekustina. Komforts reti zina, kur ir ceļš.",
+    "a": "Drošības ilūzijas arhitekts"
+  },
+  {
+    "t": "Jo vairāk spilvenu, jo mazāk kustības. Drošība ir dārga — tā maksā brīvību.",
+    "a": "Brīdis starp diviem lēmumiem"
+  },
+  {
+    "t": "Dievišķā taisnība nav matemātika. Tāpēc zaglis no krusta nokļuva tur pirmais.",
+    "a": "Universa loģikas atteikuma komisija"
+  },
+  {
+    "t": "Pasaule redz tavu pagātni. Dievs — tavu tagadni.",
+    "a": "Laiks, kas nenes līdzi biogrāfiju"
+  },
+  {
+    "t": "Mēģināt sevi motivēt ar dziesmu, kad gribas gulēt, ir kā mēģināt kļūt gudrākam, kasot olas.",
+    "a": "Apgaismības birojs (slēgts līdz turpmākam rīkojumam)"
+  },
+  {
+    "t": "Ja tu domā, ka esi šeit nejauši — brīnišķīgi. Tā tas arī bija paredzēts.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas"
+  },
+  {
+    "t": "Tev ir brīvā griba. Bet tikai izvēlēs starp iespējām, kas tāpat notiks.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas (pielikums “Ilūzijas”)"
+  },
+  {
+    "t": "Ir trīs veidi, kā manipulēt ar sievietēm. Tikai neviens tos nezina. Pat sievietes ne.",
+    "a": "Attiecību teorētiķis bez prakses"
+  },
+  {
+    "t": "Ja jūties apgaismots, pagaidi — tas pāries. Tas vienmēr pāriet.",
+    "a": "Eksistenciālās apgaismošanas dienests"
+  },
+  {
+    "t": "Ir trīs veidi, kā manipulēt ar sievietēm. Tikai neviens tos nezina. Pat sievietes ne.",
+    "a": "Attiecību teorētiķis bez prakses"
+  },
+  {
+    "t": "Dzīve vienkārši notiek. Tu esi komentāru sadaļa ar viedokli, kuru neviens nelūdza.",
+    "a": "Eksistenciālās apgaismošanas dienests"
+  },
+  {
+    "t": "Dzīve ir vienkārša. Tas esi tu, kurš to sarežģī.",
+    "a": "Veselais saprāts (neaktīvs)"
+  },
+  {
+    "t": "Dzīve ir vienkārša. Sarežģīts esi tu — vāverei viss ir ļoti skaidrs.",
+    "a": "Vāveres loģika"
+  },
+  {
+    "t": "Vilšanās: tu gaidīji gudrību, bet saņēmi patiesību. Un tā gadās.",
+    "a": "Nežēlīgi godīgo atbilžu nodaļa"
+  },
+  {
+    "t": "Pārraksti savu scenāriju, nevis mēģini mainīt realitāti.”",
+    "a": "Dzīves dramaturģijas institūts"
+  },
+  {
+    "t": "Ja nevari atrisināt – atliec. Ja nevari atlaist – piedod sev.”",
+    "a": "Iekšējās Mierināšanas Hronists"
+  },
+  {
+    "t": "Tu veido stāstu. Realitāte apkārt nosaka žanru.”",
+    "a": "RRežisors, kuru neviens nav redzējis, bet visi jūt"
+  },
+  {
+    "t": "Neprasīt sev spēku katru dienu arī ir spēks.”",
+    "a": "Optimisma departaments bez budžeta"
+  },
+  {
+    "t": "Neuztver sevi pārāk nopietni. Pasaule to tāpat nedara.”",
+    "a": "Pašvērtības Rezerves Fonds"
+  },
+  {
+    "t": "Maigums pret sevi nav greznība. Tā ir standarta apkopes procedūra.",
+    "a": "Iekšējais Mehāniķis"
+  },
+  {
+    "t": "Tu vari vairāk, nekā šobrīd jūti. Sajūtas nav objektīvi ierobežojumi.”",
+    "a": "Klusā Pašapziņa"
+  },
+  {
+    "t": "Laiks tāpat paiet. Labāk lai tas paiet, darot kaut ko jēdzīgu.",
+    "a": "Eksistenciālās Apgaismošanas Dienests"
+  },
+  {
+    "t": "Ja neviens vēl nav pret tevi — iespējams, tu vienkārši vēl neesi sācis.",
+    "a": "Realitātes Sarkastiskais Mentors"
+  },
+  {
+    "t": "Pārliecība bez šaubām ir kā auto bez bremzēm — brauciens iespaidīgs.”",
+    "a": "Eksistenciālā autoskola"
+  },
+  {
+    "t": "Šaubas netraucē domāt. Tās traucē muļķībām.”",
+    "a": "Smadzeņu drošības mehānisms"
+  },
+  {
+    "t": "Tas, kurš nekad nešaubās, parasti kļūdās pārliecinoši.”",
+    "a": "Kritiskās domāšanas pēdējais bastions"
+  },
+  {
+    "t": "Zinātne teica ‘pagaidi’. Veselais saprāts teica ‘ejam’. Problēmas teica ‘sveiki’.",
+    "a": "Seku uzskaites birojs"
+  },
+  {
+    "t": "Zinātne skaidro. Dzīve prasa rīcību. Veselais saprāts izvēlas ātrumu. Sekas izvēlas mūs.",
+    "a": "Cēloņsakarību anatomija"
+  },
+  {
+    "t": "Ja kaut kas salūza, tātad tas bija slikti uztaisīts.",
+    "a": "Instrukciju nelasītāju biedrība"
+  },
+  {
+    "t": "Ne tu izvēlējies spēli, ne noteikumus. Bet piedalīšanās ir obligāta.",
+    "a": "Līgums, ko tu parakstīji pirms dzimšanas"
+  },
+  {
+    "t": "Mēs ejam, lai beidzot varētu neiet.",
+    "a": "Vēlīnā atklāsme"
+  },
+  {
+    "t": "Tu neignorē realitāti. Tu vienkārši to neredzi.",
+    "a": "Selektīvā akluma nodaļa"
+  },
+  {
+    "t": "Mēs redzam to, kam esam gatavi.",
+    "a": "Iekšējā gatavība"
+  },
+  {
+    "t": "Pārslēdz uzmanību — pārslēgsies pasaule.",
+    "a": "Iekšējais slēdzis"
+  },
+  {
+    "t": "Tas, kam pievērs uzmanību, kļūst par tavu realitāti.",
+    "a": "Kognitīvā aksioma"
+  },
+  {
+    "t": "Ja tam nepievērs uzmanību, tas kādu brīdi neeksistē.",
+    "a": "Psihes taupības režīms"
+  },
+  {
+    "t": "Tu nedzīvo realitātē — tu dzīvo tajā, uz ko tu skaties.",
+    "a": "Fokusētā apziņa"
+  },
+  {
+    "t": "Tas, kam pievērs uzmanību, kļūst svarīgs. Pat ja sākumā nebija.",
+    "a": "Psihes inflācija"
+  },
+  {
+    "t": "Mēs ejam, lai beidzot varētu neiet.",
+    "a": "Vēlīnā atklāsme"
+  },
+  {
+    "t": "Drošība ir doma. Kritiens — pieredze.",
+    "a": "Izdzīvošanas filozofija"
+  },
+  {
+    "t": "Tas, ko tu gaidi, atnāks. Bet ne tā, kā tu to iedomājies. Un ne tajā laikā.",
+    "a": "Laika ironija"
+  },
+  {
+    "t": "Komforts ir kā narkotika. Jo ilgāk lieto, jo lielāku devu prasa.",
+    "a": "Psiholoģiskā tolerance"
+  },
+  {
+    "t": "Komforts pieradina. Un pieradums nekad nav apmierināts.",
+    "a": "Iekšējās adaptācijas likums"
+  },
+  {
+    "t": "Komforts ir brīnišķīgs. Tieši tāpēc no tā ir grūti atteikties.",
+    "a": "Pašapmāna luksusa nodaļa"
+  },
+  {
+    "t": "Vakar bija ērti. Šodien tas jau ir minimums.",
+    "a": "Komforta inflācija"
+  },
+  {
+    "t": "Komforts sola mieru, bet prasa arvien vairāk.",
+    "a": "Slēptās izmaksas"
+  },
+  {
+    "t": "Mēs saucam to par dzīves kvalitāti, jo baidāmies to saukt par ieradumu.",
+    "a": "Patēriņa ironija"
+  },
+  {
+    "t": "Ja tev pastāvīgi vajag atpūsties no savas dzīves, problēma nav nogurumā.",
+    "a": "Dzīves kvalitāte"
+  },
+  {
+    "t": "Komforts uzlabo dzīvi tikai līdz brīdim, kad sāk to aizvietot.",
+    "a": "Dzīves kvalitāte"
+  },
+  {
+    "t": "Tas nebija notikums. Tā bija tava versija par notikumu.",
+    "a": "Pēcfakta skaidrojumi"
+  },
+  {
+    "t": "Cilvēki strīdas nevis par faktiem, bet par interpretācijām.",
+    "a": "Realitātes komentāru sadaļa"
+  },
+  {
+    "t": "Ja realitāte traucē, nomaini tās skaidrojumu.",
+    "a": "Psihes UX dizains"
+  },
+  {
+    "t": "Mēs aizstāvam savus skaidrojumus pat tad, kad tie sāp.",
+    "a": "Pašapmāna anatomija"
+  },
+  {
+    "t": "Reaģējot, tu paliec shēmā. Atbildot, tu no tās izej.",
+    "a": "Apzinātā izvēle"
+  },
+  {
+    "t": "Tu neizvēlies kārtis. Tu izvēlies, kā spēlēt.",
+    "a": "Brīvās gribas minimums"
+  },
+  {
+    "t": "Zināšanas atver durvis uz vēl vairāk durvīm.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "Dabisks ir haoss. Miers ir prasme.",
+    "a": "Nervu sistēmas realitāte"
+  },
+  {
+    "t": "Vienīgā patiesība necieš pārbaudi.",
+    "a": "Atvērtā sistēma"
+  },
+  {
+    "t": "Ja tev ir viena patiesība, tev vairs nav jādomā.",
+    "a": "Intelektuālā ekonomija"
+  },
+  {
+    "t": "Viena patiesība ir ļoti ērta. Tā vienmēr ir pareiza.",
+    "a": "Pašapmāna nodaļa"
+  },
+  {
+    "t": "Viena patiesība ir siena. Daudzas — logs.",
+    "a": "Iekšējā arhitektūra"
+  },
+  {
+    "t": "Mēs nesaņemam melus. Mēs saņemam tieši to, ko gribam dzirdēt.",
+    "a": "Komforta algoritms"
+  },
+  {
+    "t": "Cilvēks necieš no realitātes. Viņš cieš no cīņas ar to.",
+    "a": "Eksistenciālās apgaismošanas dienests"
+  },
+  {
+    "t": "Pieņemt realitāti nav padošanās. Tā ir adaptācija.",
+    "a": "Izdzīvošanas loģika"
+  },
+  {
+    "t": "Noteikumi ir nosacīti, reakcijas atkārtojas, uzvara nav vienīgais mērķis.",
+    "a": "Dzīves spēles apraksts"
+  },
+  {
+    "t": "Impulss – pauze – reakcija.",
+    "a": "Iekšējās brīvības algoritms"
+  },
+  {
+    "t": "Patstāvīgas imaiņas nerodas no viena soļa. Tās rodas no tā, ka turpini iet.",
+    "a": "Ceļa loģika"
+  },
+  {
+    "t": "Atziņa paskaidro. Prakse pārveido.",
+    "a": "Dzīves kvalitāte"
+  },
+  {
+    "t": "Pašapmāns mīl loģiku. Tā izklausās kā patiesība.",
+    "a": "Pašapmāna anatomija"
+  },
+  {
+    "t": "Visbīstamākā sadaļa ir tā, kuru pāršķir, jo “tas jau tāpat skaidrs.",
+    "a": "Nodaļa, kuru visi izlaiž, bet tieši tur ir īstā diagnoze"
+  },
+  {
+    "t": "Mēs visi darām tikai to, ko izvēlamies darīt. Tikai. Vienīgi.",
+    "a": "Atbildības maksimums"
+  },
+  {
+    "t": "Cilvēks ir brīvs savā izvēlē, bet nav brīvs no savas izvēles sekām.",
+    "a": "Pamata algoritms"
+  },
+  {
+    "t": "Brīva griba pastāv. Atteikšanās no tās sekām — nē.",
+    "a": "Atbildības likums"
+  },
+  {
+    "t": "Cilvēks mīl brīvo gribu. Tās sekas — ne vienmēr.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "“Man nebija izvēles” parasti nozīmē “man nepatika citas”.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "Ja neko nemaini, rezultāts ir ļoti paredzams.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "Vairums problēmu sākas ar domu: “šoreiz gan darīšu citādi”.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "Tas, ko dari bieži, neprasa motivāciju. Tas prasa tikai iespēju.",
+    "a": "Ieradumu fizika"
+  },
+  {
+    "t": "Viss, kas notiek, ir vai nu ietekmējams, vai pieņemams.",
+    "a": "Praktiskā skaidrība"
+  },
+  {
+    "t": "zvēle nav starp diviem labumiem.",
+    "a": "Realitātes kompromiss"
+  },
+  {
+    "t": "Jā, tieši tavs komentārs saliks visu pa vietām.",
+    "a": "Praktiskā ironija"
+  },
+  {
+    "t": "Jā, būs tieši tā, kā tu iedomājies. Protams.",
+    "a": "Pragmatiskais sarkasms"
+  },
+  {
+    "t": "JMazāk rīcības, vairāk interpretācijas. Efektīvi.",
+    "a": "Kognitīvā kosmetika"
+  },
+  {
+    "t": "Nekad” — ātrākais veids, kā kļūdīties pārliecinoši.",
+    "a": "Kļūdu loģistika"
+  },
+  {
+    "t": "Tu neesi nokavējis savu iespēju. Iespējams, tā vienkārši nepienāca.",
+    "a": "Ilūziju administrācija"
+  },
+  {
+    "t": "Dažreiz jāpalaiž vaļā. Dažreiz tevi jau sen neviens netur.",
+    "a": "Iztēles teātris"
+  },
+  {
+    "t": "Dzīve ir skolotāja. Tikai kontroldarbi nāk pirms vielas apguves.",
+    "a": "Izglītības birojs"
+  },
+  {
+    "t": "Esi tu pats. Bet nebrīnies par sekām.",
+    "a": "Pašizpausmes centrs"
+  },
+  {
+    "t": "Ne katrs zaudējums ir mācība. Dažreiz tas ir tikai zaudējums.",
+    "a": "Narratīvu fabrika"
+  },
+  {
+    "t": "Dzīve deva zīmes. Tev vienkārši vajadzēja subtitrus.",
+    "a": "Tulkošanas nodaļa"
+  },
+  {
+    "t": "Ne viss ir kontrolējams. Tas nav sistēmas defekts.",
+    "a": "Realitātes mehānika"
+  },
+  {
+    "t": "Dažreiz vienkārši jāgaida. Traģiski, zinu.",
+    "a": "Pacietības departaments"
+  },
+  {
+    "t": "Atmiņas ir ērtas — tās nekad nestrīdas pretī.",
+    "a": "Iekšējā komforta centrs"
+  },
+  {
+    "t": "Cilvēki, kuri reiz bija, neatgriežas kopā ar atmiņām par viņiem.",
+    "a": "Skarbi godīgais skatiens"
+  },
+  {
+    "t": "Atpūties uzmanīgi — vēl sāksi justies kā cilvēks.",
+    "a": "Produktivitātes ministrija"
+  }
+]

@@ -1,0 +1,32 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f9f6ee;color:#242622;font:1rem/1.55 system-ui,sans-serif}
+main {max-width:55rem;margin:auto;padding:2rem 1.25rem 4rem}
+h1,h2,h3 {font-family:Georgia,serif;line-height:1.2}
+section,article {border-top:1px solid #b8b3a4;margin-top:1rem;padding-top:.8rem}
+a {color:#74392f}
+label {display:block;margin:.65rem 0}
+textarea,input:not([type=checkbox]):not([type=hidden]),select {display:block;width:100%;font:inherit;padding:.5rem}
+button {padding:.4rem .8rem;font:inherit;cursor:pointer}
+article form {display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+form,li {margin:.8rem 0}
+[role=alert] {color:#843c31}
+
+.quote-heading {display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:1rem 0 .45rem}
+.quote-heading h2 {margin:0}
+.quote-table {width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.32}
+.quote-table th,.quote-table td {text-align:left;vertical-align:top;padding:.28rem .6rem;border-bottom:1px solid #d5d0c3}
+.quote-table th {background:#eee9dc}
+.quote-table td {overflow-wrap:anywhere}
+.quote-table td:last-child {white-space:nowrap}
+@media (min-width:48rem) {
+  main:has(.quote-table) {max-width:96rem;padding-top:1rem}
+  main:has(.quote-table) h1 {margin:.3rem 0}
+  main:has(.quote-table) [role=status] {margin:.3rem 0}
+  .quote-table th:nth-child(2) {width:25%}
+  .quote-table th:last-child {width:7.5rem}
+}
+@media (max-width:47.99rem) {
+  .quote-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .quote-table tr {display:block;padding:.55rem 0;border-bottom:1px solid #d5d0c3}
+  .quote-table td {display:block;border:0;padding:.15rem 0}
+}

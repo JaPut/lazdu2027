@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Šis neko neatrisina, bet nomierina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#141b2f;
+      --card:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.14);
+      --text:#eef2ff;
+      --muted:rgba(238,242,255,.78);
+      --accent:#7dd3fc;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --shadow:rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      background:
+        radial-gradient(900px 500px at 15% 15%, rgba(125,211,252,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 35%, rgba(52,211,153,.14), transparent 60%),
+        radial-gradient(900px 500px at 60% 90%, rgba(251,113,133,.10), transparent 55%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* faint halftone */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        radial-gradient(circle, rgba(255,255,255,.10) 10%, transparent 11%) 0 0/22px 22px;
+      opacity:.12;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+    }
+
+    .wrap{min-height:100vh; display:grid; grid-template-rows:auto 1fr auto}
+
+    header{
+      padding:26px 18px 10px;
+      text-align:center;
+    }
+    h1{
+      margin:0;
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:900;
+      letter-spacing:.6px;
+      font-size:clamp(26px,4.8vw,54px);
+      text-shadow:0 14px 30px var(--shadow);
+    }
+    .tagline{
+      margin:10px auto 0;
+      max-width:72ch;
+      font-size:clamp(15px,2vw,20px);
+      color:var(--muted);
+    }
+
+    main{padding:16px 16px 26px; display:grid; place-items:center}
+    .grid{
+      width:min(1100px,100%);
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(12, 1fr);
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      box-shadow:0 18px 60px var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:16px;
+      overflow:hidden;
+      position:relative;
+      min-height:140px;
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:-30% -20% auto -20%;
+      height:70%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+      transform:rotate(-10deg);
+      opacity:.22;
+        pointer-events: none;
+    }
+
+    .span-12{grid-column:span 12}
+    .span-8{grid-column:span 12}
+    .span-4{grid-column:span 12}
+
+    @media (min-width: 860px){
+      .span-8{grid-column:span 8}
+      .span-4{grid-column:span 4}
+    }
+
+    .title{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .title h2{
+      margin:0;
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:900;
+      letter-spacing:.3px;
+      font-size:clamp(16px,1.9vw,22px);
+    }
+    .pill{
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:800;
+      font-size:.78rem;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.12);
+      color:rgba(255,255,255,.86);
+      white-space:nowrap;
+    }
+
+    .big{
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:900;
+      font-size:clamp(22px,3vw,34px);
+      letter-spacing:.2px;
+    }
+    .muted{color:var(--muted)}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{
+      cursor:pointer;
+      user-select:none;
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:900;
+      letter-spacing:.4px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(0,0,0,.22);
+      color:var(--text);
+      padding:12px 14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      transition:transform .06s ease, filter .2s ease;
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn.primary{background:rgba(125,211,252,.22); border-color:rgba(125,211,252,.35)}
+    .btn.good{background:rgba(52,211,153,.18); border-color:rgba(52,211,153,.35)}
+    .btn.warn{background:rgba(251,191,36,.16); border-color:rgba(251,191,36,.35)}
+
+    textarea{
+      width:100%;
+      min-height:110px;
+      max-height:240px;
+      resize:vertical;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      font:600 18px/1.35 "Cormorant Garamond", Georgia, serif;
+      outline:none;
+    }
+    textarea:focus{border-color:rgba(125,211,252,.55); box-shadow:0 0 0 3px rgba(125,211,252,.18)}
+
+    .meter{
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      box-shadow:inset 0 1px 8px rgba(0,0,0,.35);
+    }
+    .meter > i{display:block; height:100%; width:73%; background:rgba(125,211,252,.55)}
+
+    .toast{
+      position:fixed;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      border-radius:18px;
+      padding:16px 18px;
+      font-family:Montserrat, system-ui, sans-serif;
+      font-weight:900;
+      letter-spacing:.3px;
+      font-size:clamp(18px,2.8vw,34px);
+      color:#071018;
+      box-shadow:0 22px 70px rgba(0,0,0,.55);
+      display:none;
+      z-index:999;
+      max-width:min(900px,92vw);
+      text-align:center;
+      border:2px solid rgba(0,0,0,.22);
+    }
+
+    footer{
+      padding:14px 16px 18px;
+      text-align:center;
+      color:rgba(238,242,255,.70);
+      font-size:14px;
+    }
+    footer b{color:rgba(238,242,255,.92)}
+
+    /* fullscreen calm mode */
+    .calm{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      z-index:1000;
+      background:
+        radial-gradient(900px 600px at 50% 35%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, #0b1220, #111c2e);
+    }
+    .calm.show{display:grid; animation:fade .25s ease-out}
+    .calm h3{margin:0; font-family:Montserrat; font-weight:900; letter-spacing:.8px; font-size:clamp(32px,6vw,86px)}
+    .calm p{margin:10px 0 0; max-width:70ch; text-align:center; color:rgba(238,242,255,.82); font-size:clamp(16px,2vw,22px)}
+    .calm .hint{position:absolute; bottom:18px; font-size:14px; opacity:.75}
+    @keyframes fade{from{opacity:0} to{opacity:1}}
+
+    /* tiny sparkles */
+    .spark{position:absolute; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.85); filter:blur(.2px); opacity:.0;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Šis neko neatrisina, bet nomierina</h1>
+      <div class="tagline">Absurdā sadaļa: godīgas pogas, aizdomīgas atbildes un mierīga bezjēdzība.</div>
+    </header>
+
+    <main>
+      <div class="grid">
+
+        <section class="card span-8">
+          <div class="title">
+            <h2>“Atbilde jau ir, tikai tu vēl runā.”</h2>
+            <span class="pill">mikro-orākuls</span>
+          </div>
+          <div class="muted">Ieraksti jebko. Šis neaizvedīs pie patiesības, bet aizvedīs pie miera.</div>
+          <div style="height:10px"></div>
+          <textarea id="input" placeholder="Piemērs: Vai man vajag vēl vienu saldējumu? (jā) "></textarea>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn primary" id="btnAnswer">Dod atbildi</button>
+            <button class="btn" id="btnTruth">Pateikt patiesību</button>
+            <button class="btn good" id="btnCalm">Mierināt</button>
+          </div>
+        </section>
+
+        <section class="card span-4">
+          <div class="title">
+            <h2>Dzīves progress</h2>
+            <span class="pill">vienmēr 73%</span>
+          </div>
+          <div class="big">73%</div>
+          <div class="muted">Šis skaitlis nemainās. Tas palīdz.</div>
+          <div style="height:12px"></div>
+          <div class="meter" aria-label="progress"><i></i></div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn warn" id="btnRefresh">Pārrēķināt</button>
+            <button class="btn" id="btnExplain">Ko tas nozīmē?</button>
+          </div>
+        </section>
+
+        <section class="card span-4">
+          <div class="title">
+            <h2>Poga “Darīt vēlāk”</h2>
+            <span class="pill">godīga</span>
+          </div>
+          <div class="muted">Tā tiešām neko nedara. Tas ir tās lepnums.</div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn" id="btnLater">Darīt vēlāk</button>
+          </div>
+        </section>
+
+        <section class="card span-8">
+          <div class="title">
+            <h2>Nejaušs mierīgs teikums</h2>
+            <span class="pill">bez garantijas</span>
+          </div>
+          <div class="big" id="line">“Tu vari visu. Bet tev nav jāizdara viss.”</div>
+          <div style="height:10px"></div>
+          <div class="row">
+            <button class="btn primary" id="btnLine">Cits teikums</button>
+            <button class="btn" id="btnCopy">Kopēt</button>
+          </div>
+        </section>
+
+        <section class="card span-12">
+          <div class="title">
+            <h2>Mikro-rituals: 7 sekunžu pauze</h2>
+            <span class="pill">pseidotehniski</span>
+          </div>
+          <div class="muted">Nospied un 7 sekundes neko nedari. Tas ir viss. Tas ir daudz.</div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn good" id="btnPause">Sākt pauzi</button>
+            <div class="big" id="count">—</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer>
+      <span id="year"></span> © <b>Šis neko neatrisina, bet nomierina</b> · ja kaut kas nesanāk, pamēģini atkal… vai arī nē.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">ok</div>
+
+  <div class="calm" id="calm" role="dialog" aria-live="polite">
+    <div>
+      <h3 id="calmTitle">MIERS</h3>
+      <p id="calmText">Tu esi atļāvies neko neatrisināt. Tas ir solis uz priekšu.</p>
+    </div>
+    <div class="hint">ESC vai klikšķis — atpakaļ</div>
+  </div>
+
+  <script>
+    const $ = (s)=>document.querySelector(s);
+
+    $('#year').textContent = new Date().getFullYear();
+
+    const TOAST = $('#toast');
+    let toastTimer = null;
+    function toast(msg){
+      const skins = [
+        {bg:'linear-gradient(135deg, rgba(125,211,252,1), rgba(52,211,153,1))', fg:'#071018', bd:'rgba(255,255,255,.35)'},
+        {bg:'linear-gradient(135deg, rgba(251,191,36,1), rgba(251,113,133,1))', fg:'#1a0d0a', bd:'rgba(255,255,255,.35)'},
+        {bg:'linear-gradient(135deg, rgba(167,139,250,1), rgba(125,211,252,1))', fg:'#0b1020', bd:'rgba(255,255,255,.35)'},
+        {bg:'linear-gradient(135deg, rgba(52,211,153,1), rgba(251,191,36,1))', fg:'#071018', bd:'rgba(255,255,255,.35)'}
+      ];
+      const s = skins[Math.floor(Math.random()*skins.length)];
+
+      TOAST.textContent = msg;
+      TOAST.style.background = s.bg;
+      TOAST.style.color = s.fg;
+      TOAST.style.borderColor = s.bd;
+
+      TOAST.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>TOAST.style.display='none', 1500);
+    }
+
+    const lines = [
+      '“Tu vari visu. Bet tev nav jāizdara viss.”',
+      '“Ja tu esi apjucis — tas nozīmē, ka tu domā.”',
+      '“Plāns ir labi. Bet improvizācija ir reāla.”',
+      '“Šodien tu dari maz. Rīt tu atceries, ka tas bija pareizi.”',
+      '“Nesalīdzini sevi ar citiem. Salīdzini sevi ar vakardienas nogurumu.”',
+      '“Šis nav risinājums. Šis ir atelpas režīms.”',
+      '“Ja nav skaidrs, kur iet — apsēdies uz brīdi.”',
+      '“Lēmums nav mūžīgs. Tu arī neesi.”',
+      '“Tu neesi nokavējis. Tu vienkārši esi ceļā.”',
+      '“Mazs solis ir arī solis. It īpaši, ja ir auksts.”',
+      '“Ja gribi mieru — samazini ‘vajag’ skaļumu.”',
+      '“Iekšējais kritiķis šodien ir brīvdienās. Pieņem.”',
+      '“Ne viss ir jāoptimizē. Dažas lietas vienkārši notiek.”',
+      '“Ja šķiet par daudz — tā arī ir. Un tas ir normāli.”',
+      '“Pietiek uz piecām minūtēm. Tas jau ir plāns.”',
+      '“Tu vari pārvērtēt vēlāk. Tagad — elpo.”',
+      '“Kļūdas nav beigas. Tās ir norādes uz ērtāku versiju.”',
+      '“Domas nav komandas. Tās ir paziņojumi.”',
+      '“Atelpa nav pauze dzīvei. Tā ir dzīve.”',
+      '“Ja šodien nekas neizdodas — rīt būs jauns ‘mēģināt’.”'
+    ];
+
+    const answers = [
+      'Atbilde: JĀ. Paskaidrojums: nav.',
+      'Atbilde: NĒ. Paskaidrojums: arī nav.',
+      'Atbilde: VARBŪT. Bet tu prasīji slēgtu jautājumu, tāpēc: JĀ.',
+      'Atbilde: dari. (tas bija jautājums?)',
+      'Atbilde: tu jau esi izlēmis. Tikai gribi, lai kāds paraksta.',
+      'Atbilde: izvēlies to, kas dod mieru… un tad tomēr izdari.',
+      'Atbilde: šodien nē. rīt arī nē. bet kādreiz jā.',
+      'Atbilde: JĀ, ja tas nesagrauj tavu miegu.',
+      'Atbilde: NĒ, ja tas ir tikai spīts ar skaistu iepakojumu.',
+      'Atbilde: JĀ. Jo citādi tu visu dienu domāsi par to.',
+      'Atbilde: NĒ. Šis ir slazds ar glītu nosaukumu.',
+      'Atbilde: JĀ. Bet pa vienai lietai, nevis pa visām reizē.',
+      'Atbilde: NĒ. Tu mēģini izpirkt stresu ar aktivitāti.',
+      'Atbilde: JĀ. Un pēc tam apstājies, lai nepārcenstos.',
+      'Atbilde: NĒ. Šoreiz atļauj sev neatbildēt uzreiz.',
+      'Atbilde: JĀ. Jo tev vajag pieredzi, nevis vēl vienu tabulu.',
+      'Atbilde: NĒ. Izdari to rīt, kad būsi mazāk heroiskā noskaņā.',
+      'Atbilde: JĀ. Bet tikai, ja tu to tiešām gribi, nevis “vajag”.',
+      'Atbilde: NĒ. Tā nav prioritāte, tas ir traucēklis ar ambīcijām.',
+      'Atbilde: JĀ. Ja neizdodas — būs ko pastāstīt sev nākamreiz.'
+    ];
+
+    const truths = [
+      'Patiesība: tu gribi atļauju.',
+      'Patiesība: tev pietrūkst miega, nevis motivācijas.',
+      'Patiesība: tu esi pārāk gudrs, lai nedomātu, un pārāk noguris, lai darītu.',
+      'Patiesība: projekts nav problēma. laiks ir problēma.',
+      'Patiesība: tu vari apstāties. pasaule nepazudīs.',
+      'Patiesība: tu šobrīd gribi skaidrību, bet vajag atelpu.',
+      'Patiesība: tu meklē perfekto startu, lai nebūtu jāstartē.',
+      'Patiesība: tu neesi slinks — tu esi pārslogots.',
+      'Patiesība: “vēl viens sīkums” nav sīkums. tas ir vēl viens sīkums.',
+      'Patiesība: tev patīk process vairāk nekā finišs.',
+      'Patiesība: tu vari izvēlēties arī “nezināt”.',
+      'Patiesība: tu baidies kļūdīties publiski, tāpēc trenējies prātā.',
+      'Patiesība: tev vajag vienu pabeigtu lietu, nevis desmit iesāktas.',
+      'Patiesība: tu jauc steigu ar nozīmi.',
+      'Patiesība: dažas domas ir tikai laika apstākļi galvā.',
+      'Patiesība: tu esi labs cilvēks arī bez produktivitātes.',
+      'Patiesība: tu gribi mieru, bet māki to uztaisīt par projektu.',
+      'Patiesība: labāk “pietiekami labi” nekā “nekad”.',
+      'Patiesība: tu esi pelnījis vienkāršu dienu.',
+      'Patiesība: atbilde nemaina pasauli. bet rīcība maina.'
+    ];
+
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    // tiny sparkles
+    function sparkle(){
+      const s = document.createElement('div');
+      s.className='spark';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = Math.random()*100 + 'vh';
+      s.style.opacity = (Math.random()*0.55 + 0.15).toFixed(2);
+      s.style.transform = `scale(${(Math.random()*1.2 + 0.5).toFixed(2)})`;
+      document.body.appendChild(s);
+      s.animate([
+        { transform: s.style.transform + ' rotate(0deg)', opacity: 0 },
+        { opacity: parseFloat(s.style.opacity) },
+        { opacity: 0, transform: s.style.transform + ' rotate(25deg)' }
+      ], { duration: 900 + Math.random()*700, easing:'ease-out' });
+      setTimeout(()=>s.remove(), 1700);
+    }
+
+    // Actions
+    $('#btnLine').addEventListener('click', ()=>{
+      $('#line').textContent = pick(lines);
+      toast('Cits teikums. Tas neko neatrisina.');
+      sparkle();
+    });
+
+    $('#btnCopy').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText($('#line').textContent); toast('Nokopēts.'); }
+      catch{ toast('Kopēt neizdevās. Bet mierīgi.'); }
+      sparkle();
+    });
+
+    $('#btnAnswer').addEventListener('click', ()=>{
+      const t = $('#input').value.trim();
+      const msg = pick(answers);
+      toast(t ? msg : 'Vispirms ieraksti kaut ko. Neviens tāpat nelasīs.');
+      sparkle();
+      if(!t) $('#input').focus();
+    });
+
+    $('#btnTruth').addEventListener('click', ()=>{
+      toast(pick(truths));
+      sparkle();
+    });
+
+    $('#btnLater').addEventListener('click', ()=>{
+      toast('Poga nostrādāja perfekti: nekas nenotika.');
+      sparkle();
+    });
+
+    $('#btnRefresh').addEventListener('click', ()=>{
+      toast('Pārrēķins pabeigts: 73%.');
+      sparkle();
+    });
+
+    $('#btnExplain').addEventListener('click', ()=>{
+      toast('Tas nozīmē: tu esi procesā.');
+      sparkle();
+    });
+
+    // 7s pause
+    let timer = null;
+    $('#btnPause').addEventListener('click', ()=>{
+      if(timer) return;
+      let n = 7;
+      $('#count').textContent = n;
+      toast('Sāc neko nedarīt.');
+      timer = setInterval(()=>{
+        n -= 1;
+        $('#count').textContent = n>0? n : '✓';
+        sparkle();
+        if(n<=0){
+          clearInterval(timer); timer=null;
+          toast('Pauze pabeigta. Tu joprojām esi ok.');
+        }
+      }, 1000);
+    });
+
+    // Calm fullscreen
+    const calm = $('#calm');
+    function openCalm(){
+      $('#calmTitle').textContent = pick(['MIERS','ATELPA','PAUZE','LABI','OK']);
+      $('#calmText').textContent = pick([
+        'Tu esi atļāvies neko neatrisināt. Tas ir solis uz priekšu.',
+        'Ja šobrīd nekas nav jādara — tas ir brīnums. Izmanto.',
+        'Tu neesi slinks. Tu esi cilvēks ar kapacitāti.',
+        'Šis brīdis nav par produktivitāti. Tas ir par elpu.',
+        'Pietiek. Tiešām pietiek. (uz 10 sekundēm)'
+      ]);
+      calm.classList.add('show');
+      document.body.style.overflow='hidden';
+      // a few sparkles
+      for(let i=0;i<10;i++) setTimeout(sparkle, i*90);
+    }
+    function closeCalm(){
+      calm.classList.remove('show');
+      document.body.style.overflow='';
+    }
+
+    $('#btnCalm').addEventListener('click', openCalm);
+    calm.addEventListener('click', closeCalm);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && calm.classList.contains('show')) closeCalm(); });
+
+    // gentle ambient sparkles
+    setInterval(()=>{ if(Math.random()<0.35) sparkle(); }, 900);
+  </script>
+</body>
+</html>

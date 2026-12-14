@@ -1,0 +1,37 @@
+CREATE TABLE IF NOT EXISTS migrations (
+ version INT PRIMARY KEY
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS categories (
+ id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(191) NOT NULL UNIQUE, name VARCHAR(180) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS stories (
+ id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(191) NOT NULL UNIQUE, title VARCHAR(255) NOT NULL,
+ body LONGTEXT NOT NULL, original_html LONGTEXT NULL, category_id INT NOT NULL, published DATE NOT NULL,
+ featured BOOLEAN NOT NULL DEFAULT FALSE, position INT NOT NULL DEFAULT 1000, extras LONGTEXT NOT NULL,
+ FOREIGN KEY(category_id) REFERENCES categories(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS extra_categories (
+ story_id INT NOT NULL, category_id INT NOT NULL, PRIMARY KEY(story_id, category_id),
+ FOREIGN KEY(story_id) REFERENCES stories(id) ON DELETE CASCADE,
+ FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS homepage (
+ id INT PRIMARY KEY, headline TEXT NOT NULL, subtitle TEXT NOT NULL, phrase TEXT NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS quotes (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ body TEXT NOT NULL,
+ author VARCHAR(255) NOT NULL DEFAULT ''
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `pasakas` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `category` varchar(20) NOT NULL,
+  `category1` tinytext NOT NULL,
+  `author` varchar(64) NOT NULL,
+  `text` text NOT NULL,
+  `content` text NOT NULL,
+  `link` varchar(99) NOT NULL,
+  `time` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

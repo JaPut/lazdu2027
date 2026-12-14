@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jaunā gada horoskopi — Zīme + tēma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#07152a;
+      --bg2:#2a0a3b;
+      --glass: rgba(255,255,255,.08);
+      --glass2: rgba(255,255,255,.12);
+      --stroke: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.75);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 24px;
+      --focus: 0 0 0 4px rgba(255,255,255,.22);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; }
+    body{
+      margin:0;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(255, 214, 102, .15), transparent 55%),
+        radial-gradient(900px 700px at 90% 20%, rgba(255, 110, 199, .18), transparent 55%),
+        radial-gradient(1000px 800px at 50% 95%, rgba(65, 255, 210, .12), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow: hidden;
+    }
+
+    /* svētku “puteklīši” */
+    .sparkles{
+      pointer-events:none;
+      position: fixed;
+      inset: 0;
+      opacity:.55;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 28% 72%, rgba(255,255,255,.55) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 46% 30%, rgba(255,255,255,.65) 0 2px, transparent 4px),
+        radial-gradient(circle at 63% 62%, rgba(255,255,255,.6) 0 2px, transparent 4px),
+        radial-gradient(circle at 78% 22%, rgba(255,255,255,.55) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 88% 82%, rgba(255,255,255,.6) 0 2px, transparent 4px);
+      filter: blur(.2px);
+      animation: float 10s ease-in-out infinite alternate;
+    }
+    @keyframes float{
+      from{ transform: translateY(-6px); }
+      to{ transform: translateY(10px); }
+    }
+
+    .wrap{
+      height: 100vh;
+      width: 100vw;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 32px;
+      position: relative;
+    }
+
+    .card{
+      width: min(1200px, 92vw);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      padding: 28px 28px 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      margin:0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      letter-spacing: .4px;
+      font-size: clamp(40px, 3.2vw, 64px);
+      line-height: 1.05;
+    }
+
+    .sub{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 1.4vw, 24px);
+      line-height: 1.35;
+      max-width: 52ch;
+    }
+
+    .hint{
+      align-self:flex-start;
+      text-align:right;
+      color: var(--muted);
+      font-size: clamp(16px, 1.1vw, 20px);
+      line-height: 1.35;
+      padding-top: 6px;
+      max-width: 40ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .panel{
+      border-radius: calc(var(--radius) - 6px);
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      padding: 18px;
+      min-height: 340px;
+    }
+
+    .panel h2{
+      margin:0 0 12px;
+      font-size: clamp(22px, 1.6vw, 28px);
+      letter-spacing: .2px;
+    }
+
+    .btnGrid{
+      display:grid;
+      gap: 10px;
+    }
+
+    .btnGrid.zodiac{
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .btnGrid.theme{
+      grid-template-columns: 1fr;
+    }
+
+    button.choice{
+      width:100%;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-size: clamp(18px, 1.4vw, 24px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .08s ease, background .18s ease, border-color .18s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      text-align:center;
+      user-select:none;
+    }
+    button.choice:hover{ transform: translateY(-2px); background: rgba(255,255,255,.14); }
+    button.choice:active{ transform: translateY(0px); }
+    button.choice:focus{ outline: none; box-shadow: var(--focus), 0 8px 24px rgba(0,0,0,.22); }
+
+    button.choice[data-active="1"]{
+      background: linear-gradient(135deg, rgba(255,214,102,.22), rgba(255,110,199,.20), rgba(65,255,210,.16));
+      border-color: rgba(255,255,255,.40);
+    }
+
+    .ctaRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255,255,255,.18);
+    }
+
+    .status{
+      color: var(--muted);
+      font-size: clamp(16px, 1.1vw, 20px);
+      line-height: 1.35;
+    }
+    .status strong{ color: var(--text); }
+
+    .cta{
+      border: 1px solid rgba(255,255,255,.28);
+      background: linear-gradient(135deg, rgba(255,214,102,.28), rgba(255,110,199,.26), rgba(65,255,210,.22));
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: clamp(20px, 1.6vw, 28px);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      transition: transform .08s ease, filter .18s ease, opacity .18s ease;
+      min-width: 280px;
+      text-align:center;
+    }
+    .cta:hover{ transform: translateY(-2px); filter: brightness(1.06); }
+    .cta:active{ transform: translateY(0px); }
+    .cta:disabled{
+      opacity: .45;
+      cursor: not-allowed;
+      filter:none;
+      transform:none;
+    }
+
+    /* MODAL: aizpilda visu ekrānu (100vw/100vh) */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:none;
+      z-index: 50;
+      background:
+        radial-gradient(900px 600px at 15% 15%, rgba(255,214,102,.18), transparent 60%),
+        radial-gradient(900px 600px at 85% 20%, rgba(255,110,199,.22), transparent 60%),
+        radial-gradient(900px 700px at 50% 90%, rgba(65,255,210,.14), transparent 65%),
+        rgba(0,0,0,.74);
+      backdrop-filter: blur(8px);
+    }
+    .modal[data-open="1"]{ display:block; }
+
+    .modalPanel{
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display:flex;
+      flex-direction: column;
+      padding: 26px;
+    }
+
+    .modalClose{
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      border: 1px solid rgba(255,255,255,.30);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: clamp(18px, 1.3vw, 22px);
+      font-weight: 800;
+      cursor:pointer;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    .modalClose:hover{ background: rgba(255,255,255,.16); }
+    .modalClose:focus{ outline:none; box-shadow: var(--focus), 0 10px 28px rgba(0,0,0,.35); }
+
+    .modalBody{
+      flex: 1;
+      display:flex;
+      align-items:center;   /* vertikāli pa vidu */
+      justify-content:center; /* horizontāli pa vidu */
+      padding: 18px 8px 8px;
+    }
+
+    .reading{
+      width: min(1050px, 94vw);
+      max-height: calc(100vh - 110px);
+      overflow:auto;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.40);
+      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+      padding: 22px 24px 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .reading h3{
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 2.6vw, 54px);
+      line-height: 1.08;
+      letter-spacing: .3px;
+    }
+
+    .reading p{
+      margin: 0;
+      font-size: clamp(20px, 1.6vw, 28px);
+      line-height: 1.55;
+      color: rgba(255,255,255,.93);
+      white-space: pre-line;
+    }
+
+    .kbd{
+      display:inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08);
+      font-weight: 700;
+      font-size: .95em;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 980px){
+      body{ overflow:auto; }
+      .wrap{ align-items:flex-start; padding: 18px; }
+      .grid{ grid-template-columns: 1fr; }
+      .btnGrid.zodiac{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta{ width:100%; min-width: 0; }
+      .ctaRow{ flex-direction: column; align-items: stretch; }
+      .hint{ text-align:left; max-width:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkles"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Jaunā gada horoskopi">
+      <div class="top">
+        <div>
+          <h1>Jaunā gada horoskopi</h1>
+          <p class="sub">Izvēlies <b>zodiaka zīmi</b> un <b>tēmu</b> — un atver prognozi pilnekrāna režīmā.</p>
+        </div>
+        <div class="hint">
+          Aizvēršanai: <span class="kbd">Esc</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>1) Izvēlies zodiaka zīmi</h2>
+          <div class="btnGrid zodiac" id="zodiacGrid" role="group" aria-label="Zodiaka zīmes"></div>
+        </div>
+
+        <div class="panel">
+          <h2>2) Izvēlies tēmu</h2>
+          <div class="btnGrid theme" id="themeGrid" role="group" aria-label="Tēmas"></div>
+
+          <div class="ctaRow">
+            <div class="status" id="status">
+              Izvēle: <strong id="picked">—</strong>
+            </div>
+            <button class="cta" id="openBtn" disabled>
+              Atvērt prognozi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" data-open="0" aria-hidden="true">
+    <div class="modalPanel" role="dialog" aria-modal="true" aria-label="Horoskopa teksts">
+      <button class="modalClose" id="closeBtn" aria-label="Aizvērt">Aizvērt ✕</button>
+
+      <div class="modalBody">
+        <article class="reading" id="reading">
+          <h3 id="modalTitle">—</h3>
+          <p id="modalText">—</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HORO = {
+      "Auns": {
+        "Veselība": `Tavs ķermenis šogad grib, lai tu izturies pret to kā pret karalieni, nevis kā pret nomas skrejriteni. Enerģija būs, bet tā mēdz ierasties bez instrukcijas un ar nepamatotu pašpārliecinātību. Ja sāksi kustēties regulāri, muskuļi uzvedīsies pieklājīgi un neiesniegs sūdzību parlamentā. Gulēšana kļūs par slepenu supervaru, kuru tu sākumā apkaunosi un pēc tam iemīlēsi. Ēdienkartē der mazāk drāmas un vairāk vienkāršu lietu, jo kuņģis nav teātris Vestendā. Profilaktiska pārbaude šogad būs kā britu tēja — neglābj visu, bet uzlabo situāciju. Galvenais, lai tu neārstē stresu ar varonību un varonību ar stresu.`,
+        "Darbs": `Darba frontē tu izskatīsies kā cilvēks, kurš zina, ko dara, pat ja reizēm to uzzini pēdējais. Jauni uzdevumi nāks ar smaidu, bet zem smaida būs vēl viens uzdevums. Tev palīdzēs īss saraksts, kas ir īsāks par tavu entuziasmu. Kādā brīdī kāds mēģinās sapulci pārvērst par sporta veidu, un tu būsi tiesnesis bez svilpes. Ja iemācīsies pateikt “nē” bez vainas apziņas, produktivitāte pieaugs kā angļu zāliens pēc lietus. Sīkas kļūdas labosies ātrāk, ja neuzskatīsi tās par personīgu traģēdiju. Gada beigās tu sapratīsi, ka lielākais progress bija nevis ātrums, bet spēja nepazust pašam sev.`,
+        "Ģimene": `Ģimenē tu būsi tas, kurš ienes kustību, un reizēm kustība atgādinās viesuļvētru ar labiem nodomiem. Svarīgi būs ne tikai pateikt, ko jūti, bet arī paskaidrot, ka tas nav ultimāts karalim. Kāds radinieks centīsies sarunu pārvērst par detektīvseriālu, bet tu vari izvēlēties būt mierīgais stāstnieks. Kopīgs pasākums izdosies labāk, ja plāns būs elastīgs kā britu humors. Nelieli pārpratumi izšķīdīs, ja pievienosi tiem tēju un pauzi. Tev šogad vajadzēs atcerēties, ka “es rūpējos” nav tas pats, kas “es kontrolēju”. Gada gaitā ģimene novērtēs tavu siltumu, ja tu to pasniegsi bez sirēnām.`,
+        "Mīlestība": `Mīlestībā tu būsi drosmīgs, bet drosme šogad vislabāk strādā ar maigumu, nevis ar megafonu. Ja esi attiecībās, partneris gribēs vairāk klātbūtnes un mazāk “es tūlīt, tikai pabeigšu šo visumu”. Ja esi brīvs, simpātija var parādīties tur, kur tu gaidīji tikai rindu un kvīti. Tev palīdzēs lēnākas sarunas, jo ne viss jāuzvar sprintā. Kaut kas romantisks izdosies brīnišķīgi, ja tu necentīsies to uzlabot līdz perfekcijai. Greizsirdība vai šaubas šogad ir kā migla Londonā — bieza, bet ne mūžīga. Noslēgumā tu sapratīsi, ka īstā romantika ir darīt vienkāršas lietas ar nopietnu sirdi un vieglu smaidu.`,
+        "Nauda": `Finansēs tu šogad būsi kā cilvēks, kurš atrod monētu kabatā un momentā izdomā investīciju stratēģiju. Ienākumi stabilizēsies, ja tu pārstāsi pirkt lietas tikai tāpēc, ka tās izskatās kā “labs lēmums”. Budžets tev palīdzēs, ja tu to uztversi kā karti, nevis kā cietumsargu. Viena spontāna iecere var izmaksāt vairāk, nekā izklausās, īpaši, ja tai ir spīdīga pogiņa. Toties tu spēsi atrast veidus, kā ietaupīt, un tas būs gandrīz sportiski aizraujoši. Parādi vai saistības kļūs vieglākas, ja tu tās sakārtosi pa vienai, nevis visas uzreiz kā viduslaiku bruņas. Gada beigās nauda būs klusāka, bet drošāka, un tas ir ļoti britiski.`
+      },
+
+      "Vērsis": {
+        "Veselība": `Tavs ķermenis šogad vēlas konsekvenci, nevis iedvesmu no nejauši redzēta video. Lēni, bet regulāri ieradumi dos vairāk nekā viena heroīna nedēļa un pēc tam drāma. Mugura un spranda novērtēs, ja tu beidzot pārstāsi sēdēt kā jautājuma zīme. Ēšana kļūs mierīgāka, ja tu atļausies baudīt bez vainas un bez sacensībām. Stress mēģinās ierasties bez uzaicinājuma, bet tu vari to izvest pie durvīm ar pieklājīgu “paldies, nē”. Labs miegs šogad ir kā kvalitatīvs britu seriāls — īss, bet spēcīgs. Gada gaitā tu sapratīsi, ka veselība ir greznība, kuru tu vari atļauties ar disciplīnu, nevis ar paniku.`,
+        "Darbs": `Darbā tu būsi stabilais balsts, kurš klusībā tur kopā visu konstrukciju un reizēm arī noskaņojumu. Tev piedāvās papildu pienākumus, jo tu izskaties kā cilvēks, kurš “noteikti tiks galā”. Ja vēlies saglabāt prātu, atceries, ka labs darbs nav obligāti bezgalīgs darbs. Iespējama saruna ar vadību būs veiksmīga, ja tu runāsi konkrēti un bez mājieniem kā viktoriāņu romānā. Kāds projekts prasīs pacietību, bet pacietība ir tava slepenā superjauda. Tu vari dabūt atzinību, ja ļausi citiem pamanīt, ko tu dari, nevis tikai to just. Gada beigās tu jutīsi, ka esi uzbūvējis kaut ko reālu, nevis tikai apmeklējis sapulces.`,
+        "Ģimene": `Ģimenē tu šogad būsi kā droša osta, kur pievienojas arī tie, kuri paši neatzīst, ka viņiem vajag ostu. Nelieli strīdi var rasties par sīkumiem, kas patiesībā ir par nogurumu un neizrunātām gaidām. Ja ienesīsi vairāk humora, spriedze izšķīdīs kā cukurs tējā. Kāds radinieks gribēs “vienkārši parunāt”, un tas nozīmēs veselu sēriju ar turpinājumu. Tev vajadzēs noteikt robežas tā, lai tās skan kā mīlestība, nevis kā likums. Kopīgi darbi mājās izdosies labāk, ja tu neuzņemsies visu, lai “būtu ātrāk”. Gada beigās ģimene novērtēs tavu mieru, jo tas ir lipīgs labā nozīmē.`,
+        "Mīlestība": `Mīlestībā tu būsi romantisks kā svece, kas deg, pat ja kāds blakus mēģina ieslēgt diskotēku. Attiecībās svarīga būs drošības sajūta, un to veido sīkumi, nevis grandiozi solījumi. Ja esi viens, kāds var ieinteresēties tieši tavā mierīgajā spēkā, nevis spīdīgās frāzēs. Sarunas šogad būs dziļākas, ja tu uzdrošināsies pateikt, ko patiešām vēlies. Vecas aizvainojuma drumstalas var uzpeldēt, bet tās var arī izrunāt bez drāmas un teātra pauzēm. Neaizmirsti, ka maigums nav vājums, tas ir elegants spēks ar labu stāju. Gada beigās mīlestība jutīsies vienkāršāka, un tas būs tieši pareizi.`,
+        "Nauda": `Finansēs tu šogad būsi pragmatisks, bet reizēm tevi vilinās “mazs kārums”, kas izrādās pilna izmēra lēmums. Labi strādās plāns, kurā ir vieta gan uzkrājumam, gan dzīves baudīšanai. Iespējams izdevums mājai vai komfortam, kas patiesībā būs labs ieguldījums tavā mierā. Ja nāk piedāvājums “ļoti izdevīgi”, pajautā sev, kāpēc tas tik ļoti steidzas. Parādi sakārtosies, ja tu neļausi tiem kļūt par fonā skanošu radio. Tu vari atrast papildu ienākumu iespēju, ja lietosi savu prasmi darīt kvalitatīvi, nevis ātri. Gada beigās tu būsi apmierināts, jo nauda būs tavā pusē, nevis tu viņas.`
+      },
+
+      "Dvīņi": {
+        "Veselība": `Tava veselība šogad prasīs vienu lietu: ritmu, ko tu parasti uztver kā aizdomīgu ierobežojumu. Nervu sistēma būs kā britu dārzs — skaista, bet necieš, ja to laista ar haosu. Tev palīdzēs īsi treniņi un garas pastaigas, jo ķermenis mīl kustību, nevis drāmas monologus. Pārslodze var parādīties, ja tu mēģināsi vienlaikus būt sportists, pavārs un filozofs. Miegs būs svarīgāks par vēl vienu “vēl pēdējo” ekrāna minūti. Ja vari, ievies “klusuma stundu”, pat ja sākumā tā izklausās pēc sodāmības. Gada beigās tu jutīsi, ka tavs prāts strādā asāk, jo tu viņam beidzot esi iedevis pauzi.`,
+        "Darbs": `Darbā tu būsi ideju fabrika, kurai reizēm pietrūkst noliktavas un etiķešu sistēmas. Projekti nāks un ies, bet tu vari uzvarēt, ja pabeigsi vismaz dažus, nevis tikai visus iesāksi. Kāds kolēģis mēģinās saprast tavu domāšanas ātrumu, un tas būs sirsnīgs, bet bezcerīgs mēģinājums. Tev derēs skaidri termiņi, jo tie ir kā margas uz slidenām kāpnēm. Sarunās tu vari iegūt priekšrocības, ja runāsi īsi un ļausi citiem elpot. Jauni kontakti vai sadarbības var atnest labu iespēju, īpaši, ja tu nepazūdi pēc pirmās tikšanās. Gada beigās tu būsi pārsteigts, cik daudz var izdarīt, kad prāts skrien, bet rokas arī dara.`,
+        "Ģimene": `Ģimenē tu šogad būsi informācijas centrmezgls, un reizēm tas nozīmēs arī “kurš te vispār ko teica”. Nelieli pārpratumi radīsies no teikuma puses un emocijas divkāršās porcijas. Ja tu uzklausīsi līdz galam, otrs cilvēks jutīsies kā uzvarētājs, un tas ir lētākais miers pasaulē. Kāds ģimenē var prasīt vairāk uzmanības, nevis padomu, un tas tev būs lielais izaicinājums. Kopīgas aktivitātes izdosies, ja tu neplāno visu kā militāru parādi. Tava humora dzirksts šogad būs dziedinoša, ja tā nav kā adata. Gada beigās tu sapratīsi, ka ģimene ir labākais seriāls, kurā tomēr vajag arī reklāmas pauzes.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi asprātīgs un pievilcīgs, bet attiecībām vajag arī klusumu, ne tikai dialogu. Ja esi attiecībās, partneris gribēs justies droši, nevis tikai izklaidēts. Ja esi brīvs, iepazīšanās var notikt nejauši, kā visi lielie notikumi, piemēram, tēja, kas izlīst. Tev svarīgi būs nepārvērst jūtas par debatēm, kur uzvar gudrākais. Mazas rūpes šogad būs romantiskākas par lieliem paziņojumiem publikai. Ja rodas šaubas, pajautā tieši, nevis min kā detektīvs ar lupu. Gada beigās tu atklāsi, ka īstā tuvība ir saruna, kurā neviens nesteidzas būt spožākais.`,
+        "Nauda": `Naudas lietās tu šogad būsi elastīgs, bet elastība nedrīkst pārvērsties par “kaut kā jau būs”. Ienākumi var svārstīties, ja tu pārāk daudz variāciju ieliksi vienā mēnesī. Tev palīdzēs automātiski uzkrājumi, jo tie strādā pat tad, kad tu esi aizņemts ar ideju salūtu. Pirkumi impulsā būs kā britu laika prognoze — šķietami pārliecinoši, bet bieži kļūdaini. Viena iespēja nopelnīt vairāk parādīsies caur komunikāciju, mācīšanu vai tavu prātu. Ja esi parādos, sakārto tos pa mazām daļām un nesauc to par likteni. Gada beigās tu jutīsi, ka nauda kļuvusi mierīgāka, jo tu beidzot esi ielicis tai struktūru.`
+      },
+
+      "Vēzis": {
+        "Veselība": `Tava veselība šogad būs cieši saistīta ar emocijām, un tas nav mistiski, tas ir praktiski. Kad tu uztraucies, ķermenis to lasa kā ziņu virsrakstu ar lieliem burtiem. Tev palīdzēs siltas rutīnas, regulāras maltītes un kustība, kas nav sods. Ja jūti nogurumu, neatrisini to ar varonīgu “izturēšu”, jo tas nav olimpiskais sporta veids. Dzeršana ūdens ziņā šogad būs svarīgāka par filosofiskām debatēm par tējām. Neliela atpūta būs efektīvāka nekā liels sabrukums, un tas ir ļoti ekonomiski. Gada beigās tu jutīsi vairāk stabilitātes, jo būsi iemācījies sevi saudzēt bez vainas.`,
+        "Darbs": `Darbā tu šogad būsi tas cilvēks, kurš pamanīs nianses, kuras citi uzskata par dekorācijām. Tava intuīcija palīdzēs, bet tai vajag datus, lai neizskatītos pēc mistiska orākula. Iespējams, būs jāaizstāv savas robežas, jo tu neesi bezmaksas konsultāciju līnija visu diennakti. Jauns uzdevums var šķist biedējošs, bet tu to izdarīsi eleganti, klusi un pārliecinoši. Attiecības ar kolēģiem uzlabosies, ja tu pateiksi, ko tev vajag, nevis cerēsi, ka viņi uzminēs. Kāds novērtēs tavu lojalitāti, un tas var atnest arī labu iespēju. Gada beigās tu redzēsi, ka tavs darbs kļuvis atzītāks, jo tu pats esi kļuvis redzamāks.`,
+        "Ģimene": `Ģimenē šogad būs vairāk sirsnības, bet arī vairāk “kāpēc tu tā”. Tu vari būt tas, kurš salīmē noskaņojumu, tikai atceries, ka tu neesi līme. Kāds tuvinieks gribēs atbalstu, un tu to dosi, bet neaizmirsti paņemt arī sev pauzi. Konflikti būs risināmi, ja saruna nenotiks brīdī, kad visi ir izsalkuši. Kopīgi svētki vai tikšanās būs labāki, ja tu atļausi tiem būt mazliet haotiskiem. Vecas tēmas var uzpeldēt, bet šogad tās var arī pabeigt, nevis atkārtot. Gada beigās ģimenes sajūta kļūs drošāka, jo tu būsi ielicis tajā vairāk patiesuma un mazāk minējumu.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi dziļš un maigs, bet tev nevajag kļūt par prātu lasītāju bez atalgojuma. Ja esi attiecībās, tuvība pieaugs, kad tu pateiksi savas vajadzības bez atvainošanās. Ja esi viens, tev pievilks cilvēks, kurš prot būt mierīgs, nevis dramatiski interesants. Tev svarīgi būs neuzkrāt aizvainojumus kā kolekciju, pat ja kolekcijas ir stilīgas. Romantika šogad būs sīkos žestos, kas izskatās nejauši, bet ir apzināti. Ja rodas bailes, nepadari tās par sienu, padari par sarunu. Gada beigās tu jutīsi, ka mīlestība ir drošāka, jo tu esi kļuvis drosmīgāks savā atklātībā.`,
+        "Nauda": `Naudas jautājumos tu šogad būsi piesardzīgs, bet piesardzība var pārvērsties par satraukumu, ja to baro katru dienu. Tev palīdzēs skaidrs plāns, kas ir vienkāršāks par vecmāmiņas recepti. Iespējami izdevumi mājai vai ģimenei, kas ir saprotami, bet prasa robežas. Ja kāds lūdz aizdot, atceries, ka “mīlu” un “finansēju” ir divi dažādi vārdi. Tu vari atrast veidu, kā palielināt drošības spilvenu, pat ar nelielām summām. Neuzticies pārāk saldiem solījumiem, jo tie parasti nāk bez instrukcijas un ar sīkdrukas romānu. Gada beigās tu jutīsies mierīgāk, jo nauda būs sakārtota, nevis vienkārši izturēta.`
+      },
+
+      "Lauva": {
+        "Veselība": `Tava veselība šogad grib, lai tu spīdētu, bet neizdegtu kā skatuves prožektors ar dramatisku pēdējo ainu. Enerģija būs, taču tā jāvada kā karaliskā parāde, nevis kā apjukusi zebra. Kustība tev derēs, ja tā būs priecīga, nevis sods par to, ka dzīve ir garšīga. Sirds un nervi mīlēs regulāru atpūtu, pat ja tavs ego to sākumā sauks par “vājumu”. Ēdiens būs tavs sabiedrotais, ja tu nepadarīsi katru maltīti par grandiozu festivālu. Profilakse šogad ir gudrība, nevis bailīgums, un tas tevi padarīs vēl majestātiskāku. Gada beigās tu jutīsi, ka tava vitalitāte ir stabilāka, jo tu izvēlējies gudru disciplīnu.`,
+        "Darbs": `Darbā tu šogad būsi pamanāms pat tad, ja mēģināsi būt “nedaudz mierīgāks”. Tev iedos iespēju parādīt līdera spējas, un reizēm tas nozīmēs arī savākt citu haosu elegantā frizūrā. Ja tu deleģēsi, pasaule nesabruks, tā vienkārši iemācīsies strādāt bez tava monologa. Konflikti risināsies labāk, ja tu būsi stingrs un laipns, nevis majestātiski aizvainots. Radošas idejas nesīs atzinību, ja tu tās arī pabeigsi, ne tikai prezentēsi. Kāds var mēģināt konkurēt, bet tu vari uzvarēt ar kvalitāti, nevis ar skaļumu. Gada beigās tu redzēsi, ka tava autoritāte ir pieaugusi, jo tu to balstīji kompetencē, nevis teatrī.`,
+        "Ģimene": `Ģimenē tu būsi siltuma avots, bet reizēm arī karsts radiators bez termostata. Šogad tev būs jāiemācās klausīties tā, lai otrs nejūtas kā auditorija tavā izrādē. Kopīgi svētki izdosies, ja tu atstāsi vietu arī citu idejām, pat ja tās nav ar fanfarām. Kāds tuvinieks gribēs tavu atbalstu, un tu to dosi vislabāk ar klātbūtni, nevis ar padomu sarakstu. Ja rodas strīds, atceries, ka uzvarēt nav tas pats, kas salabot. Tev palīdzēs humors, kas ir silts, nevis asas karotes. Gada beigās ģimene jutīsies saliedētāka, jo tu būsi bijis līderis ar sirdi, nevis ar troni.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi spožs, bet vislielākais šarms būs tavā spējā būt vienkāršam. Ja esi attiecībās, partneris novērtēs, ka tu ne tikai dāvā, bet arī prasi un pieņem. Ja esi brīvs, simpātija var rasties tur, kur tu kāpi uz skatuves tikai pēc kafijas. Tev svarīgi būs nepārbaudīt jūtas ar drāmas testiem, jo tas ir kaitīgi kā slapjš mētelis ziemā. Romantiskais brīdis būs labs, ja tu ļausi tam būt nedaudz neveiklam un īstam. Greizsirdība šogad ir kā dūmi no sveces, un tu vari vienkārši atvērt logu. Gada beigās tu jutīsi, ka mīlestība ir kļuvusi nobriedušāka, jo tu esi iemācījies dalīt uzmanību, nevis to pieprasīt.`,
+        "Nauda": `Finansēs tu šogad būsi dāsns, un dažreiz dāsnums izskatīsies pēc “nu labi, lai jau”. Tev derēs noteikums: vispirms drošība, tad greznība, tad atkal drošība, jo tā ir eleganta cilpa. Iespējama lielāka pirkuma kārdinājums, kas skan kā himna, bet maksā kā opera. Ja plāno investēt, dari to ar aukstu prātu un siltu tēju, nevis ar fanfarām. Tev var parādīties papildu ienākumu iespēja, ja tu izmantosi savu reputāciju un prasmes. Parādi vai saistības kļūs vieglākas, ja tu tās sakārtosi ar konsekvenci, nevis ar “pēc tam”. Gada beigās tu būsi apmierināts, jo nauda strādās tavā labā, nevis tikai apbrīnos tavu stilu.`
+      },
+
+      "Jaunava": {
+        "Veselība": `Tava veselība šogad teiks: “Lūdzu, mazāk perfekcionisma, vairāk mierīgas regularitātes.” Tu vari uzlabot pašsajūtu ar sīkām korekcijām, nevis ar revolūciju, kas sākas pirmdien un beidzas otrdien. Gremošana un nervi būs pateicīgi, ja ēdīsi vienkāršāk un domāsi mazāk sarežģīti. Kustība palīdzēs, ja tā būs kārtīga, bet ne sodīga, jo tu neesi skolas žurnāls. Miega režīms kļūs par tavu slepeno projektu, kas beidzot nesīs dividendes. Ja jūti spriedzi, ieplāno pauzes tā, it kā tās būtu svarīgs uzdevums, jo tās arī ir. Gada beigās tu jutīsi, ka esi veselāks, jo esi pārstājis sevi labot kā nepabeigtu dokumentu.`,
+        "Darbs": `Darbā tu šogad būsi precizitātes meistars, un pasaule tev par to būs pateicīga, pat ja ne vienmēr to skaļi atzīs. Tev dos uzdevumus, kurus citi sauc par “sīkumiem”, bet tie ir tieši tie, kas visu tur kopā. Ja iemācīsies pateikt, cik ilgi kaut kas patiesībā prasa, tu glābsi sevi no termiņu absurda. Kolēģi var lūgt tavu palīdzību biežāk, nekā tu būtu pasūtījis, tāpēc robežas būs svarīgas. Kāds projekts izdosies spoži, ja tu neiestrēgsi detaļās, kuras redz tikai tu un mikroskops. Sarunās tev palīdzēs vienkārši fakti, jo tie ir kā britu humors — sauss, bet precīzs. Gada beigās tu jutīsi gandarījumu, jo tavas prasmes būs kļuvušas par acīmredzamu vērtību.`,
+        "Ģimene": `Ģimenē tu šogad vēlēsies kārtību, bet dzīve tur mēdz ienākt ar dubļainiem zābakiem. Ja tu pārstāsi labot visus uzreiz, mājās būs vairāk miera un mazāk pasīvi agresīvu nopūtu. Kāds tuvinieks var justies kritizēts, pat ja tu “tikai palīdzēji”, tāpēc mīkstināšana būs tavs talants. Kopīgi plāni izdosies, ja tu atstāsi vietu spontanitātei, pat ja tā skan kā risks. Vecāka paaudze var izteikties kategoriski, bet tu vari atbildēt mierīgi, nevis kā tiesas protokols. Tev šogad labi derēs tradīcijas, jo tās rada drošību bez liekas kontroles. Gada beigās ģimene jutīs, ka tu esi tuvāk, jo tu vairāk pieņem un mazāk labo.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi uzticams, un tas ir erotiski daudz stabilāk, nekā cilvēki atzīst publiski. Ja esi attiecībās, partneris novērtēs tavas rūpes, ja tās nenāks komplektā ar instrukcijām. Ja esi brīvs, simpātija var sākties kā draudzīga saruna un pēkšņi kļūt par kaut ko ļoti īstu. Tev svarīgi būs nesalīdzināt jūtas ar ideālo scenāriju, jo dzīve neievēro dokumentu šablonus. Romantika būs sīkās lietās, piemēram, atcerēties, kas otram patīk, un to nepaziņot kā uzvaru. Ja rodas šaubas, runā tieši, jo minēšana ir hobijs, nevis mīlestības valoda. Gada beigās tu jutīsi drošāku tuvību, jo tu ļāvi sev būt nepilnīgam un mīlētam.`,
+        "Nauda": `Naudas lietās tu šogad būsi sistemātisks, un tas ir gandrīz kā superspēja laikmetā, kur visi pērk emocijas. Budžets strādās, ja tu to izveidosi vienkāršu un nepārvērtīsi par eksāmenu. Iespējams, atradīsi veidu ietaupīt tieši tur, kur agrāk nauda izkusa kā sviests uz karstas pannas. Kāds izdevums veselībai vai mājai būs pamatots, ja tu to uztversi kā ilgtermiņa mieru. Neuzķeries uz “bez maksas”, jo bieži maksā ar laiku vai nerviem. Ja domā par ieguldījumiem, izvēlies drošību un skaidrību, nevis spožus solījumus. Gada beigās tu būsi mierīgs, jo finanšu kārtība būs reāla, nevis teorētiska.`
+      },
+
+      "Svari": {
+        "Veselība": `Tava veselība šogad prasīs līdzsvaru, bet ne tādu, kur tu visu laiku svārsties kā elegants pulkstenis. Tev palīdzēs regulāra kustība, kas nav “viss vai nekas”, jo tu neesi romantisks romāns. Miegs būs svēts, pat ja sociālā dzīve mēģina to sabotēt ar jaukiem iemesliem. Nervu sistēmai derēs klusums, jo skaistums nav tikai interjers, tas ir arī prāta miers. Ēdienā labāk izvēlēties stabilitāti, nevis katru dienu jaunu eksperimentu ar nosaukumu, ko nevar izrunāt. Neliela stiepšanās vai pastaiga būs efektīvāka nekā vainas sajūta, un tas ir zinātniski pievilcīgi. Gada beigās tu jutīsi, ka esi harmoniskāks, jo tu izvēlējies konsekvenci, nevis perfekto brīdi.`,
+        "Darbs": `Darbā tu šogad būsi diplomāts, kurš glābj situācijas ar smaidu un labi novietotu komatu. Tev būs jāsaka patiesība tā, lai tā skanētu laipni, un tā ir māksla ar augstu cenu. Kāds projekts prasīs sadarbību, un tu kļūsi par to cilvēku, kurš saliek kopā cilvēkus, ne tikai failus. Ja tu vilcināsies pārāk ilgi, lēmumus pieņems citi, un tas būs vēl kaitinošāk. Tāpēc šogad izvēlies ātrāk, pat ja izvēle nav perfekta. Atzinība var nākt caur komunikāciju un spēju redzēt abas puses, kas reizēm ir nogurdinoši, bet vērtīgi. Gada beigās tu jutīsi, ka esi nostiprinājis pozīciju, jo tu beidzot pieņēmi lēmumus bez atvainošanās.`,
+        "Ģimene": `Ģimenē tu šogad būsi miera uzturētājs, bet tu neesi Apvienoto Nāciju birojs virtuvē. Ja tu vienmēr izlīdzini, citi var aizmirst, ka arī tev ir vajadzības. Tev palīdzēs godīga saruna, kas ir īsa un skaidra, nevis diplomātiska opera. Kopīgi pasākumi izdosies, ja tu atļausi tiem būt nedaudz nekārtīgiem un dzīviem. Kāds tuvinieks var prasīt padomu, bet patiesībā grib apstiprinājumu, un tu to vari dot bez sarkasma. Mazas tradīcijas šogad saliedēs vairāk nekā lieli plāni. Gada beigās ģimenes atmosfēra būs siltāka, jo tu iemācījies būt mierīgs, nezaudējot sevi.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi šarmants kā britu džentlmenis, kurš tomēr zina, ko grib. Ja esi attiecībās, sarunas par nākotni izdosies, ja tu nepārvērtīsi tās par referendumu. Ja esi brīvs, simpātija var rasties caur kopīgu gaumi vai kopīgu nepatiku pret bezjēdzīgām lietām. Tev svarīgi būs neizvēlēties partneri tikai tāpēc, ka “viss ir mierīgi”, ja sirds prasa vairāk. Romantika uzplauks, ja tu būsi atklāts, nevis tikai pieklājīgs. Ja rodas konflikts, mēģini neizšķīdināt to ar humoru, bet gan atrisināt ar skaidrību. Gada beigās tu jutīsi, ka mīlestība ir dziļāka, jo tu beidzot izvēlējies, nevis tikai saskaņoji.`,
+        "Nauda": `Finansēs tu šogad gribēsi skaistumu, bet skaistums nav jāfinansē ar stresu. Iespējami izdevumi mājai, stilam vai komfortam, kas ir saprotami, ja tie ir plānoti. Tev palīdzēs “vēlāk pirkšu” princips, jo tas atklāj, vai tiešām vajag. Kāds piedāvājums var izskatīties izdevīgs, bet pārbaudi detaļas, jo sīkdrukai ir savs humors. Ienākumi var pieaugt, ja tu izmantosi sadarbību un reputāciju. Parādi kļūs vieglāki, ja tu būsi konsekvents, nevis emocionāls. Gada beigās tu jutīsi vairāk drošības, jo nauda būs līdzsvarā ar vērtībām, nevis ar impulsu.`
+      },
+
+      "Skorpions": {
+        "Veselība": `Tava veselība šogad prasīs, lai tu mazāk tur visu sevī, jo ķermenis nav seifs. Stresa uzkrāšana var izpausties kā nogurums, spriedze vai miega dīvainības, kas izskatās kā britu sirreālisms. Tev palīdzēs intensīvas, bet saprātīgas aktivitātes, kas izlādē, nevis iznīcina. Ja jūti, ka pārslogojies, iemācies apstāties pirms drāmas kulminācijas. Uzturā derēs vienkāršība, jo kuņģim nav vajadzīga mistērija. Profilakse šogad ir gudrs solis, nevis vājuma atzīšana. Gada beigās tu jutīsi, ka esi stiprāks, jo tu beidzot ļāvi sev atpūsties bez aizdomām.`,
+        "Darbs": `Darbā tu šogad būsi stratēģisks, un citi to jutīs pat tad, ja tu klusēsi kā detektīvs lietū. Tev var dot atbildību, jo tu izskaties kā cilvēks, kurš var izturēt arī haosu ar taisnu muguru. Ja tu spēsi uzticēties citiem, tu ne tikai izdarīsi vairāk, bet arī mazāk dusmosies. Kāds mēģinās spēlēt politiku, bet tu vari uzvarēt ar faktiem un mieru, kas ir biedējoši efektīvs. Iespējama iespēja pacelties vai saņemt lielāku ietekmi, ja tu būsi redzams, ne tikai spējīgs. Nepieķeries aizvainojumam, jo tas ēd laiku kā sīkēdājs. Gada beigās tu būsi sasniedzis daudz, jo tu spēlēsi garo spēli, nevis īso drāmu.`,
+        "Ģimene": `Ģimenē tu šogad būsi intensīvs, bet intensitāte var būt gan siltums, gan sprādziens, ja to nesabalansē. Kāds tuvinieks var uztvert tavu tiešumu kā uzbrukumu, pat ja tu tikai mēģini būt godīgs. Tev palīdzēs runāt mierīgāk, bet ne mazāk patiesi. Veci aizvainojumi var uzpeldēt, un šogad tos tiešām var izšķīdināt, ja tu negribi uzvarēt, bet saprast. Kopīgas sarunas izdosies labāk, ja tās nenotiks noguruma brīdī. Tu vari būt stiprs atbalsts, ja atceries, ka arī tev ir vajadzīga atbalsta vieta. Gada beigās ģimene kļūs tuvāka, jo tu izvēlējies atklātību bez asumiem.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi magnētisks, bet tev nevajag testēt jūtas kā laboratorijā. Ja esi attiecībās, uzticēšanās pieaugs, ja tu runāsi par bailēm, nevis tās maskēsi ar kontroli. Ja esi brīvs, kāds var pievilkt tieši tavu dziļumu, nevis tavu noslēpumu slavu. Tev svarīgi būs ļaut attiecībām attīstīties, nevis izspiest no tām “tūlītēju patiesību”. Romantika šogad būs spēcīga, ja tu būsi maigs, nevis dramatisks. Greizsirdība ir signāls, nevis komanda, un tu vari to pārvērst par sarunu. Gada beigās tu jutīsi, ka mīlestība ir drošāka, jo tu esi drosmīgāks savā ievainojamībā.`,
+        "Nauda": `Naudas lietās tu šogad būsi intuitīvs, bet intuīcija ir jāpapildina ar skaitļiem, lai tā neizskatās pēc burvju trika. Iespējami pēkšņi izdevumi, kas pārbauda tavu rezervi, tāpēc spilvens ir svēts. Tev var parādīties iespēja nopelnīt vairāk, ja tu izmanto savu prasmi iedziļināties un atrisināt sarežģīto. Neiesaisties riskā tikai tāpēc, ka tas izklausās kā noslēpumaina elite. Parādi vai saistības sakārtosies, ja tu būsi konsekvents un bez pašsodīšanas. Laba ideja ir arī pārskatīt līgumus un abonementus, jo tie mīl slēpties. Gada beigās tu jutīsi, ka kontrolē naudu, nevis ka nauda kontrolē tavu noskaņojumu.`
+      },
+
+      "Strēlnieks": {
+        "Veselība": `Tava veselība šogad grib piedzīvojumus, bet piedzīvojumi nedrīkst būt tikai “gulēju četras stundas un jūtos dzīvs”. Tev palīdzēs kustība ārā, jo daba ir tavs fizioterapeits ar bezmaksas abonementu. Pārslodze var uzrasties, ja tu mēģināsi būt visur, vienmēr un ar dzirkstelēm. Ēšana kļūs labāka, ja tu neuztversi to kā starplaiku starp idejām. Miegs ir tavs slepenais degvielas veids, un bez tā tu kļūsti par komēdiju ar īsu bateriju. Ja jūti stresu, izkusties, nevis mēģini to pārlēkt kā šķērsli. Gada beigās tu jutīsi vairāk spēka, jo tu beidzot būsi iemācījies atpūsties kā profesionālis.`,
+        "Darbs": `Darbā tu šogad būsi ideju ceļotājs, un reizēm kolēģi jautās, kur tieši tu šobrīd esi prātā. Tev derēs brīvība, bet brīvība ar termiņu, jo citādi viss kļūst par filozofisku konceptu. Jauns projekts var iedot iespēju izpausties, īpaši, ja tas saistīts ar mācīšanos vai kustību. Kāds mēģinās tevi ielikt rāmī, un tu varēsi rāmim pieklājīgi pateikt “nē, paldies”. Koncentrēšanās uz vienu galveno mērķi dos pārsteidzoši labu rezultātu, pat ja tas skan garlaicīgi. Sarunās tu būsi pārliecinošs, ja runāsi skaidri, nevis kā stand-up ar blakus sižetiem. Gada beigās tu redzēsi, ka progress notika tieši tajos brīžos, kad tu paliki pie lietas.`,
+        "Ģimene": `Ģimenē tu šogad būsi iedvesmotājs, bet dažreiz iedvesma skan kā “darām tagad, tūlīt, visi”. Kādam tuviniekam vajadzēs stabilitāti, nevis piedāvājumu doties spontānā ekspedīcijā uz virtuvi. Tev palīdzēs pacietība, kas ir grūtāka par kalnos kāpšanu, bet dod labu skatu. Konflikti risināsies, ja tu neizvairīsies ar humoru, bet tomēr paliksi sirsnīgs. Kopīgi pasākumi izdosies, ja tu uzklausīsi arī “nē”, neuztverot to kā personisku traģēdiju. Vecāki vai bērni šogad vairāk novērtēs tavu klātbūtni nekā tavu plānu sarakstu. Gada beigās ģimenes attiecības būs siltākas, jo tu būsi iemācījies būt mājās arī ar prātu.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi piedzīvojums, bet attiecībām vajag arī drošības margas. Ja esi attiecībās, partneris gribēs saprast, kur jūs abi ejat, nevis tikai skriet kopā. Ja esi brīvs, simpātija var sākties ceļā, kursā vai nejaušā sarunā, kas pārvēršas par stāstu. Tev svarīgi būs būt godīgam par savām vajadzībām, nevis tikai optimistiski cerēt, ka viss saliksies. Romantika būs spēcīga, ja tu piedāvāsi laiku, nevis tikai idejas. Ja rodas garlaicība, nesajauc to ar signālu bēgt, dažreiz tā ir zīme padziļināt. Gada beigās tu jutīsi, ka mīlestība ir brīvāka, jo tu esi kļuvis atbildīgāks.`,
+        "Nauda": `Naudas lietās tu šogad būsi optimists, un optimisms reizēm grib iepirkties kā karalis. Tev palīdzēs noteikums: lielus pirkumus pārdomā 48 stundas, jo tad impulss beidz spēlēt fanfaras. Ienākumu iespējas var nākt caur mācīšanu, konsultēšanu vai ceļojumu tēmu, ja to dari gudri. Izdevumi var pieaugt, ja tu mēģināsi “dzīvot pilnībā” katru dienu, un arī pilnībai vajag budžetu. Uzkrājums būs tavs labākais draugs, pat ja tas sākumā izklausās pēc garlaicīga romāna. Parādi kļūs vieglāki, ja tu tos risināsi kā projektu, nevis kā likteni. Gada beigās tu būsi pārsteigts, cik brīvi var justies, kad nauda ir sakārtota.`
+      },
+
+      "Mežāzis": {
+        "Veselība": `Tava veselība šogad atgādinās, ka tu neesi biroja krēsls ar ambīcijām. Izturība būs laba, bet ķermenis prasīs regulāru apkopi, nevis tikai lielo remontu. Tev palīdzēs spēka un stiepšanās kombinācija, jo mugura grib stabilitāti un cieņu. Miegs būs produktivitātes sastāvdaļa, pat ja tu to gribi saukt par “dīkstāvi”. Ēdienā derēs vienkāršas, barojošas lietas, jo kuņģis nevēlas vadīt komiteju. Stress mazināsies, ja tu plānosi pauzes tāpat kā uzdevumus. Gada beigās tu jutīsi, ka esi stiprāks, jo tu beidzot strādāji arī ar sevi, ne tikai pie mērķiem.`,
+        "Darbs": `Darbā tu šogad būsi kā stabila institūcija, kas darbojas pat tad, kad citi jauc mapes. Atbildība pieaugs, bet tā arī nesīs skaidrāku atzinību vai labāku pozīciju. Tev būs jāiemācās deleģēt, jo tu neesi vienīgais cilvēks ar rokām un smadzenēm. Kādā brīdī būs jāpārstāj gaidīt “perfekto brīdi” un jāpieņem lēmums, kas ir vienkārši labs. Sarunās ar vadību tev palīdzēs konkrēti rezultāti, jo tie runā skaļāk par emocijām. Jauns projekts var atnest reputācijas pieaugumu, ja tu neuzņemsies vairāk, nekā var iznest. Gada beigās tu būsi gandarīts, jo būsi uzbūvējis kaut ko noturīgu, nevis tikai izdzīvojis sapulces.`,
+        "Ģimene": `Ģimenē tu šogad būsi praktiskais balsts, bet balstam arī reizēm vajag atpūtu. Kāds tuvinieks var vēlēties vairāk emocionālas klātbūtnes, nevis risinājumu tabulu. Tev palīdzēs vienkāršs ieradums pajautāt “kā tu jūties” un tiešām pagaidīt atbildi. Nelieli strīdi būs par sīkumiem, bet dziļumā tie būs par laiku un uzmanību. Kopīgi plāni izdosies, ja tu ļausi arī citiem piedalīties, nevis tikai izpildīt. Vecāki vai bērni novērtēs tavu uzticamību, ja tu to pasniegsi bez kritikas. Gada beigās ģimenes attiecības kļūs siltākas, jo tu iemācījies būt stingrs un sirsnīgs vienlaikus.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi nopietns, bet nopietnība var būt ļoti romantiska, ja tai pievieno humoru. Ja esi attiecībās, stabilitāte augs, kad tu runāsi par nākotni bez spiediena un ultimātiem. Ja esi brīvs, kāds var pievilkt tieši tava brieduma dēļ, jo tas ir reti un pievilcīgi. Tev svarīgi būs neuztvert jūtas kā projektu, kur jāatskaitās katru nedēļu. Romantika būs tajā, ka tu parādi rūpes darbībā, nevis tikai vārdos. Ja rodas aukstums, tas bieži ir nogurums, un nogurumu neizārstē ar principiem. Gada beigās tu jutīsi, ka mīlestība ir drošāka, jo tu esi ļāvis sev būt cilvēcīgam, ne tikai stipram.`,
+        "Nauda": `Naudas lietās tu šogad būsi disciplinēts, un tas ir gandrīz pārāk pievilcīgi finanšu pasaulei. Ienākumi var pieaugt, ja tu izmanto savu reputāciju un pieņem gudrus, nevis ātrus lēmumus. Tev derēs ilgtermiņa plāns, jo tu esi cilvēks, kurš saprot vārdu “ilgtermiņš” bez drebuļiem. Izdevumi būs saistīti ar kvalitāti, un tas ir labi, ja tu nepērk “labāko” tikai ego dēļ. Ja ir parādi, tie samazināsies, ja tu turēsies pie režīma un nepadarīsi to par sodu. Kāds piedāvājums var izskatīties pārāk labs, un tu pareizi sajutīsi, ka tas smaržo pēc sīkdrukas. Gada beigās tu jutīsi drošību, jo nauda būs sakārtota kārtīgi, nevis tikai “kaut kā”.`
+      },
+
+      "Ūdensvīrs": {
+        "Veselība": `Tava veselība šogad grib, lai tu esi radošs, bet arī parasts cilvēks ar miegu un ūdeni. Nervu sistēmai patiks rutīnas, kaut arī tu tās sākumā uzskatīsi par sazvērestību pret brīvību. Tev palīdzēs kustība, kas ir interesanta, piemēram, pastaigas ar mērķi vai treniņš ar mūziku, nevis tukšs sods. Pārslodze var nākt no informācijas, nevis no fiziskām lietām, tāpēc filtrē ziņas kā tējas lapas. Ēšana būs labāka, ja tu neizlaid maltītes, jo idejas nevar aizstāt kalorijas. Miegs uzlabosies, ja tu pirms gulētiešanas atstāsi telefonu mierā kā britu pieklājības likumu. Gada beigās tu jutīsi, ka esi skaidrāks, jo tu sakārtoji ne tikai grafiku, bet arī galvu.`,
+        "Darbs": `Darbā tu šogad būsi inovators, un reizēm tas nozīmēs arī skaidrot, ka tu neesi traks, tu esi priekšlaicīgs. Tev būs iespēja ieviest jaunas pieejas, ja tu spēsi tās izstāstīt vienkārši, nevis kā zinātnisko fantastiku. Kāds kolēģis var pretoties pārmaiņām, jo viņam patīk vecās mapes, un tu vari to risināt ar pacietību. Tev derēs projekti, kuros ir brīvība un jēga, nevis tikai “tā vienmēr darījām”. Ja tu iemācīsies pabeigt, tavs talants kļūs redzams arī tiem, kuri parasti redz tikai tabulas. Iespējama jauna sadarbība vai klienti, ja tu iziesi ārpus ierastā loka. Gada beigās tu jutīsi, ka esi ietekmējis vidi, jo tu rīkojies, ne tikai domāji.`,
+        "Ģimene": `Ģimenē tu šogad būsi tas, kurš ienes idejas un reizēm arī nelielu haosu ar labu nodomu. Kāds tuvinieks var gribēt vairāk “parasto” laiku, nevis tikai sarunas par Visumu. Tev palīdzēs vienkārši rituāli, piemēram, kopīga maltīte, kas nav konference. Konflikti risināsies, ja tu neatkāpsies ironijā, bet pateiksi, kas patiesībā sāp. Tu vari pārsteigt ģimeni ar praktisku palīdzību, un tas būs romantiski ģimeniskā nozīmē. Kāds radinieks var būt spītīgs, bet tu vari būt mierīgs un vienlaikus stingrs. Gada beigās ģimenes attiecības uzlabosies, jo tu būsi parādījis, ka tavs “savādums” ir arī mīlestības valoda.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi interesants kā saruna, kas sākas ar joku un beidzas ar patiesību. Ja esi attiecībās, partneris novērtēs, ka tu esi klātesošs, ne tikai gudrs. Ja esi brīvs, simpātija var rasties caur kopīgu ideju vai kopīgu smieklu par dzīves absurdiem. Tev svarīgi būs nepazust distancē, kad kļūst emocionāli, jo tuvība nav slazds. Romantika šogad būs netipiska, bet sirsnīga, un tas ir tavs stils. Ja rodas domstarpības, runā skaidri, nevis pazūdi kā migla. Gada beigās tu jutīsi, ka mīlestība ir tuvāka, jo tu atļāvi sev būt vienkāršam, nevis tikai oriģinālam.`,
+        "Nauda": `Finansēs tu šogad būsi radošs, bet radošums nedrīkst pārvērsties par “pagaidām ignorēsim ciparus”. Tev palīdzēs automatizēti maksājumi un uzkrājumi, jo tie strādā, kamēr tu domā par nākotni. Iespējama jauna ideja, kā nopelnīt, īpaši digitālā vai konsultatīvā jomā. Izdevumi var pieaugt tehnoloģijām vai hobijiem, kas izskatās kā “investīcija personībā”. Pirms lielā pirkuma pajautā sev, vai tas risina problēmu vai tikai izklaidē ego. Parādi sakārtosies, ja tu izvēlēsies vienu stratēģiju un pieturēsies, nevis izgudrosi jaunu katru mēnesi. Gada beigās tu jutīsi vairāk brīvības, jo nauda būs sakārtota bez drāmas.`
+      },
+
+      "Zivis": {
+        "Veselība": `Tava veselība šogad būs kā smalka mūzika, kas kļūst skaļāka, ja tu to ignorē. Tev svarīgi būs miegs un miers, jo tu uzsūc apkārtējo noskaņojumu kā sūklis ar diplomu. Kustība derēs maiga un regulāra, nevis heroīna uzrāviens, kas beidzas ar teatrālu nopūtu. Ēdienā tev nāks par labu vienkāršība, jo pārāk daudz eksperimentu ķermenis uztver kā improvizācijas vakaru. Stress mazināsies, ja tu iemācīsies teikt “tagad nē” bez vainas. Ja jūti, ka emocijas ietekmē ķermeni, tas nav vājums, tas ir signāls par rūpēm. Gada beigās tu jutīsi vieglumu, jo tu būsi izvēlējies sevi saudzēt, nevis glābt visu pasauli vienatnē.`,
+        "Darbs": `Darbā tu šogad būsi radošs un intuitīvs, un reizēm citi brīnīsies, kā tu zini, ko tu zini. Tev derēs vide, kur ir jēga, ne tikai noteikumi, citādi tu kļūsi kluss kā britu lifts. Jauns uzdevums var atnest atzinību, ja tu nešaubīsies par sevi pirms vēl esi sācis. Tev palīdzēs struktūra, pat ja tā ir maiga un ar skaistu vāku. Kolēģu noskaņojums tevi ietekmēs, tāpēc sargā savu robežu kā tējas krūzi uz kuģa. Iespējama sadarbība, kas atver durvis, ja tu uzdrošinies sevi parādīt. Gada beigās tu jutīsi, ka esi atradis stabilāku vietu, kur tavs talants nav “jauks papildinājums”, bet vērtība.`,
+        "Ģimene": `Ģimenē tu šogad būsi mīkstais spēks, kas spēj nomierināt arī tos, kuri domā, ka viņiem nekas nav jānomierina. Kāds tuvinieks var nākt pie tevis ar emocijām, un tu vari palīdzēt, ja nepazaudē sevi tajā visā. Tev palīdzēs skaidri pateikt, ko tu vari un ko tu nevari, jo robežas ir mīlestības forma. Nelieli pārpratumi atrisināsies, ja tu neslēpsi aizvainojumu zem “viss labi”. Kopīgas tradīcijas vai vienkārša kopā būšana šogad būs svarīgāka par grandioziem pasākumiem. Ja ģimenē ir spriedze, tu vari būt mediators, bet atceries, ka tu neesi tiesnesis ar parūku. Gada beigās ģimenes attiecības kļūs siltākas, jo tu būsi bijis godīgs un maigs vienlaikus.`,
+        "Mīlestība": `Mīlestībā tu šogad būsi romantisks kā migla pār upi, tikai šoreiz ar labu redzamību. Ja esi attiecībās, tuvība pieaugs, kad tu pateiksi, ko jūti, nevis tikai cerēsi, ka otrs nojautīs. Ja esi brīvs, simpātija var rasties caur mākslu, mūziku vai vienkārši siltu sarunu, kas negrib beigties. Tev svarīgi būs neidealizēt cilvēku tik ļoti, ka viņš vairs nevar būt cilvēks. Romantika būs skaista, ja tu ieliksi tajā arī realitāti, nevis tikai sapni. Ja rodas vilšanās, tā ir informācija, nevis spriedums par tavu vērtību. Gada beigās tu jutīsi, ka mīlestība ir nobriedušāka, jo tu esi iemācījies mīlēt bez pašatdošanas līdz nullei.`,
+        "Nauda": `Naudas lietās tu šogad būsi sapņains, bet sapnim vajag kalkulatoru, lai tas nepārvēršas par dzejoli ar rēķiniem. Tev palīdzēs vienkāršs budžets, kas ir kā glābšanas veste, nevis kā sods. Izdevumi var pieaugt dāvanām vai “mazām iepriecināšanām”, kas brīnumainā kārtā nav tik mazas. Ienākumi var uzlaboties, ja tu monetizē savu radošumu vai palīdzēšanas prasmes gudrā veidā. Neuzķeries uz emocionāliem pirkumiem brīdī, kad jūties noguris, jo tas ir dārgs mierinājums. Parādi vai saistības kļūs vieglāki, ja tu skatīsies tiem acīs, nevis kā miglā. Gada beigās tu jutīsi lielāku drošību, jo tu būsi savienojis sapni ar plānu.`
+      }
+    };
+
+    const ZODIACS = Object.keys(HORO);
+    const THEMES = ["Veselība","Darbs","Ģimene","Mīlestība","Nauda"];
+
+    const zodiacGrid = document.getElementById("zodiacGrid");
+    const themeGrid  = document.getElementById("themeGrid");
+    const pickedEl   = document.getElementById("picked");
+    const openBtn    = document.getElementById("openBtn");
+
+    const modal       = document.getElementById("modal");
+    const closeBtn    = document.getElementById("closeBtn");
+    const modalTitle  = document.getElementById("modalTitle");
+    const modalText   = document.getElementById("modalText");
+    const reading     = document.getElementById("reading");
+
+    let selectedZodiac = null;
+    let selectedTheme  = null;
+    let lastFocusEl    = null;
+
+    function makeBtn(label, group){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.textContent = label;
+      b.dataset.group = group;
+      b.dataset.active = "0";
+      return b;
+    }
+
+    function render(){
+      zodiacGrid.innerHTML = "";
+      themeGrid.innerHTML = "";
+
+      ZODIACS.forEach(z => {
+        const b = makeBtn(z, "zodiac");
+        b.addEventListener("click", () => selectZodiac(z, b));
+        zodiacGrid.appendChild(b);
+      });
+
+      THEMES.forEach(t => {
+        const b = makeBtn(t, "theme");
+        b.addEventListener("click", () => selectTheme(t, b));
+        themeGrid.appendChild(b);
+      });
+
+      syncUI();
+    }
+
+    function setActive(group, value){
+      document.querySelectorAll(`button.choice[data-group="${group}"]`).forEach(btn => {
+        btn.dataset.active = (btn.textContent === value) ? "1" : "0";
+      });
+    }
+
+    function syncUI(){
+      const nice = (selectedZodiac && selectedTheme)
+        ? `${selectedZodiac} — ${selectedTheme}`
+        : "—";
+
+      pickedEl.textContent = nice;
+      openBtn.disabled = !(selectedZodiac && selectedTheme);
+    }
+
+    function selectZodiac(z){
+      selectedZodiac = z;
+      setActive("zodiac", z);
+      syncUI();
+    }
+
+    function selectTheme(t){
+      selectedTheme = t;
+      setActive("theme", t);
+      syncUI();
+    }
+
+    function openModal(){
+      if(!(selectedZodiac && selectedTheme)) return;
+
+      const text = HORO?.[selectedZodiac]?.[selectedTheme] || "Teksts nav atrasts.";
+      modalTitle.textContent = `${selectedZodiac} — ${selectedTheme}`;
+      modalText.textContent = text;
+
+      lastFocusEl = document.activeElement;
+      modal.dataset.open = "1";
+      modal.setAttribute("aria-hidden","false");
+
+      // sākums augšā (lai vieglāk lasīt), bet bloks paliek centrā
+      reading.scrollTop = 0;
+      closeBtn.focus();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      modal.dataset.open = "0";
+      modal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+      if(lastFocusEl && typeof lastFocusEl.focus === "function") lastFocusEl.focus();
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    // klikšķis ārpus lasāmā bloka aizver
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    // Esc aizver, Enter atver (ja izvēlēts)
+    document.addEventListener("keydown", (e) => {
+      const isOpen = modal.dataset.open === "1";
+
+      if(e.key === "Escape" && isOpen){
+        e.preventDefault();
+        closeModal();
+      }
+      if(e.key === "Enter" && !isOpen && !openBtn.disabled){
+        // lai Enter neiespiež nejaušu pogu, bet atver prognozi
+        // (ja fokuss nav textarea/input)
+        const tag = (document.activeElement?.tagName || "").toLowerCase();
+        if(tag !== "input" && tag !== "textarea" && tag !== "select"){
+          e.preventDefault();
+          openModal();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
